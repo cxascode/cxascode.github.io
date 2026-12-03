@@ -364,6 +364,13 @@
       "path": "/release-notes-data/release/v1.61.0.json",
       "markdown_path": "/release-notes-data/release/v1.61.0.md",
       "contribution_count": 11
+    },
+    {
+      "version": "v1.60.0",
+      "previous": "v1.59.1",
+      "path": "/release-notes-data/release/v1.60.0.json",
+      "markdown_path": "/release-notes-data/release/v1.60.0.md",
+      "contribution_count": 494
     }
   ]
 }
