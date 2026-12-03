@@ -190,3 +190,41 @@ export function formatArchitectDependencyArtifactLog(resourceType, artifact) {
     `${artifact.possible_dependencies.length} final`
   );
 }
+
+/**
+ * Flow dependencies published in overrides.json for external consumers of addDependencies.
+ * Includes genesyscloud_flow (subflow references) for parity with historic manual lists.
+ */
+export function flowDependenciesForOverrides(artifact) {
+  const deps = new Set(artifact.possible_dependencies);
+  deps.add(FLOW_TF_RESOURCE);
+  return [...deps].sort();
+}
+
+export function flowAddDependenciesInOverrides(overrides) {
+  return overrides?.addDependencies?.[FLOW_TF_RESOURCE];
+}
+
+export function flowAddDependenciesChanged(overrides, dependencies) {
+  const current = flowAddDependenciesInOverrides(overrides);
+  if (!Array.isArray(current)) {
+    return true;
+  }
+  if (current.length !== dependencies.length) {
+    return true;
+  }
+  return dependencies.some((dependency, index) => dependency !== current[index]);
+}
+
+export function withFlowAddDependencies(overrides, dependencies) {
+  const addDependencies = {
+    ...(overrides?.addDependencies && typeof overrides.addDependencies === "object"
+      ? overrides.addDependencies
+      : {}),
+    [FLOW_TF_RESOURCE]: [...dependencies],
+  };
+  return {
+    ...overrides,
+    addDependencies,
+  };
+}
