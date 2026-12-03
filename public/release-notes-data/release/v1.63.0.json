@@ -247,7 +247,7 @@
       }
     },
     {
-      "jira_key": "DEVTOOLING-1181",
+      "jira_key": null,
       "pull_request": {
         "number": 1684,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1684",
