@@ -1,0 +1,70 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.83.0",
+  "previous": "v1.82.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.83.0",
+  "release_merge_pull_request": {
+    "number": 2376,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2376",
+    "merge_commit_sha": "1f9fecfa7287d58040add1fd8e67d6affb9b016c",
+    "merged_at": "2026-06-16T07:45:48Z",
+    "base_ref": "main",
+    "title": "Merge dev to main(1.83.0)"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1697",
+      "pull_request": {
+        "number": 2334,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2334",
+        "title": "Feature [devtooling-1697] - Auto generate apis.md files in examples directory",
+        "merged_at": "2026-06-11T16:33:03Z"
+      }
+    },
+    {
+      "jira_key": "RULES-1658",
+      "pull_request": {
+        "number": 2349,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2349",
+        "title": "bug - [RULES-1658] Queues not exported correctly in decision table rows",
+        "merged_at": "2026-06-12T12:44:59Z"
+      }
+    },
+    {
+      "jira_key": "RULES-1399",
+      "pull_request": {
+        "number": 2365,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2365",
+        "title": "RULES-1399 Upgrade Genesys Cloud Go SDK from v179 to v191",
+        "merged_at": "2026-06-12T11:52:58Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2370,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2370",
+        "title": "sdk version update",
+        "merged_at": "2026-06-12T13:01:02Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1713",
+      "pull_request": {
+        "number": 2373,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2373",
+        "title": "new region added DEVTOOLING-1713",
+        "merged_at": "2026-06-15T11:23:27Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "c3a5ecf814defe94c211170fdcdf5b2396ac1dad",
+    "ac15116e36a0407e428427bc29a8512b331887b6"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

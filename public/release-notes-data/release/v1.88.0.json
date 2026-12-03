@@ -1,0 +1,165 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.88.0",
+  "previous": "v1.87.1",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.88.0",
+  "release_merge_pull_request": {
+    "number": 2666,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2666",
+    "merge_commit_sha": "9ff6e408028296335498f8af19ea523a02849da5",
+    "merged_at": "2026-10-30T09:24:09Z",
+    "base_ref": "main",
+    "title": "Merging dev to main v1.88.0"
+  },
+  "contributions": [
+    {
+      "jira_key": "RELATE-25226",
+      "pull_request": {
+        "number": 2572,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2572",
+        "title": "Feat/relate 25226 cx as code identity resolution config for iv rs and email routes",
+        "merged_at": "2026-10-16T14:31:34Z"
+      }
+    },
+    {
+      "jira_key": "RELATE-25225",
+      "pull_request": {
+        "number": 2579,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2579",
+        "title": "Feat/relate 25225 webdeployments identityresolution",
+        "merged_at": "2026-10-16T14:32:44Z"
+      }
+    },
+    {
+      "jira_key": "RELATE-25227",
+      "pull_request": {
+        "number": 2585,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2585",
+        "title": "Relate 25227 cx as code identity resolution config for messaging integrations open apple instagram whats app",
+        "merged_at": "2026-10-16T14:34:02Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1791",
+      "pull_request": {
+        "number": 2601,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2601",
+        "title": "Bug/devtooling 1791 - user greeting export concurrency",
+        "merged_at": "2026-10-28T17:33:03Z"
+      }
+    },
+    {
+      "jira_key": "SAGE-1412",
+      "pull_request": {
+        "number": 2621,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2621",
+        "title": "[SAGE-1412] Add context_retention_enabled to AVA",
+        "merged_at": "2026-10-27T12:08:10Z"
+      }
+    },
+    {
+      "jira_key": "WORKITEMS-9298",
+      "pull_request": {
+        "number": 2628,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2628",
+        "title": "bug/WORKITEMS-9298 - Don't send empty after on first page of task management /query exporters",
+        "merged_at": "2026-10-21T12:24:45Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1835, SAGE-861",
+      "pull_request": {
+        "number": 2636,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2636",
+        "title": "Feature/Devtooling-1835",
+        "merged_at": "2026-10-28T10:33:50Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-729, MRMO-841",
+      "pull_request": {
+        "number": 2640,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2640",
+        "title": "MRMO-841 Preserve original data source export state",
+        "merged_at": "2026-10-27T09:58:55Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2641,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2641",
+        "title": "test: reduce flaky acceptance tests (timing, destroy checks, shared data)",
+        "merged_at": "2026-10-26T14:48:37Z"
+      }
+    },
+    {
+      "jira_key": "WORKITEMS-9416",
+      "pull_request": {
+        "number": 2645,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2645",
+        "title": "bug: WORKITEMS-9416: fix task_management_worktype to handle exported open_status_default and disable_default_status_creation",
+        "merged_at": "2026-10-27T11:28:12Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1866",
+      "pull_request": {
+        "number": 2651,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2651",
+        "title": "DEVTOOLING-1866 - Bump Go toolchain to 1.26.10 (eMudhra CA / CVE-2026-111943)",
+        "merged_at": "2026-10-27T11:44:00Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1828",
+      "pull_request": {
+        "number": 2652,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2652",
+        "title": "devtooling 1828 - fetch dependencies by ID during tf_export dependency resolution",
+        "merged_at": "2026-10-29T14:13:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2655,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2655",
+        "title": "Honour provider proxy block for S3 uploads, file downloads and s3:// reads",
+        "merged_at": "2026-10-27T09:25:26Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2657,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2657",
+        "title": "no-jira: Fix asset_ids RefType prefix in responsemanagement_response",
+        "merged_at": "2026-10-27T11:45:17Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2660,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2660",
+        "title": "fix: email route identity resolution import and export correctness",
+        "merged_at": "2026-10-29T13:20:39Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "a2b34682f7f4d2605f836d1631c240e174674ba0",
+    "f6f5e577092313b3352af3ea7b4b752fc2a8cdeb",
+    "8a8c892426e4f58c63de097076133d1aac2b1fa2",
+    "efb299bfd3cb729a37bacb55b0893d7df8d842c6",
+    "799face6adaaf079c68fe4d4ad5a6810fd7511cd",
+    "8852ad70bd17510a23c32ae2e15865cf48de8658",
+    "64009c26c33992b229ed1303708d3a4151d3e4cd"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

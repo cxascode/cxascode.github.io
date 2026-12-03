@@ -1,0 +1,349 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.86.0",
+  "previous": "v1.85.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.86.0",
+  "release_merge_pull_request": {
+    "number": 2534,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2534",
+    "merge_commit_sha": "8c8b93fcd2957be4348bb076cfa09bc26992abdc",
+    "merged_at": "2026-08-28T02:59:23Z",
+    "base_ref": "main",
+    "title": "Dev to main v1.86.0"
+  },
+  "contributions": [
+    {
+      "jira_key": "PLUS-2577",
+      "pull_request": {
+        "number": 2341,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2341",
+        "title": "feat: make routing skills divisionable",
+        "merged_at": "2026-08-25T20:10:29Z"
+      }
+    },
+    {
+      "jira_key": "OBR-1280",
+      "pull_request": {
+        "number": 2344,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2344",
+        "title": "OBR-1280: Add edge_group_id and site_id to routing_queue callback media settings",
+        "merged_at": "2026-08-11T18:29:53Z"
+      }
+    },
+    {
+      "jira_key": "OBR-213, OBR-723",
+      "pull_request": {
+        "number": 2347,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2347",
+        "title": "OBR-723: Add time-based conditions to campaign rules",
+        "merged_at": "2026-08-19T10:32:24Z"
+      }
+    },
+    {
+      "jira_key": "GCP-412, SQUONK-968",
+      "pull_request": {
+        "number": 2441,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2441",
+        "title": "SQUONK-968 add video chat channels resources",
+        "merged_at": "2026-08-11T18:28:08Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1622",
+      "pull_request": {
+        "number": 2442,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2442",
+        "title": "fix(knowledge_document): Export label_names and category_name as refe\u2026",
+        "merged_at": "2026-08-25T11:28:06Z"
+      }
+    },
+    {
+      "jira_key": "CPR-3051, CPR-3056, GPE-16788",
+      "pull_request": {
+        "number": 2444,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2444",
+        "title": "CPR-3056: Remove webchat media type and is_pacing_enabled from journey action map/template",
+        "merged_at": "2026-08-12T18:34:30Z"
+      }
+    },
+    {
+      "jira_key": "RELATE-25224",
+      "pull_request": {
+        "number": 2445,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2445",
+        "title": "Feat/relate 25224 routing queue identity resolution",
+        "merged_at": "2026-08-11T18:17:10Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1731",
+      "pull_request": {
+        "number": 2448,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2448",
+        "title": "Devtooling 1731",
+        "merged_at": "2026-08-13T18:14:56Z"
+      }
+    },
+    {
+      "jira_key": "CPR-3453",
+      "pull_request": {
+        "number": 2458,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2458",
+        "title": "CPR-3453 Remove genesyscloud_journey_outcome resource and data source",
+        "merged_at": "2026-08-13T12:19:18Z"
+      }
+    },
+    {
+      "jira_key": "IAM-4784",
+      "pull_request": {
+        "number": 2459,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2459",
+        "title": "IAM-4784 idp redirect forceauthn cx as code",
+        "merged_at": "2026-08-13T17:07:07Z"
+      }
+    },
+    {
+      "jira_key": "RULES-1478",
+      "pull_request": {
+        "number": 2460,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2460",
+        "title": "RULES-1478: Decision table CSV import/export",
+        "merged_at": "2026-08-25T10:02:51Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1715",
+      "pull_request": {
+        "number": 2462,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2462",
+        "title": "DEVTOOLING-1715 - Fix for task management plugin crash",
+        "merged_at": "2026-08-25T18:41:45Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1767",
+      "pull_request": {
+        "number": 2466,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2466",
+        "title": "Fix DEVTOOLING-1767",
+        "merged_at": "2026-08-11T18:22:58Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1533",
+      "pull_request": {
+        "number": 2468,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2468",
+        "title": "Bug/devtooling 1533",
+        "merged_at": "2026-08-25T20:17:04Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1512",
+      "pull_request": {
+        "number": 2469,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2469",
+        "title": "fix/DE VTOOLING 1512 - replaced api to get all contacts in all divisions",
+        "merged_at": "2026-08-25T19:57:10Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1165",
+      "pull_request": {
+        "number": 2472,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2472",
+        "title": "fix: resolve non-deterministic depends_on calculation for flow dependency",
+        "merged_at": "2026-08-13T18:47:28Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1752",
+      "pull_request": {
+        "number": 2473,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2473",
+        "title": "DEVTOOLING-1752 - Added genesyscloud_outbound_campaignrule operators to provider",
+        "merged_at": "2026-08-26T12:45:29Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1493",
+      "pull_request": {
+        "number": 2474,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2474",
+        "title": "Bug/devtooling 1493",
+        "merged_at": "2026-08-25T20:07:26Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1773",
+      "pull_request": {
+        "number": 2485,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2485",
+        "title": "fix/DEVTOOLING-1773: Fix sub_type_settings parameter shuffle in routing queue",
+        "merged_at": "2026-08-25T15:29:02Z"
+      }
+    },
+    {
+      "jira_key": "OV-4015",
+      "pull_request": {
+        "number": 2489,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2489",
+        "title": "Feat/ov 4015 add precise dialing field to voice campaign",
+        "merged_at": "2026-08-11T16:23:41Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1337",
+      "pull_request": {
+        "number": 2490,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2490",
+        "title": "DEVTOOLING-1337 - Fix function data action export and file path handling",
+        "merged_at": "2026-08-25T19:01:35Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1757",
+      "pull_request": {
+        "number": 2491,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2491",
+        "title": "DEVTOOLING-1757 fix: able to delete bullseye ring even if members are\u2026",
+        "merged_at": "2026-08-13T12:15:08Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2497,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2497",
+        "title": "Fix/sdk version update 193 to 195",
+        "merged_at": "2026-08-12T12:01:12Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2498,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2498",
+        "title": "Debug Bug Ticket Skill for Kiro IDE",
+        "merged_at": "2026-08-13T12:13:45Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1637",
+      "pull_request": {
+        "number": 2499,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2499",
+        "title": "bug/DEVTOOLING-1637: Remove cyclic depends_on from exported flows whe\u2026",
+        "merged_at": "2026-08-25T16:16:24Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1780",
+      "pull_request": {
+        "number": 2506,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2506",
+        "title": "DEVTOOLING-1780 - Add transcription engine support to speechandtextanalytics_dictionaryfeedback",
+        "merged_at": "2026-08-25T19:18:19Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1530",
+      "pull_request": {
+        "number": 2507,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2507",
+        "title": "fix/DEVTOOLING-1530: Skip unrelated datatables during filtered export of architect datatable rows",
+        "merged_at": "2026-08-19T10:01:31Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2510,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2510",
+        "title": "Fix/sdk version update 193 to 195 ava",
+        "merged_at": "2026-08-19T06:05:59Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2511,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2511",
+        "title": "No jira version update",
+        "merged_at": "2026-08-19T10:42:48Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1421",
+      "pull_request": {
+        "number": 2512,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2512",
+        "title": "DEVTOOLING-1421 - Enable Dependency Resolution for Scripts",
+        "merged_at": "2026-08-25T19:34:40Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1446",
+      "pull_request": {
+        "number": 2513,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2513",
+        "title": "DEVTOOLING-1446: Test Fix",
+        "merged_at": "2026-08-20T05:32:19Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1644",
+      "pull_request": {
+        "number": 2514,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2514",
+        "title": "feat/DEVTOOLING-1644: Add genesyscloud_integration_config standalone \u2026",
+        "merged_at": "2026-08-25T17:23:21Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1563",
+      "pull_request": {
+        "number": 2516,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2516",
+        "title": "DEVTOOLING-1563 : Add genesyscloud_access_policy resource",
+        "merged_at": "2026-08-25T17:47:56Z"
+      }
+    },
+    {
+      "jira_key": "RULES-1478, RULES-1907",
+      "pull_request": {
+        "number": 2521,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2521",
+        "title": "RULES-1907: Fix 409 \"duplicate decision table rows\" on nested-row updates",
+        "merged_at": "2026-08-27T08:32:19Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2524,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2524",
+        "title": "fixed test cases for routing skills",
+        "merged_at": "2026-08-26T08:13:23Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1622",
+      "pull_request": {
+        "number": 2531,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2531",
+        "title": "fix/DEVTOOLING-1622: Set empty label_ids and label_names when documen\u2026",
+        "merged_at": "2026-08-27T03:51:01Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "2c20640018a87b8796d6c89dae049e8d03c61f04",
+    "96853a340a5ca8c1933553b8691bc33b15c4ce2c"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

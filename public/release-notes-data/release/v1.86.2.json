@@ -1,0 +1,107 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.86.2",
+  "previous": "v1.86.1",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.86.2",
+  "release_merge_pull_request": {
+    "number": 2589,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2589",
+    "merge_commit_sha": "2cf5b814dc5ee428a0fcf20cdfaf2261ac955e54",
+    "merged_at": "2026-09-29T15:58:01Z",
+    "base_ref": "main",
+    "title": "Dev to main 1.86.2"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1711",
+      "pull_request": {
+        "number": 2446,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2446",
+        "title": "DEVTOOLING-1711 - Initial Fix for Terraform hang on plan when updating existing decision tables",
+        "merged_at": "2026-09-14T11:30:17Z"
+      }
+    },
+    {
+      "jira_key": "IAM-4803",
+      "pull_request": {
+        "number": 2508,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2508",
+        "title": "IAM-4803 Implement CX as Code changes to support Universal Logout configuration via Terraform",
+        "merged_at": "2026-09-18T09:19:00Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1446",
+      "pull_request": {
+        "number": 2557,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2557",
+        "title": "DEVTOOLING-1446: Add tests for Routing Utilization MaxInboundCalls & fix flaky tests",
+        "merged_at": "2026-09-16T09:33:36Z"
+      }
+    },
+    {
+      "jira_key": "PLUS-2895",
+      "pull_request": {
+        "number": 2562,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2562",
+        "title": "PLUS-2895: Unhide Division ID",
+        "merged_at": "2026-09-18T09:19:53Z"
+      }
+    },
+    {
+      "jira_key": "AS-5605",
+      "pull_request": {
+        "number": 2563,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2563",
+        "title": "Upgrade Genesys Go SDK from v195 to v199",
+        "merged_at": "2026-09-16T13:40:52Z"
+      }
+    },
+    {
+      "jira_key": "AS-5605",
+      "pull_request": {
+        "number": 2568,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2568",
+        "title": "AS-5605: Add all_outbound_email_addresses to genesyscloud_routing_queue",
+        "merged_at": "2026-09-28T06:29:23Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1809",
+      "pull_request": {
+        "number": 2574,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2574",
+        "title": "fix(outbound_dnclist): prevent OOM on plan for large DNC lists (DEVTO\u2026",
+        "merged_at": "2026-09-28T06:32:48Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2586,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2586",
+        "title": "test: make AOEA routing_queue acceptance test org-independent",
+        "merged_at": "2026-09-29T08:16:05Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2588,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2588",
+        "title": "fix: preserve dictionary feedback example_phrases on read and extend \u2026",
+        "merged_at": "2026-09-29T14:19:27Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "41178d4ba9dd25d678896fa39ba60337b0d86f9d",
+    "42cc4255abd7c37006e8e902dcba1fdffcb9fb81",
+    "2ecfd6be1ba8c6329c932d1e0b78feae635cc056"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

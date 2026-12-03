@@ -1,0 +1,180 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.84.2",
+  "previous": "v1.84.1",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.84.2",
+  "release_merge_pull_request": {
+    "number": 2434,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2434",
+    "merge_commit_sha": "1bd629cfded8a196abd46bb9a3a34cc873dedaee",
+    "merged_at": "2026-07-10T17:16:28Z",
+    "base_ref": "main",
+    "title": "Dev to main - 1.84.2"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1571",
+      "pull_request": {
+        "number": 2346,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2346",
+        "title": "DEVTOOLING-1571 - When trying to export \"journey\" object an exception is no longer raised",
+        "merged_at": "2026-07-07T16:46:56Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1621",
+      "pull_request": {
+        "number": 2350,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2350",
+        "title": "DEVTOOLING-1621 - knowledge base schema no longer missing content search attribute",
+        "merged_at": "2026-07-07T16:27:00Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1565",
+      "pull_request": {
+        "number": 2355,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2355",
+        "title": "DEVTOOLING-1565 - exporting genesyscloud_routing_email_route now produces export that is plannable",
+        "merged_at": "2026-07-07T16:34:02Z"
+      }
+    },
+    {
+      "jira_key": "RULES-1687",
+      "pull_request": {
+        "number": 2367,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2367",
+        "title": "RULES-1687: improve rollback after terraform timeout, increase default timeout",
+        "merged_at": "2026-07-07T16:29:17Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2375,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2375",
+        "title": "NO-JIRA: BCP Exporter improvements",
+        "merged_at": "2026-07-07T19:31:23Z"
+      }
+    },
+    {
+      "jira_key": "POSTINO-4233",
+      "pull_request": {
+        "number": 2397,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2397",
+        "title": "POSTINO-4233 Add support for email signature",
+        "merged_at": "2026-07-08T17:18:00Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2406,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2406",
+        "title": "NO-JIRA Retry export write functions that fail up to three times",
+        "merged_at": "2026-07-08T19:02:35Z"
+      }
+    },
+    {
+      "jira_key": "RULES-1399",
+      "pull_request": {
+        "number": 2408,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2408",
+        "title": "RULES-1399 Upgrade Genesys Cloud Go SDK from v191 to v193",
+        "merged_at": "2026-07-07T17:48:44Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1605, DEVTOOLING-1724, EP-370",
+      "pull_request": {
+        "number": 2412,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2412",
+        "title": "Ep 370 routing email domain graph imap settings",
+        "merged_at": "2026-07-09T09:30:06Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1737",
+      "pull_request": {
+        "number": 2413,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2413",
+        "title": "DEVTOOLING-1737: Fix panic in flow tests & user permission error - case management tests",
+        "merged_at": "2026-07-06T17:25:11Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2416,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2416",
+        "title": "Don't mark user prompts as computed when BCP is running",
+        "merged_at": "2026-07-07T19:34:29Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2418,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2418",
+        "title": "Add SECUREACTION as dependent consumer map reference to integration actions",
+        "merged_at": "2026-07-07T19:36:09Z"
+      }
+    },
+    {
+      "jira_key": "OV-3903",
+      "pull_request": {
+        "number": 2420,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2420",
+        "title": "[OV-3903] Diagnostic settings fix",
+        "merged_at": "2026-07-08T15:26:52Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2422,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2422",
+        "title": "fix: updated sdk dependecies from 189 to 193",
+        "merged_at": "2026-07-08T13:26:44Z"
+      }
+    },
+    {
+      "jira_key": "POSTINO-4233",
+      "pull_request": {
+        "number": 2427,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2427",
+        "title": "POSTINO-4233 Aligning Terraform signature values with SDK",
+        "merged_at": "2026-07-10T05:54:11Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1750",
+      "pull_request": {
+        "number": 2428,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2428",
+        "title": "DEVTOOLING-1750: Add GraphApi Tests & fix few more existing tests",
+        "merged_at": "2026-07-10T06:03:35Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2430,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2430",
+        "title": "Fix TestAccResourceRoutingEmailRouteSignature",
+        "merged_at": "2026-07-10T11:41:31Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "f955430e6bd4c0b56708d3abc06fb25a1e9031b7",
+    "cee018d02b6986e7a7ceb9815253bf927c16639a",
+    "be8f92ee95642bc267004877093b4a9468d33ab5",
+    "4cab9f9c08fbafe3ab577d8c60d96dbf27868dbc"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.61.1",
+  "previous": "v1.61.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.61.1",
+  "release_merge_pull_request": {
+    "number": 1640,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1640",
+    "merge_commit_sha": "e650705b8abf4ec96b32fef620011ef13f838b1d",
+    "merged_at": "2025-04-02T14:36:52Z",
+    "base_ref": "main",
+    "title": "Fixed the reference to Canned Response Libraries in the RoutingQueueExporter function"
+  },
+  "contributions": [],
+  "unlinked_dev_commits": [
+    "02c3084dce8553365725f6ebca2dd952787d4544",
+    "2401d06cd11c611e2e08fad99d4d6628c89a8264"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

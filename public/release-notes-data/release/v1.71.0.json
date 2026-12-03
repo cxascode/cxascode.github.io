@@ -1,0 +1,242 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.71.0",
+  "previous": "v1.70.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.71.0",
+  "release_merge_pull_request": {
+    "number": 2012,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2012",
+    "merge_commit_sha": "1b5032757ae3c638297cbfa48b6f75c24a4ccec3",
+    "merged_at": "2025-11-13T12:13:03Z",
+    "base_ref": "main",
+    "title": "[Release] Dev to Main"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1289",
+      "pull_request": {
+        "number": 1913,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1913",
+        "title": "[Devtooling-1289] 'genesyscloud_route_queue' Added missing 'max_retry_count' and 'retry_delay_seconds' attributes",
+        "merged_at": "2025-11-12T13:09:34Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1408",
+      "pull_request": {
+        "number": 1933,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1933",
+        "title": "Fix DEVTOOLING-1408 Don't prevent creating a script resource if it has a matching name",
+        "merged_at": "2025-11-07T12:45:21Z"
+      }
+    },
+    {
+      "jira_key": "RULES-992",
+      "pull_request": {
+        "number": 1937,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1937",
+        "title": "RULES-992: Add schema lists types to Rules Schema Resources",
+        "merged_at": "2025-10-21T08:17:25Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1124",
+      "pull_request": {
+        "number": 1945,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1945",
+        "title": "Fix DEVTOOLING-1124",
+        "merged_at": "2025-11-07T12:56:47Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1423",
+      "pull_request": {
+        "number": 1964,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1964",
+        "title": "[Devtooling-1423] Go SDK upgrade v171",
+        "merged_at": "2025-10-31T11:39:55Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1965,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1965",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.12 to 1.31.14",
+        "merged_at": "2025-10-23T11:03:58Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1968,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1968",
+        "title": "Bump github.com/aws/aws-sdk-go-v2 from 1.39.3 to 1.39.4",
+        "merged_at": "2025-10-28T11:19:29Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1969,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1969",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.88.4 to 1.88.7",
+        "merged_at": "2025-10-28T14:28:52Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1970,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1970",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.14 to 1.31.15",
+        "merged_at": "2025-10-28T17:09:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1433",
+      "pull_request": {
+        "number": 1971,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1971",
+        "title": "Fixes DEVTOOLING-1433 - Response Assets do not cleanly export",
+        "merged_at": "2025-11-07T13:49:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1972,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1972",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.88.7 to 1.89.0",
+        "merged_at": "2025-10-29T10:27:55Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1371",
+      "pull_request": {
+        "number": 1973,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1973",
+        "title": "added extra log statments for DEVTOOLING-1371",
+        "merged_at": "2025-10-30T20:09:14Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1975,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1975",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.15 to 1.31.16",
+        "merged_at": "2025-10-31T13:26:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1423",
+      "pull_request": {
+        "number": 1978,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1978",
+        "title": "[No-jira] fix Devtooling-1423 SDK import update for file",
+        "merged_at": "2025-10-31T13:06:31Z"
+      }
+    },
+    {
+      "jira_key": "RULES-993",
+      "pull_request": {
+        "number": 1980,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1980",
+        "title": "RULES-993: Add string list type columns to decision table resources",
+        "merged_at": "2025-11-05T14:44:14Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1981,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1981",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.9 to 4.25.10",
+        "merged_at": "2025-11-04T09:13:25Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1167",
+      "pull_request": {
+        "number": 1982,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1982",
+        "title": "[Devtooling-1167] Error when changing queue from bullseye to standard routing",
+        "merged_at": "2025-11-07T13:49:09Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1984,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1984",
+        "title": "bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.89.0 to 1.89.2",
+        "merged_at": "2025-11-05T11:22:23Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1986,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1986",
+        "title": "bump github.com/aws/aws-sdk-go-v2/config from 1.31.16 to 1.31.17",
+        "merged_at": "2025-11-05T11:34:17Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1989,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1989",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.89.2 to 1.90.0",
+        "merged_at": "2025-11-06T10:46:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1449",
+      "pull_request": {
+        "number": 1991,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1991",
+        "title": "Devtooling-1449: Nil Pointer Error",
+        "merged_at": "2025-11-09T22:40:10Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1996,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1996",
+        "title": "fix build issue",
+        "merged_at": "2025-11-11T12:43:58Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2005,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2005",
+        "title": "[No Jira] Docs Fix",
+        "merged_at": "2025-11-12T11:11:18Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2008,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2008",
+        "title": "fix unit test",
+        "merged_at": "2025-11-12T15:34:55Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "5bfe287973d138d45edbeb7adf406c8933aa3d4e",
+    "d83523413aa18682fa6738fb64f22a21182558bb",
+    "a93aab7f8067d19d132432364cce5a97f9fb1dad"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

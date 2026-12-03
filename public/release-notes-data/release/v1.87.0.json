@@ -1,0 +1,403 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.87.0",
+  "previous": "v1.86.2",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.87.0",
+  "release_merge_pull_request": {
+    "number": 2619,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2619",
+    "merge_commit_sha": "694c12d26b296a4868d1d01d312f8fc08ddfeba6",
+    "merged_at": "2026-10-09T16:13:19Z",
+    "base_ref": "main",
+    "title": "merging dev to main 1.87"
+  },
+  "contributions": [
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2436,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2436",
+        "title": "[No Jira] Bug Fixes and MRMO Improvements",
+        "merged_at": "2026-10-07T17:28:06Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1774",
+      "pull_request": {
+        "number": 2481,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2481",
+        "title": "Fixes DEVTOOLING-1774 by re-sending file content on upload retries",
+        "merged_at": "2026-09-30T14:53:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1794",
+      "pull_request": {
+        "number": 2517,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2517",
+        "title": "DEVTOOLING-1794 : Add integration_type filter to genesyscloud_integration data source",
+        "merged_at": "2026-09-30T17:48:26Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1631",
+      "pull_request": {
+        "number": 2518,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2518",
+        "title": "Fix pagination for responsemanagement_response data source with library_id",
+        "merged_at": "2026-10-07T11:16:15Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1796",
+      "pull_request": {
+        "number": 2519,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2519",
+        "title": "DEVTOOLING-1796 - genesyscloud_outbound_attempt_limit.reset_period now supports \"DAYS_xx\" values",
+        "merged_at": "2026-09-30T17:23:45Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1764",
+      "pull_request": {
+        "number": 2520,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2520",
+        "title": "DEVTOOLING-1764 - Fix missing bullseye member_groups on routing queue export",
+        "merged_at": "2026-10-02T11:05:52Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1798",
+      "pull_request": {
+        "number": 2523,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2523",
+        "title": "DEVTOOLING-1798: schema validation for timeout_seconds ( ranges from 1 to 15 seconds )\u2026",
+        "merged_at": "2026-09-30T17:49:32Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2529,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2529",
+        "title": "Potential fix for #2509",
+        "merged_at": "2026-10-07T09:08:44Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1403",
+      "pull_request": {
+        "number": 2539,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2539",
+        "title": "DEVTOOLING-1403 - genesyscloud_speechandtextanalytics_sentimentfeedback resource",
+        "merged_at": "2026-09-30T18:11:29Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1400",
+      "pull_request": {
+        "number": 2540,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2540",
+        "title": "DEVTOOLING-1400 - genesyscloud_recording_settings resource",
+        "merged_at": "2026-09-30T18:26:58Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1401",
+      "pull_request": {
+        "number": 2541,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2541",
+        "title": "DEVTOOLING-1401: genesyscloud_speechandtextanalytics_settings resource",
+        "merged_at": "2026-10-06T16:48:00Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1723",
+      "pull_request": {
+        "number": 2543,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2543",
+        "title": "fix:Devtooling-1723 turned of duplicate role which is increasing payi\u2026",
+        "merged_at": "2026-10-07T16:05:33Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1797",
+      "pull_request": {
+        "number": 2546,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2546",
+        "title": "DEVTOOLING-1797: Strip org-specific GUIDs from exported function-data-action config",
+        "merged_at": "2026-10-08T08:59:18Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1530, DEVTOOLING-1789",
+      "pull_request": {
+        "number": 2548,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2548",
+        "title": "Keep datatable during filtered row export unless anchored pattern exc\u2026",
+        "merged_at": "2026-10-01T16:40:08Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1783",
+      "pull_request": {
+        "number": 2549,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2549",
+        "title": "DEVTOOLING-1783 - genesyscloud_integration_action apply no longer fails looking for a missing zip",
+        "merged_at": "2026-10-02T11:06:29Z"
+      }
+    },
+    {
+      "jira_key": "WORKITEMS-8335",
+      "pull_request": {
+        "number": 2551,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2551",
+        "title": "feat: WORKITEMS-8335 - add missing genesyscloud_task_management_worktype attributes",
+        "merged_at": "2026-10-09T05:10:41Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1810",
+      "pull_request": {
+        "number": 2554,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2554",
+        "title": "DEVTOOLING-1810: Preserve user config on export when export_computed=\u2026",
+        "merged_at": "2026-10-07T16:22:17Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2555,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2555",
+        "title": "Add resource-creation skill and steering files for kiro",
+        "merged_at": "2026-10-01T16:41:31Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1404",
+      "pull_request": {
+        "number": 2556,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2556",
+        "title": "DEVTOOLING-1404 : Create genesyscloud_speechandtextanalytics_category",
+        "merged_at": "2026-10-01T17:06:41Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1677",
+      "pull_request": {
+        "number": 2559,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2559",
+        "title": "Fixed prompt filename GUID issue",
+        "merged_at": "2026-10-05T14:08:59Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1811",
+      "pull_request": {
+        "number": 2560,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2560",
+        "title": "DEVTOOLING-1811 - Fix 400 when clearing worktype status transition destinations",
+        "merged_at": "2026-09-30T15:43:01Z"
+      }
+    },
+    {
+      "jira_key": "JM-6828",
+      "pull_request": {
+        "number": 2561,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2561",
+        "title": "feat: JM-6828 CX as Code - Journey View Chart rank",
+        "merged_at": "2026-10-01T16:13:10Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-615",
+      "pull_request": {
+        "number": 2564,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2564",
+        "title": "MRMO-615 Failure refactor",
+        "merged_at": "2026-10-07T11:53:19Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1812",
+      "pull_request": {
+        "number": 2565,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2565",
+        "title": "feat: DEVTOOLING-1812: Configure auto-created Open/Closed statuses on\u2026",
+        "merged_at": "2026-10-07T16:41:30Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1817",
+      "pull_request": {
+        "number": 2569,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2569",
+        "title": "DEVTOOLING-1817 - Add Default Media Language in Routing Queue",
+        "merged_at": "2026-10-01T17:07:36Z"
+      }
+    },
+    {
+      "jira_key": "LM-4598",
+      "pull_request": {
+        "number": 2575,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2575",
+        "title": "[LM-4598] - Add contact list retention fields",
+        "merged_at": "2026-10-06T09:11:04Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1496",
+      "pull_request": {
+        "number": 2576,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2576",
+        "title": "DEVTOOLING-1496: add create_stubs option to architect flow deploy jobs",
+        "merged_at": "2026-09-30T14:42:33Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1185",
+      "pull_request": {
+        "number": 2581,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2581",
+        "title": "DEVTOOLING-1185 speechandtextanalytics-program resource",
+        "merged_at": "2026-10-06T16:47:44Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1539, DEVTOOLING-1622, DEVTOOLING-1708, DEVTOOLING-1821",
+      "pull_request": {
+        "number": 2584,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2584",
+        "title": "fix(DEVTOOLING-1821): resolve knowledge_document label and category n\u2026",
+        "merged_at": "2026-10-07T17:01:24Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1805",
+      "pull_request": {
+        "number": 2587,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2587",
+        "title": "[DEVTOOLING-1805] - fix(location): resolve perpetual notes diff on genesyscloud_location",
+        "merged_at": "2026-10-01T17:28:07Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1826",
+      "pull_request": {
+        "number": 2590,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2590",
+        "title": "DEVTOOLING-1826 - Fix external contacts organization export in division-aware orgs",
+        "merged_at": "2026-09-30T14:57:03Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1838",
+      "pull_request": {
+        "number": 2591,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2591",
+        "title": "Feature/devtooling 1838",
+        "merged_at": "2026-10-01T06:52:18Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1829, SAGE-1169",
+      "pull_request": {
+        "number": 2593,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2593",
+        "title": "DEVTOOLING-1829: add dynamic turn instructions (repetition checks) to AVA version",
+        "merged_at": "2026-10-06T09:28:26Z"
+      }
+    },
+    {
+      "jira_key": "WORKITEMS-9171",
+      "pull_request": {
+        "number": 2595,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2595",
+        "title": "bug: WORKITEMS-9171 - Fix a bug where default status update was silently dropped",
+        "merged_at": "2026-10-07T17:02:43Z"
+      }
+    },
+    {
+      "jira_key": "RULES-1999",
+      "pull_request": {
+        "number": 2596,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2596",
+        "title": "RULES-1999: Decision table export fails hard on concurrent-export-job limit (403)",
+        "merged_at": "2026-10-06T12:01:01Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1837",
+      "pull_request": {
+        "number": 2599,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2599",
+        "title": "DEVTOOLING-1837 - Data source support introduce for organization_presence_definition resource",
+        "merged_at": "2026-10-06T16:48:56Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1815",
+      "pull_request": {
+        "number": 2600,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2600",
+        "title": "bug/devtooling1815 - status_id composite issue fix",
+        "merged_at": "2026-10-07T11:26:23Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1814",
+      "pull_request": {
+        "number": 2602,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2602",
+        "title": "bug/DEVTOOLING 1814 - Reduce genesyscloud_user updates for BCP export/state sync",
+        "merged_at": "2026-10-07T12:15:22Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1816",
+      "pull_request": {
+        "number": 2603,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2603",
+        "title": "fix(routing_queue): strip unresolvable script GUIDs from default_script_ids during export",
+        "merged_at": "2026-10-07T11:49:32Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2613,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2613",
+        "title": "Bug/no jira dev - issue fixes",
+        "merged_at": "2026-10-09T05:13:09Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2616,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2616",
+        "title": "Fix flaky and stale acceptance tests, add export coverage for new speech/text analytics and recording resources",
+        "merged_at": "2026-10-09T12:05:23Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2617,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2617",
+        "title": "test: don't pin AVA version model to Preview (API returns Stable after APT-1->APT-2 migration)",
+        "merged_at": "2026-10-09T11:49:33Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "2cf5b814dc5ee428a0fcf20cdfaf2261ac955e54",
+    "6384539b5dd5420cb190a26b11f307e9a7dc1928"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

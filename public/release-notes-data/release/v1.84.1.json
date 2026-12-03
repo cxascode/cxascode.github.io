@@ -1,0 +1,71 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.84.1",
+  "previous": "v1.84.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.84.1",
+  "release_merge_pull_request": {
+    "number": 2403,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2403",
+    "merge_commit_sha": "f955430e6bd4c0b56708d3abc06fb25a1e9031b7",
+    "merged_at": "2026-07-01T12:39:31Z",
+    "base_ref": "main",
+    "title": "Dev to main v1.84.1"
+  },
+  "contributions": [
+    {
+      "jira_key": "EP-370",
+      "pull_request": {
+        "number": 2383,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2383",
+        "title": "Ep 370 routing email domain graph imap settings",
+        "merged_at": "2026-06-29T10:26:03Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2395,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2395",
+        "title": "[NO-JIRA] Ran `go fmt ./...` and `make docs`",
+        "merged_at": "2026-06-25T13:43:55Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1446, DEVTOOLING-1701",
+      "pull_request": {
+        "number": 2398,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2398",
+        "title": "DEVTOOLING-1701 DEVTOOLING-1446: Re-apply test fixes lost",
+        "merged_at": "2026-06-29T06:47:44Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1729",
+      "pull_request": {
+        "number": 2401,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2401",
+        "title": "Bug/devtooling 1729",
+        "merged_at": "2026-06-30T17:34:34Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2402,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2402",
+        "title": "Fix TestAccResourceSurveyFormsPublishedAndUnpublished",
+        "merged_at": "2026-07-01T06:52:42Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "a2aff0b3bba3c995773347df5991925ebd2e1dcc",
+    "3810aa948809eef35fab223ba18aeba1fcd599a8",
+    "4a4dd1ec1a5ef521e0861c77af3a1cfa0cb242cf"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

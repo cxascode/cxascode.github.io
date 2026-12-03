@@ -1,0 +1,25 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.68.1",
+  "previous": "v1.67.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.68.1",
+  "release_merge_pull_request": {
+    "number": 1818,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1818",
+    "merge_commit_sha": "1a6765684a9a1f968bec13c4f6657e96f1d5a10b",
+    "merged_at": "2025-08-11T08:50:42Z",
+    "base_ref": "main",
+    "title": "Fix pool tests"
+  },
+  "contributions": [],
+  "unlinked_dev_commits": [
+    "040a4d18b3ef130dd69d5f9f4f8a68b7712922c7",
+    "74dd11f9f9f29734ed06a3bf44438f9140d1742a",
+    "e8d71ad3389659c38b590cb475977bb8ad9ad29d"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.74.0",
+  "previous": "v1.73.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.74.0",
+  "release_merge_pull_request": {
+    "number": 2099,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2099",
+    "merge_commit_sha": "2a45f56a5c857ff536a705e1d16a1653049deda0",
+    "merged_at": "2026-01-15T12:00:21Z",
+    "base_ref": "main",
+    "title": "Dev to main"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1442",
+      "pull_request": {
+        "number": 2037,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2037",
+        "title": "[Devtooling 1442] Inactivity Timeout Seconds",
+        "merged_at": "2026-01-13T10:08:15Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-147",
+      "pull_request": {
+        "number": 2066,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2066",
+        "title": "Changes to support flow replication in MRMO",
+        "merged_at": "2026-01-08T11:14:32Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1507",
+      "pull_request": {
+        "number": 2068,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2068",
+        "title": "[Devtooling-1507] Updated task_management_workitem to align with upcoming api changes",
+        "merged_at": "2026-01-12T16:24:25Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2071,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2071",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.94.0 to 1.95.0",
+        "merged_at": "2025-12-24T11:42:31Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2072,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2072",
+        "title": "[No Jira] Go SDK Upgrade v176",
+        "merged_at": "2026-01-05T10:57:02Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2075,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2075",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.11 to 4.25.12",
+        "merged_at": "2026-01-05T10:51:08Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1492",
+      "pull_request": {
+        "number": 2077,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2077",
+        "title": "Devtooling-1492",
+        "merged_at": "2026-01-12T11:14:22Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1494",
+      "pull_request": {
+        "number": 2083,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2083",
+        "title": "Export teams with member_ids as empty list when no members",
+        "merged_at": "2026-01-12T11:59:08Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2084,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2084",
+        "title": "Bump github.com/nyaruka/phonenumbers from 1.6.7 to 1.6.8",
+        "merged_at": "2026-01-12T11:13:18Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2087,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2087",
+        "title": "bump golang.org/x/text from 0.32.0 to 0.33.0",
+        "merged_at": "2026-01-12T10:07:22Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2088,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2088",
+        "title": "bump gonum.org/v1/gonum from 0.16.0 to 0.17.0",
+        "merged_at": "2026-01-12T11:10:58Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2089,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2089",
+        "title": "bump github.com/aws/aws-sdk-go-v2/config from 1.32.6 to 1.32.7",
+        "merged_at": "2026-01-12T11:12:49Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2091,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2091",
+        "title": "[No-Jira] fix docs for apple integration",
+        "merged_at": "2026-01-12T11:19:43Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2092,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2092",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.95.0 to 1.95.1",
+        "merged_at": "2026-01-13T10:07:14Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2093,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2093",
+        "title": "bump golang.org/x/net from 0.48.0 to 0.49.0",
+        "merged_at": "2026-01-13T10:07:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2100,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2100",
+        "title": "Fix Dev",
+        "merged_at": "2026-01-15T11:41:06Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "efe8a6342ab8f919912c1302715ee006aa7f3977",
+    "984b80851a90fe8ccf994a4865b93ed6461a4f3a",
+    "6b5b8c4326f6537469b778ee154bc74b19d61e29"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

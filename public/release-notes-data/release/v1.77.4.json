@@ -1,0 +1,27 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.77.4",
+  "previous": "v1.77.3",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.77.4",
+  "release_merge_pull_request": {
+    "number": 2244,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2244",
+    "merge_commit_sha": "7538eb82b88f8838807849f4d650cd76430ea474",
+    "merged_at": "2026-03-27T14:26:31Z",
+    "base_ref": "main",
+    "title": "Add Knowledge Document Data Source and Data Source Export Support for Knowledge Resources (main)"
+  },
+  "contributions": [],
+  "unlinked_dev_commits": [
+    "bd898ee05c61b6c67f5f86d831f7cb0a0c5b693f",
+    "1d8adfcfd6b661bb125b4c1c5aa61c43288fac18",
+    "e5e17d06b23af170eec8914f76cd35b1fb658d22",
+    "750ec00aa99880f9105f6d32d6f0bc9faa666d63",
+    "13e9a91547a64c717399072c85cc64a0453f2579"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

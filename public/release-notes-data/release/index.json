@@ -1,0 +1,369 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "releases": [
+    {
+      "version": "v1.89.0",
+      "previous": "v1.88.0",
+      "path": "/release-notes-data/release/v1.89.0.json",
+      "markdown_path": "/release-notes-data/release/v1.89.0.md",
+      "contribution_count": 28
+    },
+    {
+      "version": "v1.88.0",
+      "previous": "v1.87.1",
+      "path": "/release-notes-data/release/v1.88.0.json",
+      "markdown_path": "/release-notes-data/release/v1.88.0.md",
+      "contribution_count": 15
+    },
+    {
+      "version": "v1.87.1",
+      "previous": "v1.87.0",
+      "path": "/release-notes-data/release/v1.87.1.json",
+      "markdown_path": "/release-notes-data/release/v1.87.1.md",
+      "contribution_count": 5
+    },
+    {
+      "version": "v1.87.0",
+      "previous": "v1.86.2",
+      "path": "/release-notes-data/release/v1.87.0.json",
+      "markdown_path": "/release-notes-data/release/v1.87.0.md",
+      "contribution_count": 42
+    },
+    {
+      "version": "v1.86.2",
+      "previous": "v1.86.1",
+      "path": "/release-notes-data/release/v1.86.2.json",
+      "markdown_path": "/release-notes-data/release/v1.86.2.md",
+      "contribution_count": 9
+    },
+    {
+      "version": "v1.86.1",
+      "previous": "v1.86.0",
+      "path": "/release-notes-data/release/v1.86.1.json",
+      "markdown_path": "/release-notes-data/release/v1.86.1.md",
+      "contribution_count": 5
+    },
+    {
+      "version": "v1.86.0",
+      "previous": "v1.85.0",
+      "path": "/release-notes-data/release/v1.86.0.json",
+      "markdown_path": "/release-notes-data/release/v1.86.0.md",
+      "contribution_count": 36
+    },
+    {
+      "version": "v1.85.0",
+      "previous": "v1.84.2",
+      "path": "/release-notes-data/release/v1.85.0.json",
+      "markdown_path": "/release-notes-data/release/v1.85.0.md",
+      "contribution_count": 29
+    },
+    {
+      "version": "v1.84.2",
+      "previous": "v1.84.1",
+      "path": "/release-notes-data/release/v1.84.2.json",
+      "markdown_path": "/release-notes-data/release/v1.84.2.md",
+      "contribution_count": 17
+    },
+    {
+      "version": "v1.84.1",
+      "previous": "v1.84.0",
+      "path": "/release-notes-data/release/v1.84.1.json",
+      "markdown_path": "/release-notes-data/release/v1.84.1.md",
+      "contribution_count": 5
+    },
+    {
+      "version": "v1.84.0",
+      "previous": "v1.83.0",
+      "path": "/release-notes-data/release/v1.84.0.json",
+      "markdown_path": "/release-notes-data/release/v1.84.0.md",
+      "contribution_count": 19
+    },
+    {
+      "version": "v1.83.0",
+      "previous": "v1.82.0",
+      "path": "/release-notes-data/release/v1.83.0.json",
+      "markdown_path": "/release-notes-data/release/v1.83.0.md",
+      "contribution_count": 5
+    },
+    {
+      "version": "v1.82.0",
+      "previous": "v1.81.0",
+      "path": "/release-notes-data/release/v1.82.0.json",
+      "markdown_path": "/release-notes-data/release/v1.82.0.md",
+      "contribution_count": 18
+    },
+    {
+      "version": "v1.81.0",
+      "previous": "v1.80.0",
+      "path": "/release-notes-data/release/v1.81.0.json",
+      "markdown_path": "/release-notes-data/release/v1.81.0.md",
+      "contribution_count": 3
+    },
+    {
+      "version": "v1.80.0",
+      "previous": "v1.79.2",
+      "path": "/release-notes-data/release/v1.80.0.json",
+      "markdown_path": "/release-notes-data/release/v1.80.0.md",
+      "contribution_count": 25
+    },
+    {
+      "version": "v1.79.2",
+      "previous": "v1.79.1",
+      "path": "/release-notes-data/release/v1.79.2.json",
+      "markdown_path": "/release-notes-data/release/v1.79.2.md",
+      "contribution_count": 3
+    },
+    {
+      "version": "v1.79.1",
+      "previous": "v1.79.0",
+      "path": "/release-notes-data/release/v1.79.1.json",
+      "markdown_path": "/release-notes-data/release/v1.79.1.md",
+      "contribution_count": 3
+    },
+    {
+      "version": "v1.79.0",
+      "previous": "v1.78.0",
+      "path": "/release-notes-data/release/v1.79.0.json",
+      "markdown_path": "/release-notes-data/release/v1.79.0.md",
+      "contribution_count": 20
+    },
+    {
+      "version": "v1.78.0",
+      "previous": "v1.77.4",
+      "path": "/release-notes-data/release/v1.78.0.json",
+      "markdown_path": "/release-notes-data/release/v1.78.0.md",
+      "contribution_count": 223
+    },
+    {
+      "version": "v1.77.4",
+      "previous": "v1.77.3",
+      "path": "/release-notes-data/release/v1.77.4.json",
+      "markdown_path": "/release-notes-data/release/v1.77.4.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.77.3",
+      "previous": "v1.77.2",
+      "path": "/release-notes-data/release/v1.77.3.json",
+      "markdown_path": "/release-notes-data/release/v1.77.3.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.77.2",
+      "previous": "v1.77.0",
+      "path": "/release-notes-data/release/v1.77.2.json",
+      "markdown_path": "/release-notes-data/release/v1.77.2.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.77.0",
+      "previous": "v1.76.2",
+      "path": "/release-notes-data/release/v1.77.0.json",
+      "markdown_path": "/release-notes-data/release/v1.77.0.md",
+      "contribution_count": 26
+    },
+    {
+      "version": "v1.76.2",
+      "previous": "v1.76.1",
+      "path": "/release-notes-data/release/v1.76.2.json",
+      "markdown_path": "/release-notes-data/release/v1.76.2.md",
+      "contribution_count": 1
+    },
+    {
+      "version": "v1.76.1",
+      "previous": "v1.76.0",
+      "path": "/release-notes-data/release/v1.76.1.json",
+      "markdown_path": "/release-notes-data/release/v1.76.1.md",
+      "contribution_count": 2
+    },
+    {
+      "version": "v1.76.0",
+      "previous": "v1.75.1",
+      "path": "/release-notes-data/release/v1.76.0.json",
+      "markdown_path": "/release-notes-data/release/v1.76.0.md",
+      "contribution_count": 26
+    },
+    {
+      "version": "v1.75.1",
+      "previous": "v1.75.0",
+      "path": "/release-notes-data/release/v1.75.1.json",
+      "markdown_path": "/release-notes-data/release/v1.75.1.md",
+      "contribution_count": 3
+    },
+    {
+      "version": "v1.75.0",
+      "previous": "v1.74.0",
+      "path": "/release-notes-data/release/v1.75.0.json",
+      "markdown_path": "/release-notes-data/release/v1.75.0.md",
+      "contribution_count": 14
+    },
+    {
+      "version": "v1.74.0",
+      "previous": "v1.73.0",
+      "path": "/release-notes-data/release/v1.74.0.json",
+      "markdown_path": "/release-notes-data/release/v1.74.0.md",
+      "contribution_count": 16
+    },
+    {
+      "version": "v1.73.0",
+      "previous": "v1.72.2",
+      "path": "/release-notes-data/release/v1.73.0.json",
+      "markdown_path": "/release-notes-data/release/v1.73.0.md",
+      "contribution_count": 21
+    },
+    {
+      "version": "v1.72.2",
+      "previous": "v1.71.1",
+      "path": "/release-notes-data/release/v1.72.2.json",
+      "markdown_path": "/release-notes-data/release/v1.72.2.md",
+      "contribution_count": 36
+    },
+    {
+      "version": "v1.71.1",
+      "previous": "v1.71.0",
+      "path": "/release-notes-data/release/v1.71.1.json",
+      "markdown_path": "/release-notes-data/release/v1.71.1.md",
+      "contribution_count": 1
+    },
+    {
+      "version": "v1.71.0",
+      "previous": "v1.70.0",
+      "path": "/release-notes-data/release/v1.71.0.json",
+      "markdown_path": "/release-notes-data/release/v1.71.0.md",
+      "contribution_count": 24
+    },
+    {
+      "version": "v1.70.0",
+      "previous": "v1.69.3",
+      "path": "/release-notes-data/release/v1.70.0.json",
+      "markdown_path": "/release-notes-data/release/v1.70.0.md",
+      "contribution_count": 231
+    },
+    {
+      "version": "v1.69.3",
+      "previous": "v1.69.2",
+      "path": "/release-notes-data/release/v1.69.3.json",
+      "markdown_path": "/release-notes-data/release/v1.69.3.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.69.2",
+      "previous": "v1.69.0",
+      "path": "/release-notes-data/release/v1.69.2.json",
+      "markdown_path": "/release-notes-data/release/v1.69.2.md",
+      "contribution_count": 1
+    },
+    {
+      "version": "v1.69.0",
+      "previous": "v1.68.6",
+      "path": "/release-notes-data/release/v1.69.0.json",
+      "markdown_path": "/release-notes-data/release/v1.69.0.md",
+      "contribution_count": 21
+    },
+    {
+      "version": "v1.68.6",
+      "previous": "v1.68.5",
+      "path": "/release-notes-data/release/v1.68.6.json",
+      "markdown_path": "/release-notes-data/release/v1.68.6.md",
+      "contribution_count": 10
+    },
+    {
+      "version": "v1.68.5",
+      "previous": "v1.68.4",
+      "path": "/release-notes-data/release/v1.68.5.json",
+      "markdown_path": "/release-notes-data/release/v1.68.5.md",
+      "contribution_count": 15
+    },
+    {
+      "version": "v1.68.4",
+      "previous": "v1.68.3",
+      "path": "/release-notes-data/release/v1.68.4.json",
+      "markdown_path": "/release-notes-data/release/v1.68.4.md",
+      "contribution_count": 227
+    },
+    {
+      "version": "v1.68.3",
+      "previous": "v1.68.2",
+      "path": "/release-notes-data/release/v1.68.3.json",
+      "markdown_path": "/release-notes-data/release/v1.68.3.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.68.2",
+      "previous": "v1.68.1",
+      "path": "/release-notes-data/release/v1.68.2.json",
+      "markdown_path": "/release-notes-data/release/v1.68.2.md",
+      "contribution_count": 229
+    },
+    {
+      "version": "v1.68.1",
+      "previous": "v1.67.0",
+      "path": "/release-notes-data/release/v1.68.1.json",
+      "markdown_path": "/release-notes-data/release/v1.68.1.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.67.0",
+      "previous": "v1.66.0",
+      "path": "/release-notes-data/release/v1.67.0.json",
+      "markdown_path": "/release-notes-data/release/v1.67.0.md",
+      "contribution_count": 22
+    },
+    {
+      "version": "v1.66.0",
+      "previous": "v1.65.0",
+      "path": "/release-notes-data/release/v1.66.0.json",
+      "markdown_path": "/release-notes-data/release/v1.66.0.md",
+      "contribution_count": 15
+    },
+    {
+      "version": "v1.65.0",
+      "previous": "v1.64.1",
+      "path": "/release-notes-data/release/v1.65.0.json",
+      "markdown_path": "/release-notes-data/release/v1.65.0.md",
+      "contribution_count": 234
+    },
+    {
+      "version": "v1.64.1",
+      "previous": "v1.64.0",
+      "path": "/release-notes-data/release/v1.64.1.json",
+      "markdown_path": "/release-notes-data/release/v1.64.1.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.64.0",
+      "previous": "v1.63.0",
+      "path": "/release-notes-data/release/v1.64.0.json",
+      "markdown_path": "/release-notes-data/release/v1.64.0.md",
+      "contribution_count": 35
+    },
+    {
+      "version": "v1.63.0",
+      "previous": "v1.62.0",
+      "path": "/release-notes-data/release/v1.63.0.json",
+      "markdown_path": "/release-notes-data/release/v1.63.0.md",
+      "contribution_count": 29
+    },
+    {
+      "version": "v1.62.0",
+      "previous": "v1.61.1",
+      "path": "/release-notes-data/release/v1.62.0.json",
+      "markdown_path": "/release-notes-data/release/v1.62.0.md",
+      "contribution_count": 226
+    },
+    {
+      "version": "v1.61.1",
+      "previous": "v1.61.0",
+      "path": "/release-notes-data/release/v1.61.1.json",
+      "markdown_path": "/release-notes-data/release/v1.61.1.md",
+      "contribution_count": 0
+    },
+    {
+      "version": "v1.61.0",
+      "previous": "v1.60.0",
+      "path": "/release-notes-data/release/v1.61.0.json",
+      "markdown_path": "/release-notes-data/release/v1.61.0.md",
+      "contribution_count": 11
+    }
+  ]
+}

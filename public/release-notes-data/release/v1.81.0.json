@@ -1,0 +1,52 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.81.0",
+  "previous": "v1.80.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.81.0",
+  "release_merge_pull_request": {
+    "number": 2343,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2343",
+    "merge_commit_sha": "b26ea65b96c133c9515dbd3b77a1733e475e7e07",
+    "merged_at": "2026-05-26T16:24:22Z",
+    "base_ref": "main",
+    "title": "Dev to main"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1690",
+      "pull_request": {
+        "number": 2323,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2323",
+        "title": "feat(auth_role): Suppress wildcard permission diff and add deprecation warning",
+        "merged_at": "2026-05-22T17:29:07Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1695",
+      "pull_request": {
+        "number": 2336,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2336",
+        "title": "Feature/devtooling 1695",
+        "merged_at": "2026-05-20T14:31:54Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2342,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2342",
+        "title": "Auth issue nojira",
+        "merged_at": "2026-05-26T15:06:42Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "11cdabf1dfc6a66da92580d065b4e4b9ea7f95bf",
+    "65a891cc5fb63a1b194659f5c5a9d1ebf77fb822"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

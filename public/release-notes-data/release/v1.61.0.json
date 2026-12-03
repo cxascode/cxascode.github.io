@@ -1,0 +1,124 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.61.0",
+  "previous": "v1.60.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.61.0",
+  "release_merge_pull_request": {
+    "number": 1629,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1629",
+    "merge_commit_sha": "02c3084dce8553365725f6ebca2dd952787d4544",
+    "merged_at": "2025-03-27T09:17:04Z",
+    "base_ref": "main",
+    "title": "Merging dev into main for v1.61.0"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1112",
+      "pull_request": {
+        "number": 1597,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1597",
+        "title": "DEVTOOLING-1112 Remove the feature toggle for outbound routes and promote the outbound routes resource",
+        "merged_at": "2025-03-24T15:09:06Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1117",
+      "pull_request": {
+        "number": 1602,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1602",
+        "title": "Fix/devtooling 1117",
+        "merged_at": "2025-03-24T15:07:48Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-639",
+      "pull_request": {
+        "number": 1607,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1607",
+        "title": "Using archy export service in architect flow exporter",
+        "merged_at": "2025-03-25T21:08:31Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1137",
+      "pull_request": {
+        "number": 1612,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1612",
+        "title": "Fixes DEVTOOLING-1137 by only outputting unresolveable attributes for non-data resource block types",
+        "merged_at": "2025-03-21T10:04:39Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1613,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1613",
+        "title": "Fixes Issue #1360",
+        "merged_at": "2025-03-25T10:20:49Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1620,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1620",
+        "title": "Bump github.com/nyaruka/phonenumbers from 1.5.0 to 1.6.0",
+        "merged_at": "2025-03-21T10:05:45Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1621,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1621",
+        "title": "Fixes Issue #1618",
+        "merged_at": "2025-03-25T10:17:17Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1623,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1623",
+        "title": "Bump gonum.org/v1/gonum from 0.15.0 to 0.16.0",
+        "merged_at": "2025-03-24T09:45:19Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1624,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1624",
+        "title": "Fixing some vetting errors",
+        "merged_at": "2025-03-25T09:31:03Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1625,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1625",
+        "title": "No-JIRA: Updating codeowner",
+        "merged_at": "2025-03-25T11:52:28Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1626,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1626",
+        "title": "Fixed export unit test",
+        "merged_at": "2025-03-26T13:00:16Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "b1e027e686d5bf1dcfef93338f9237147df37094",
+    "6143df0bf86d2e54803dd16020cb414b7a6e3d82"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

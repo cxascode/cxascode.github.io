@@ -1,0 +1,24 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.64.1",
+  "previous": "v1.64.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.64.1",
+  "release_merge_pull_request": {
+    "number": 1739,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1739",
+    "merge_commit_sha": "e13280d13693fa3565b1c9b5741913fecec5fc35",
+    "merged_at": "2025-05-27T10:19:54Z",
+    "base_ref": "main",
+    "title": "Referential link between scripts and divisions was missing"
+  },
+  "contributions": [],
+  "unlinked_dev_commits": [
+    "0088362899ade15ffbbb16adda4bfebedf076f10",
+    "a8247f6dd0f11969a8d4f6ac0061a34ac4940b08"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

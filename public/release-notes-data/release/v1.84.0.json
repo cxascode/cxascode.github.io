@@ -1,0 +1,198 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.84.0",
+  "previous": "v1.83.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.84.0",
+  "release_merge_pull_request": {
+    "number": 2393,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2393",
+    "merge_commit_sha": "a2aff0b3bba3c995773347df5991925ebd2e1dcc",
+    "merged_at": "2026-06-25T07:27:06Z",
+    "base_ref": "main",
+    "title": "Dev to main 1.84.0"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1467",
+      "pull_request": {
+        "number": 2339,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2339",
+        "title": "Fix worktype_status reference resolution in exporter for workitem, worktype_status, and onattributechange_rule resources",
+        "merged_at": "2026-06-23T06:49:45Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1466",
+      "pull_request": {
+        "number": 2348,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2348",
+        "title": "bug/Devtooling 1466 - panic in consistency checker for genesyscloud_recording_media_retention_policy",
+        "merged_at": "2026-06-23T12:40:28Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-422",
+      "pull_request": {
+        "number": 2353,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2353",
+        "title": "MRMO-422 export source",
+        "merged_at": "2026-06-18T17:46:02Z"
+      }
+    },
+    {
+      "jira_key": "CPR-3051",
+      "pull_request": {
+        "number": 2358,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2358",
+        "title": "CPR-3051 add webchat deprecation labels to action map and action template schemas",
+        "merged_at": "2026-06-23T12:43:52Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-356",
+      "pull_request": {
+        "number": 2362,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2362",
+        "title": "[MRMO-356] Concurrent pagination during export implement across 6 resources",
+        "merged_at": "2026-06-23T05:37:51Z"
+      }
+    },
+    {
+      "jira_key": "SQUONK-941",
+      "pull_request": {
+        "number": 2368,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2368",
+        "title": "SQUONK-941: Launcher button changes in webdeployments_configuration",
+        "merged_at": "2026-06-17T10:14:10Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2371,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2371",
+        "title": "NO-JIRA: Fix bug where RequestLogHook injects canceled context into HTTP requests causing \"context canceled\" failures",
+        "merged_at": "2026-06-17T12:45:40Z"
+      }
+    },
+    {
+      "jira_key": "CPR-3559",
+      "pull_request": {
+        "number": 2372,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2372",
+        "title": "CPR-3559: Make segment color field optional",
+        "merged_at": "2026-06-23T12:43:37Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1561",
+      "pull_request": {
+        "number": 2377,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2377",
+        "title": "fixed backslashes not accepted in windows",
+        "merged_at": "2026-06-23T06:47:37Z"
+      }
+    },
+    {
+      "jira_key": "LM-4593, PURE-7121",
+      "pull_request": {
+        "number": 2378,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2378",
+        "title": "LM-4593: Support name field on CallableTime and new SDK fields for CallableTimeColumnName/ContactableTimeColumnName",
+        "merged_at": "2026-06-18T12:49:24Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2379,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2379",
+        "title": "Removes LANGUAGE from the dependent consumers map. LANGUAGE refers to static built-in language identifiers (\"en-us\", \"es-es\", etc) and not ACD / Routing Skill Languages",
+        "merged_at": "2026-06-18T14:42:59Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1619",
+      "pull_request": {
+        "number": 2380,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2380",
+        "title": "DEVTOOLING-1619 - Fixed genesyscloud_outbound_digitalruleset export issues",
+        "merged_at": "2026-06-23T11:24:58Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1720",
+      "pull_request": {
+        "number": 2381,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2381",
+        "title": "DEVTOOLING-1720 -  updated platform SDK version to 192 and fixed all vet errors",
+        "merged_at": "2026-06-22T16:29:15Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1483",
+      "pull_request": {
+        "number": 2382,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2382",
+        "title": "added retryable error login for building dependency",
+        "merged_at": "2026-06-24T12:12:02Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2385,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2385",
+        "title": "[NO JIRA] fix old SDK version reference",
+        "merged_at": "2026-06-23T09:49:04Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1561",
+      "pull_request": {
+        "number": 2388,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2388",
+        "title": "Fix/devtooling 1561",
+        "merged_at": "2026-06-24T09:00:25Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1446, DEVTOOLING-1701",
+      "pull_request": {
+        "number": 2389,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2389",
+        "title": "DEVTOOLING-1701 DEVTOOLING-1446: Fix issues in tests",
+        "merged_at": "2026-06-24T11:51:05Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1724",
+      "pull_request": {
+        "number": 2391,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2391",
+        "title": "fix for DEVTOOLING-1724",
+        "merged_at": "2026-06-24T15:23:39Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1446",
+      "pull_request": {
+        "number": 2392,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2392",
+        "title": "DEVTOOLING-1446: Remove journey_outcome dependencies",
+        "merged_at": "2026-06-25T06:17:41Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "1f9fecfa7287d58040add1fd8e67d6affb9b016c",
+    "8d7fb9fe1966313f9160609fe4bbf3f7c371896b",
+    "8f2d5ec9895f2deaaacb246998052cb77b7ce18f",
+    "540bb4fa9d6469b67545ea7e893c1134089cb7c4"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

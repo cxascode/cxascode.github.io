@@ -1,0 +1,112 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.68.6",
+  "previous": "v1.68.5",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.68.6",
+  "release_merge_pull_request": {
+    "number": 1899,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1899",
+    "merge_commit_sha": "05874177086aa14daa8e5540ebea28cb76cdefeb",
+    "merged_at": "2025-09-12T10:29:55Z",
+    "base_ref": "main",
+    "title": "Dev"
+  },
+  "contributions": [
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1846,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1846",
+        "title": "NO-JIRA: Export Groups: Allow Empty Arrays",
+        "merged_at": "2025-09-11T12:48:50Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1847,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1847",
+        "title": "NO-JIRA: Exporter: Adds a RemoveIfSelfReferential filter",
+        "merged_at": "2025-09-12T08:41:57Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1205",
+      "pull_request": {
+        "number": 1878,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1878",
+        "title": "[Devtooling 1205] Knowledge Document Variation 'Plan to Change' fix",
+        "merged_at": "2025-09-10T15:35:14Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1881,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1881",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.6 to 1.31.7",
+        "merged_at": "2025-09-10T11:37:08Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1882,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1882",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.87.3 to 1.88.0",
+        "merged_at": "2025-09-10T13:12:35Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1887,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1887",
+        "title": "Bump golang.org/x/net from 0.43.0 to 0.44.0",
+        "merged_at": "2025-09-10T15:23:28Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1892,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1892",
+        "title": "(NO-JIRA) Updated CODEOWNERS",
+        "merged_at": "2025-09-10T13:02:47Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1893,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1893",
+        "title": "[No Jira] Fixing Failed Acceptance Tests",
+        "merged_at": "2025-09-12T09:54:13Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1895,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1895",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.88.0 to 1.88.1",
+        "merged_at": "2025-09-11T11:18:03Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1896,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1896",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.7 to 1.31.8",
+        "merged_at": "2025-09-11T12:16:02Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

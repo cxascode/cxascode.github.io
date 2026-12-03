@@ -1,0 +1,27 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.77.3",
+  "previous": "v1.77.2",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.77.3",
+  "release_merge_pull_request": {
+    "number": 2228,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2228",
+    "merge_commit_sha": "750ec00aa99880f9105f6d32d6f0bc9faa666d63",
+    "merged_at": "2026-03-25T16:00:49Z",
+    "base_ref": "main",
+    "title": "No-Jira Enable dependency resolution for include-by-id exports (main)"
+  },
+  "contributions": [],
+  "unlinked_dev_commits": [
+    "b7878e72ef2dfc9dc96009c88115573231bed610",
+    "abbe1b4bf0e5dc4b546ff48ad92c2d703c76ae9d",
+    "c5560129d23d0d8211b9a56c22a6f0c60bca9452",
+    "0c272bf06a27be4d7891899aa0dd371796876146",
+    "4a2287f622a3065764e4f37d75c1d9e43da7bfa6"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

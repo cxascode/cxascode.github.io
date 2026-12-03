@@ -1,0 +1,2105 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.68.2",
+  "previous": "v1.68.1",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/1.68.2",
+  "release_merge_pull_request": {
+    "number": 1837,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1837",
+    "merge_commit_sha": "9ed7694c9034001f4c71bb39631698b7cdeca2fa",
+    "merged_at": "2025-08-13T17:10:44Z",
+    "base_ref": "main",
+    "title": "release to Main"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-724",
+      "pull_request": {
+        "number": 1154,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1154",
+        "title": "Refactor/devtooling 724 Outbound Messaging Campaign",
+        "merged_at": "2025-04-01T12:54:04Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-926",
+      "pull_request": {
+        "number": 1516,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1516",
+        "title": "DEVTOOLING-926: Optional stack trace recovery & logging",
+        "merged_at": "2025-02-13T16:00:40Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1058",
+      "pull_request": {
+        "number": 1530,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1530",
+        "title": "DEVTOOLING-1058: Resolving references whose key in its own resource map is a concatenation of IDs",
+        "merged_at": "2025-02-13T17:03:23Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1071",
+      "pull_request": {
+        "number": 1532,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1532",
+        "title": "Fixing DEVTOOLING-1071 with the help from Amazon Q",
+        "merged_at": "2025-03-11T17:09:28Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-834",
+      "pull_request": {
+        "number": 1533,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1533",
+        "title": "[Devtooling-834] hasPeer Not exported",
+        "merged_at": "2025-02-19T13:24:44Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-960",
+      "pull_request": {
+        "number": 1534,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1534",
+        "title": "[Devtooling-960] outbound_contact_list exporting incorrectly",
+        "merged_at": "2025-02-13T14:35:05Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-984",
+      "pull_request": {
+        "number": 1537,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1537",
+        "title": "Feature/devtooling 984 sdk upgrade",
+        "merged_at": "2025-02-14T15:47:56Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-921",
+      "pull_request": {
+        "number": 1539,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1539",
+        "title": "Bug/devtooling 921 add callback attributes",
+        "merged_at": "2025-02-13T17:11:37Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1545,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1545",
+        "title": "Fix/provider platform issues2",
+        "merged_at": "2025-02-20T09:58:52Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1005",
+      "pull_request": {
+        "number": 1546,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1546",
+        "title": "Bug/devtooling 1005 - PUT api call to set ownerIds as empty array",
+        "merged_at": "2025-02-20T09:56:13Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-991",
+      "pull_request": {
+        "number": 1547,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1547",
+        "title": "fix voicemail/userpolicies",
+        "merged_at": "2025-02-13T16:20:30Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-935",
+      "pull_request": {
+        "number": 1548,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1548",
+        "title": "ds resolvers",
+        "merged_at": "2025-02-13T17:15:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1549,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1549",
+        "title": "NOJIRA Fix some path resolutions",
+        "merged_at": "2025-02-13T16:18:02Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-931",
+      "pull_request": {
+        "number": 1551,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1551",
+        "title": "Feature/devtooling 931",
+        "merged_at": "2025-02-14T14:38:21Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1552,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1552",
+        "title": "No jira: merge main into dev",
+        "merged_at": "2025-02-13T12:39:44Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1553,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1553",
+        "title": "No jira: Defined new `provider_registrar` package",
+        "merged_at": "2025-02-19T16:32:02Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-987",
+      "pull_request": {
+        "number": 1554,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1554",
+        "title": "Feature/devtooling 987",
+        "merged_at": "2025-02-20T09:55:46Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1556,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1556",
+        "title": "No jira: Dev forum issue 31721 (script data source failing after 21 attempts)",
+        "merged_at": "2025-02-19T13:25:33Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1557,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1557",
+        "title": "[Devtooling 933] Export Published and Unpublished forms",
+        "merged_at": "2025-02-24T16:53:09Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-985",
+      "pull_request": {
+        "number": 1558,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1558",
+        "title": "added support to export both HCL and JSON together",
+        "merged_at": "2025-02-19T14:00:11Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1559,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1559",
+        "title": "No jira: Fix trunkbase setting data source test failure",
+        "merged_at": "2025-02-19T16:31:33Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1560,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1560",
+        "title": "Fix Journey Test cases",
+        "merged_at": "2025-02-20T09:46:30Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1088",
+      "pull_request": {
+        "number": 1561,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1561",
+        "title": "Fix DEVTOOLING-1088 -  User password creation issue",
+        "merged_at": "2025-02-24T16:55:13Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1087",
+      "pull_request": {
+        "number": 1562,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1562",
+        "title": "Fix/devtooling 1087",
+        "merged_at": "2025-02-24T16:56:29Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1563,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1563",
+        "title": "Bump github.com/hashicorp/terraform-plugin-sdk/v2 from 2.36.0 to 2.36.1",
+        "merged_at": "2025-02-24T10:13:14Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1093",
+      "pull_request": {
+        "number": 1564,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1564",
+        "title": "DEVTOOLING-1093 - Fix nil pointer issues in externalcontacts org",
+        "merged_at": "2025-02-20T17:28:57Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-985",
+      "pull_request": {
+        "number": 1565,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1565",
+        "title": "Feature/devtooling 985 1",
+        "merged_at": "2025-02-24T16:44:16Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1567,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1567",
+        "title": "Add extra detection mechanisms to find the terraform platform so that\u2026",
+        "merged_at": "2025-02-28T17:14:33Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1568,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1568",
+        "title": "Bump github.com/google/go-cmp from 0.6.0 to 0.7.0",
+        "merged_at": "2025-02-24T09:59:08Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1091",
+      "pull_request": {
+        "number": 1569,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1569",
+        "title": "fix for DEVTOOLING-1091",
+        "merged_at": "2025-02-25T10:56:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1570,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1570",
+        "title": "No JIRA: fix import cycle",
+        "merged_at": "2025-02-24T17:17:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1571,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1571",
+        "title": "Fix test case",
+        "merged_at": "2025-02-25T14:55:34Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1572,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1572",
+        "title": "No jira: fix email route test case",
+        "merged_at": "2025-02-25T17:57:23Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1573,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1573",
+        "title": "No jira: fix recording_media_retention_policy test case",
+        "merged_at": "2025-02-26T16:51:19Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1059",
+      "pull_request": {
+        "number": 1574,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1574",
+        "title": "[Devtooling-1059] Allow zero values for map defaults",
+        "merged_at": "2025-03-11T11:25:50Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1067",
+      "pull_request": {
+        "number": 1576,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1576",
+        "title": "[Devtooling-1067] calls_enabled added to Groups Resource",
+        "merged_at": "2025-03-11T11:26:35Z"
+      }
+    },
+    {
+      "jira_key": "CPR-418",
+      "pull_request": {
+        "number": 1577,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1577",
+        "title": "Feat/gpe 14858 update segment contract",
+        "merged_at": "2025-03-31T11:33:37Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1579,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1579",
+        "title": "Bump github.com/hashicorp/terraform-plugin-docs from 0.20.1 to 0.21.0",
+        "merged_at": "2025-02-28T19:49:16Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1584,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1584",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.1 to 4.25.2",
+        "merged_at": "2025-03-04T18:36:25Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1099",
+      "pull_request": {
+        "number": 1585,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1585",
+        "title": "DEVTOOLING-1099: fix email_route nil pointer dereference + refactorings",
+        "merged_at": "2025-03-06T14:43:17Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1587,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1587",
+        "title": "NO-JIRA: Updating Codeowners",
+        "merged_at": "2025-03-05T12:50:53Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-653",
+      "pull_request": {
+        "number": 1588,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1588",
+        "title": "Feat/devtooling 653 - Implementing whatsapp resource",
+        "merged_at": "2025-04-17T09:04:21Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-739",
+      "pull_request": {
+        "number": 1589,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1589",
+        "title": "Adds a test covering the concern in DEVTOOLING-739",
+        "merged_at": "2025-03-11T11:30:53Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1103",
+      "pull_request": {
+        "number": 1592,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1592",
+        "title": "Feature DEVTOOLING-1103",
+        "merged_at": "2025-03-12T13:41:38Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1594,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1594",
+        "title": "Bump github.com/hashicorp/go-cty from 1.4.1-0.20200414143053-d3edf31b6320 to 1.4.1",
+        "merged_at": "2025-03-06T09:48:08Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1595,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1595",
+        "title": "Bump golang.org/x/net from 0.35.0 to 0.37.0",
+        "merged_at": "2025-03-06T09:48:57Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1112",
+      "pull_request": {
+        "number": 1597,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1597",
+        "title": "DEVTOOLING-1112 Remove the feature toggle for outbound routes and promote the outbound routes resource",
+        "merged_at": "2025-03-24T15:09:06Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1600,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1600",
+        "title": "No jira: upgrade platform sdk to v154",
+        "merged_at": "2025-03-11T18:43:24Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1601,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1601",
+        "title": "No jira: fix acceptance test failures",
+        "merged_at": "2025-03-11T18:21:10Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1117",
+      "pull_request": {
+        "number": 1602,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1602",
+        "title": "Fix/devtooling 1117",
+        "merged_at": "2025-03-24T15:07:48Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1603,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1603",
+        "title": "No jira: fix syntax mistake in export tests",
+        "merged_at": "2025-03-12T13:42:10Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1605,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1605",
+        "title": "No JIRA: Fixed infinite loop in InitializePlatform",
+        "merged_at": "2025-03-13T12:27:13Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1606,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1606",
+        "title": "No jira: fix custom auth action tests",
+        "merged_at": "2025-03-13T12:36:28Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-639",
+      "pull_request": {
+        "number": 1607,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1607",
+        "title": "Using archy export service in architect flow exporter",
+        "merged_at": "2025-03-25T21:08:31Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1135",
+      "pull_request": {
+        "number": 1609,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1609",
+        "title": "DEVTOOLING-1135 Fix the block label for the integration credential",
+        "merged_at": "2025-03-18T15:07:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1610,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1610",
+        "title": "Bump github.com/hashicorp/go-cty from 1.4.1 to 1.5.0",
+        "merged_at": "2025-03-18T10:57:50Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1611,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1611",
+        "title": "fix merge conflicts between `dev` and `main`",
+        "merged_at": "2025-03-18T16:26:26Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1137",
+      "pull_request": {
+        "number": 1612,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1612",
+        "title": "Fixes DEVTOOLING-1137 by only outputting unresolveable attributes for non-data resource block types",
+        "merged_at": "2025-03-21T10:04:39Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1613,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1613",
+        "title": "Fixes Issue #1360",
+        "merged_at": "2025-03-25T10:20:49Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1615,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1615",
+        "title": "No jira: Fixing dev/main conflicts (take two)",
+        "merged_at": "2025-03-18T17:03:16Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1616,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1616",
+        "title": "Fixing dev/main conflicts",
+        "merged_at": "2025-03-19T12:37:28Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1619,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1619",
+        "title": "No jira: fix test failures",
+        "merged_at": "2025-03-20T16:23:36Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1620,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1620",
+        "title": "Bump github.com/nyaruka/phonenumbers from 1.5.0 to 1.6.0",
+        "merged_at": "2025-03-21T10:05:45Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1621,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1621",
+        "title": "Fixes Issue #1618",
+        "merged_at": "2025-03-25T10:17:17Z"
+      }
+    },
+    {
+      "jira_key": "WORKITEMS-3797",
+      "pull_request": {
+        "number": 1622,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1622",
+        "title": "WORKITEMS-3797 Add script ID to the Worktype resource",
+        "merged_at": "2025-03-31T09:09:07Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1623,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1623",
+        "title": "Bump gonum.org/v1/gonum from 0.15.0 to 0.16.0",
+        "merged_at": "2025-03-24T09:45:19Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1624,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1624",
+        "title": "Fixing some vetting errors",
+        "merged_at": "2025-03-25T09:31:03Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1625,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1625",
+        "title": "No-JIRA: Updating codeowner",
+        "merged_at": "2025-03-25T11:52:28Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1626,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1626",
+        "title": "Fixed export unit test",
+        "merged_at": "2025-03-26T13:00:16Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1627,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1627",
+        "title": "No jira: Cleaning up issues with knowledge data sources",
+        "merged_at": "2025-04-17T11:40:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-844",
+      "pull_request": {
+        "number": 1628,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1628",
+        "title": "feat/DEVTOOLING-844 add new genesyscloud resource for \"presence status\" management",
+        "merged_at": "2025-05-16T15:27:56Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1630,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1630",
+        "title": "Removed unnecesary RefAttr because field has been removed from resource",
+        "merged_at": "2025-03-28T16:56:43Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1147",
+      "pull_request": {
+        "number": 1632,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1632",
+        "title": "DEVTOOLING-1147: Fixes #1598 - Adding missing fields to callback media settings",
+        "merged_at": "2025-04-01T16:46:53Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1633,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1633",
+        "title": "Fixed lint errors and updated docs",
+        "merged_at": "2025-03-28T16:56:25Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1166",
+      "pull_request": {
+        "number": 1638,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1638",
+        "title": "DEVTOOLING-1166: genesyscloud_routing_queue: canned_response_libraries.library_ids TypeList to TypeSet",
+        "merged_at": "2025-04-07T12:13:26Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1639,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1639",
+        "title": "NO-JIRA: genesyscloud_telephony_providers_edges_trunkbasesettings: Increasing retry timeout on delete for eventual consistency",
+        "merged_at": "2025-04-07T14:28:45Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1641,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1641",
+        "title": "Architect IVR dnis computed issue",
+        "merged_at": "2025-04-07T14:30:40Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1642,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1642",
+        "title": "Bump golang.org/x/text from 0.23.0 to 0.24.0",
+        "merged_at": "2025-04-07T09:25:07Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1643,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1643",
+        "title": "NO-JIRA: fix journey test cases",
+        "merged_at": "2025-04-07T14:28:26Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1138",
+      "pull_request": {
+        "number": 1644,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1644",
+        "title": "WorkType status",
+        "merged_at": "2025-04-30T14:44:12Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1645,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1645",
+        "title": "(NO-JIRA) genesyscloud_architect_ivr: Fixed test cases",
+        "merged_at": "2025-04-08T13:53:37Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1170",
+      "pull_request": {
+        "number": 1647,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1647",
+        "title": "DEVTOOLING-1170 - Ensures there is a retry when updating the queue member's ring",
+        "merged_at": "2025-04-18T10:26:47Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1648,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1648",
+        "title": "Bump golang.org/x/net from 0.37.0 to 0.39.0",
+        "merged_at": "2025-04-09T09:08:17Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1649,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1649",
+        "title": "(NO-JIRA) Fixed forms_evaluations & email_route test case failures",
+        "merged_at": "2025-04-08T13:53:07Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1175",
+      "pull_request": {
+        "number": 1651,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1651",
+        "title": "DEVTOOLING-1175 - Fix Unaligned Atomic Operations",
+        "merged_at": "2025-04-15T09:38:46Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1652,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1652",
+        "title": "(NO-JIRA) genesyscloud_quality_forms_evaluation: Bug fix",
+        "merged_at": "2025-04-09T08:11:37Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1020",
+      "pull_request": {
+        "number": 1654,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1654",
+        "title": "Feature/devtooling 1020",
+        "merged_at": "2025-04-15T09:40:23Z"
+      }
+    },
+    {
+      "jira_key": "AS-3593",
+      "pull_request": {
+        "number": 1655,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1655",
+        "title": "Adding LastAgentRoutingMode field to Routing Queue resource",
+        "merged_at": "2025-04-17T11:34:55Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1656,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1656",
+        "title": "adding retries for create and update architect ivr",
+        "merged_at": "2025-04-10T11:09:12Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1151",
+      "pull_request": {
+        "number": 1657,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1657",
+        "title": "(DEVTOOLING-1151) Updated export guide",
+        "merged_at": "2025-04-15T13:12:47Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1178",
+      "pull_request": {
+        "number": 1658,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1658",
+        "title": "fix nil pointer",
+        "merged_at": "2025-04-11T07:42:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1149",
+      "pull_request": {
+        "number": 1659,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1659",
+        "title": "Feat/devtooling 1149 - Added team_ids to genesyscloud_recording_media_retention_policy",
+        "merged_at": "2025-04-17T09:02:37Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1660,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1660",
+        "title": "Refactored test utils function",
+        "merged_at": "2025-04-15T13:13:02Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1092",
+      "pull_request": {
+        "number": 1662,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1662",
+        "title": "Oath secret creds",
+        "merged_at": "2025-04-19T07:50:02Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1150",
+      "pull_request": {
+        "number": 1663,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1663",
+        "title": "[Devtooling-1150] routing-queue members not updating in tf state",
+        "merged_at": "2025-04-23T14:48:24Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1664,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1664",
+        "title": "Fixed mistake in knowledge_document resource example",
+        "merged_at": "2025-04-17T11:40:28Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1182",
+      "pull_request": {
+        "number": 1665,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1665",
+        "title": "Feature DEVTOOLING-1182 Adds a new sanitizer that is dedicated to the needs of BCP",
+        "merged_at": "2025-04-17T08:53:16Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1666,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1666",
+        "title": "(NO-JIRA) Removed reference to previously used sdk version",
+        "merged_at": "2025-04-17T11:08:34Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1668,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1668",
+        "title": "(NO-JIRA) genesyscloud_routing_queue: Fixed unit tests",
+        "merged_at": "2025-04-22T13:06:34Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1183",
+      "pull_request": {
+        "number": 1669,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1669",
+        "title": "Feature/devtooling 1183 - Add support to BCP Sanitizer for including a hash of unique fields in the block label",
+        "merged_at": "2025-04-23T14:36:44Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1670,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1670",
+        "title": "Renaming module to include github url",
+        "merged_at": "2025-05-13T12:23:01Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1672,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1672",
+        "title": "(NO-JIRA) genesyscloud_routing_queue: Fixed acceptance tests",
+        "merged_at": "2025-04-23T13:41:33Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1069",
+      "pull_request": {
+        "number": 1673,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1673",
+        "title": "[Devtooling 1069] Integration Action Draft Resource",
+        "merged_at": "2025-06-11T15:46:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1674,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1674",
+        "title": "Bump github.com/nyaruka/phonenumbers from 1.6.0 to 1.6.1",
+        "merged_at": "2025-04-24T09:05:55Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1675,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1675",
+        "title": "(NO-JIRA) genesyscloud_tf_export: Fixing acceptance tests",
+        "merged_at": "2025-04-29T12:38:28Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1092",
+      "pull_request": {
+        "number": 1677,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1677",
+        "title": "add directory to flush secret",
+        "merged_at": "2025-04-28T13:12:52Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1191",
+      "pull_request": {
+        "number": 1678,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1678",
+        "title": "Fixes DEVTOOLING-1191 - Large Contact Lists not always getting downloaded",
+        "merged_at": "2025-04-29T10:28:59Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1085",
+      "pull_request": {
+        "number": 1680,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1680",
+        "title": "Feature/devtooling 1085",
+        "merged_at": "2025-04-30T13:12:00Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1162",
+      "pull_request": {
+        "number": 1681,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1681",
+        "title": "Feature/devtooling 1162",
+        "merged_at": "2025-05-20T12:37:36Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1189",
+      "pull_request": {
+        "number": 1682,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1682",
+        "title": "DEVTOOLING-1189 Fix/examples by promoting them to full fledged test cases that must be passed",
+        "merged_at": "2025-05-28T13:16:20Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-179",
+      "pull_request": {
+        "number": 1683,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1683",
+        "title": "DEVTOOLING-179 refactor",
+        "merged_at": "2025-05-20T10:49:52Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1181",
+      "pull_request": {
+        "number": 1684,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1684",
+        "title": "[Devtooling-1181] add 'filter' to outbound_campaign",
+        "merged_at": "2025-04-30T14:45:32Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1685,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1685",
+        "title": "(NO-JIRA) genesyscloud_task_management_worktype: Using generics when building worktype object for create",
+        "merged_at": "2025-05-01T11:33:18Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1686,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1686",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.2 to 4.25.4",
+        "merged_at": "2025-05-07T09:09:32Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1139",
+      "pull_request": {
+        "number": 1687,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1687",
+        "title": "[Devtooling-1139] User phone number extension not showing in extension assignments",
+        "merged_at": "2025-05-19T14:09:52Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1688,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1688",
+        "title": "Fix test cases",
+        "merged_at": "2025-05-02T15:56:33Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1690,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1690",
+        "title": "Bump golang.org/x/text from 0.24.0 to 0.25.0",
+        "merged_at": "2025-05-07T09:08:49Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1691,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1691",
+        "title": "Bump golang.org/x/net from 0.39.0 to 0.40.0",
+        "merged_at": "2025-05-07T09:14:00Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1692,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1692",
+        "title": "NO JIRA: removed jenkins, migration to bitbucket complete",
+        "merged_at": "2025-05-13T15:35:38Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1693,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1693",
+        "title": "Update go SDK to v157",
+        "merged_at": "2025-05-07T09:29:51Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1146",
+      "pull_request": {
+        "number": 1695,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1695",
+        "title": "(DEVTOOLING-1146) genesyscloud_tf_export: Duplicate data actions were not all appearing in exported state file",
+        "merged_at": "2025-05-16T14:13:53Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1145",
+      "pull_request": {
+        "number": 1696,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1696",
+        "title": "line to be ascertained from phone base",
+        "merged_at": "2025-05-13T15:35:07Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1697,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1697",
+        "title": "(NO-JIRA) genesyscloud_routing_queue: Making sure last_agent_queue_routing is covered in queue unit tests",
+        "merged_at": "2025-05-08T09:03:52Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1202",
+      "pull_request": {
+        "number": 1698,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1698",
+        "title": "[Devtooling-1202] Added live_speaker_detection_mode, amd_speech_distinguish_enabled to outbound_callanalysisresponseset",
+        "merged_at": "2025-05-13T15:34:26Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1699,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1699",
+        "title": "NO-JIRA - Fixes error handling in genesys_recording_media_retention_policy resource",
+        "merged_at": "2025-05-08T14:27:59Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-178",
+      "pull_request": {
+        "number": 1700,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1700",
+        "title": "refactor DEVTOOLING-178",
+        "merged_at": "2025-05-20T12:57:53Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1701,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1701",
+        "title": "NOJIRA - Fix genesys routing email route self referential issues",
+        "merged_at": "2025-05-16T14:15:06Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1702,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1702",
+        "title": "NO-JIRA fix issue with flow outcomes where a creation fails if it already exists.",
+        "merged_at": "2025-05-16T14:19:25Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1703,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1703",
+        "title": "NO-JIRA Fix the DELETE functionality of genesyscloud_task_management_worktype_status_transition resource",
+        "merged_at": "2025-05-15T12:30:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1704,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1704",
+        "title": "NO-JIRA Fix bug where failures to add members to teams were not being surfaced",
+        "merged_at": "2025-05-14T10:02:20Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-259",
+      "pull_request": {
+        "number": 1706,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1706",
+        "title": "DEVTOOLING-259 - Update/bcp sanitizer to always include ufh",
+        "merged_at": "2025-05-15T12:04:23Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1169",
+      "pull_request": {
+        "number": 1707,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1707",
+        "title": "(DEVTOOLING-1169) genesyscloud_routing_sms_address & genesyscloud_outbound_campaign: Making fields Optional",
+        "merged_at": "2025-05-15T12:22:49Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1708,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1708",
+        "title": "NO-JIRA Fix unit test",
+        "merged_at": "2025-05-15T12:55:51Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1709,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1709",
+        "title": "Util list hardening to prevent nil dereference panics",
+        "merged_at": "2025-05-16T14:35:47Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1710,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1710",
+        "title": "NO-JIRA Fix issues with dangling resources on export due to not cleaning up the resource cache on delete item",
+        "merged_at": "2025-05-16T14:34:21Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1711,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1711",
+        "title": "(NO-JIRA) genesyscloud_routing_queue: Fixes issue #1705",
+        "merged_at": "2025-05-16T15:19:38Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1712,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1712",
+        "title": "(NO-JIRA) genesyscloud_flow_outcome: Docs update",
+        "merged_at": "2025-05-16T15:19:11Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1132",
+      "pull_request": {
+        "number": 1713,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1713",
+        "title": "resolve data sources for dependson",
+        "merged_at": "2025-05-19T13:52:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1714,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1714",
+        "title": "Feature/failing build",
+        "merged_at": "2025-05-16T15:46:22Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1715,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1715",
+        "title": "NO-JIRA Fixes for quality forms",
+        "merged_at": "2025-05-23T14:27:31Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1189",
+      "pull_request": {
+        "number": 1716,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1716",
+        "title": "NO-JIRA - A few other small fixes found in various resource types while working on DEVTOOLING-1189",
+        "merged_at": "2025-05-27T14:44:19Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1718,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1718",
+        "title": "Bump github.com/hashicorp/terraform-plugin-sdk/v2 from 2.36.1 to 2.37.0",
+        "merged_at": "2025-05-19T11:05:47Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1719,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1719",
+        "title": "Bump github.com/zclconf/go-cty from 1.16.2 to 1.16.3",
+        "merged_at": "2025-05-19T11:06:24Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1150",
+      "pull_request": {
+        "number": 1720,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1720",
+        "title": "(NO-JIRA) Reintroducing Computed attribute to routing_queue.members field",
+        "merged_at": "2025-05-19T12:19:54Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1721,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1721",
+        "title": "(NO-JIRA) genesyscloud_routing_queue: Making last_agent_routing_mode Computed",
+        "merged_at": "2025-05-19T12:20:33Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1723,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1723",
+        "title": "(NO-JIRA) Allowing users manage members outside of TF even though it is not computed",
+        "merged_at": "2025-05-20T08:51:18Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1725,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1725",
+        "title": "(NO-JIRA) genesyscloud_organization_presence_definition: Removing validators to fix export",
+        "merged_at": "2025-05-23T09:15:23Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1131",
+      "pull_request": {
+        "number": 1726,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1726",
+        "title": "[Devtooling-1131] genesyscloud_architect_ivr remove OpenHoursFlow from BlockLabel",
+        "merged_at": "2025-05-23T09:23:59Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1727,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1727",
+        "title": "(NO-JIRA) Fixing acceptance tests",
+        "merged_at": "2025-05-21T16:42:32Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1728,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1728",
+        "title": "(NO-JIRA) genesyscloud_routing_sms_address: Fixed acceptance tests",
+        "merged_at": "2025-05-27T15:24:42Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1193",
+      "pull_request": {
+        "number": 1730,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1730",
+        "title": "bug/DEVTOOLING-1193 added mutex for RefreshWithoutUpgrade",
+        "merged_at": "2025-05-27T10:19:23Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1731,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1731",
+        "title": "Bump github.com/nyaruka/phonenumbers from 1.6.1 to 1.6.3",
+        "merged_at": "2025-05-23T09:10:00Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1732,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1732",
+        "title": "(NO-JIRA) Small change to export guide",
+        "merged_at": "2025-05-23T14:48:11Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1733,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1733",
+        "title": "NOJIRA: The Flow LogLevel resource's Exporter never did properly registered",
+        "merged_at": "2025-05-27T10:00:38Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1734,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1734",
+        "title": "NOJIRA: Fix/quality forms",
+        "merged_at": "2025-05-23T16:53:18Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1218",
+      "pull_request": {
+        "number": 1735,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1735",
+        "title": "Bug/devtooling 1218",
+        "merged_at": "2025-05-26T13:43:07Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1208",
+      "pull_request": {
+        "number": 1736,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1736",
+        "title": "bug DEVTOOLING-1208 fixed",
+        "merged_at": "2025-06-17T10:34:28Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1227",
+      "pull_request": {
+        "number": 1737,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1737",
+        "title": "(DEVTOOLING-1227) genesyscloud_knowledge_document_variation: Fix panic conversion error + refactorings",
+        "merged_at": "2025-05-29T15:05:06Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1738,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1738",
+        "title": "(NO-JIRA) Docs update",
+        "merged_at": "2025-05-27T08:51:48Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1740,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1740",
+        "title": "(NO-JIRA) fixed vet error",
+        "merged_at": "2025-05-27T15:14:32Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1220",
+      "pull_request": {
+        "number": 1741,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1741",
+        "title": "Feat/devtooling 1220 - Adding include_owners to group resource",
+        "merged_at": "2025-06-03T11:54:44Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1215",
+      "pull_request": {
+        "number": 1742,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1742",
+        "title": "[Devtooling-1215] 'genesyscloud_outbound_messagingcampaign' implement email_config and fix export",
+        "merged_at": "2025-05-28T12:55:59Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1743,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1743",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.4 to 4.25.5",
+        "merged_at": "2025-06-03T09:13:35Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1096, DEVTOOLING-1120",
+      "pull_request": {
+        "number": 1744,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1744",
+        "title": "Fixes the TestAccResourceTfExportExcludeFilterResources.* tests",
+        "merged_at": "2025-06-03T14:01:36Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1239",
+      "pull_request": {
+        "number": 1745,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1745",
+        "title": "Fix DEVTOOLING-1239 JSON exporter root level objects",
+        "merged_at": "2025-06-03T14:03:16Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1146, DEVTOOLING-1230",
+      "pull_request": {
+        "number": 1746,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1746",
+        "title": "(DEVTOOLING-1230) Implementing a new approach for duplicate labels",
+        "merged_at": "2025-06-09T14:14:38Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1747,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1747",
+        "title": "(NO-JIRA) Reintroducing last_agent_routing_mode to queue acceptance tests",
+        "merged_at": "2025-06-04T19:20:37Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1235",
+      "pull_request": {
+        "number": 1748,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1748",
+        "title": "[Devtooling-1235] 'genesyscloud_responsemanagement_response' Adding library name to BlockLabel",
+        "merged_at": "2025-06-06T10:50:24Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1749,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1749",
+        "title": "[No-jira] add missing user api docs",
+        "merged_at": "2025-06-06T10:59:22Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1750,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1750",
+        "title": "Bump golang.org/x/text from 0.25.0 to 0.26.0",
+        "merged_at": "2025-06-06T10:50:53Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1751,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1751",
+        "title": "Bump golang.org/x/net from 0.40.0 to 0.41.0",
+        "merged_at": "2025-06-06T10:58:47Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1216",
+      "pull_request": {
+        "number": 1752,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1752",
+        "title": "Data Source fix for Dependency Resolution",
+        "merged_at": "2025-06-11T15:48:51Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1754,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1754",
+        "title": "(NO-JIRA) Fixing up a few acceptance tests + refactoring",
+        "merged_at": "2025-06-11T15:44:13Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1755,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1755",
+        "title": "(NO-JIRA) genesyscloud_telephony_providers_edges_extension_pool: Fixed data source retry logic",
+        "merged_at": "2025-06-16T09:21:59Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1224",
+      "pull_request": {
+        "number": 1757,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1757",
+        "title": "(DEVTOOLING-1224) Docs update to aid regex filtering on export",
+        "merged_at": "2025-06-16T09:17:05Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1190",
+      "pull_request": {
+        "number": 1758,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1758",
+        "title": "Guide-Export Behavior for Queue Members \u2013 Avoid Reserved Ring Number",
+        "merged_at": "2025-08-12T18:02:00Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1210",
+      "pull_request": {
+        "number": 1759,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1759",
+        "title": "Increased logging inside knowledge_document package to aid DEVTOOLING-1210",
+        "merged_at": "2025-06-18T15:52:21Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1245",
+      "pull_request": {
+        "number": 1761,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1761",
+        "title": "[Devtooling 1245] AI Guide Resource",
+        "merged_at": "2025-06-30T10:25:21Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1762,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1762",
+        "title": "(NO-JIRA) fix routing acceptance tests + refactor",
+        "merged_at": "2025-06-18T16:10:11Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1763,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1763",
+        "title": "(NO-JIRA) genesyscloud_script: Using the get all published scripts endpoint to improve export time",
+        "merged_at": "2025-07-02T14:11:08Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1764,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1764",
+        "title": "(NO-JIRA) genesyscloud_user: Removed sleeps",
+        "merged_at": "2025-06-30T22:03:24Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1191, DEVTOOLING-1230, DEVTOOLING-991",
+      "pull_request": {
+        "number": 1765,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1765",
+        "title": "(DEVTOOLING-1230) Addressed the issue of increased export times",
+        "merged_at": "2025-06-30T22:03:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1277",
+      "pull_request": {
+        "number": 1766,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1766",
+        "title": "Devtooling 1277 addnew eventhook datasource",
+        "merged_at": "2025-07-22T12:42:16Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1238",
+      "pull_request": {
+        "number": 1768,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1768",
+        "title": "fix: DEVTOOLING-1238 where phone addresses could not be removed",
+        "merged_at": "2025-07-01T14:08:57Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1280",
+      "pull_request": {
+        "number": 1769,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1769",
+        "title": "fix: DEVTOOLING-1280 by fixing phone number validator",
+        "merged_at": "2025-07-01T14:10:23Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1247",
+      "pull_request": {
+        "number": 1770,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1770",
+        "title": "[Devtooling 1247] AI Guide Version Resource",
+        "merged_at": "2025-07-10T11:24:42Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1771,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1771",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.5 to 4.25.6",
+        "merged_at": "2025-07-01T12:18:58Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1125",
+      "pull_request": {
+        "number": 1772,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1772",
+        "title": "changed to warn",
+        "merged_at": "2025-07-08T13:30:23Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1773,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1773",
+        "title": "Updates docs for examples for extra clarification",
+        "merged_at": "2025-07-02T16:05:16Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1774,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1774",
+        "title": "Bump github.com/hashicorp/terraform-plugin-docs from 0.21.0 to 0.22.0",
+        "merged_at": "2025-07-04T11:46:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1775,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1775",
+        "title": "(NO-JIRA) Cleaning up acceptance tests or v1.66.0 release",
+        "merged_at": "2025-07-02T12:55:40Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1776,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1776",
+        "title": "(NO-JIRA) Having queue test pass in usw2 and use1",
+        "merged_at": "2025-07-02T15:28:15Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1777,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1777",
+        "title": "Don't export autogenerated edge trunks",
+        "merged_at": "2025-07-04T11:47:10Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1779,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1779",
+        "title": "export issues with timeout",
+        "merged_at": "2025-07-11T11:16:22Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1780,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1780",
+        "title": "(NO-JIRA) Upgrading platform SDK version to v162.0.0",
+        "merged_at": "2025-07-07T10:57:32Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1781,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1781",
+        "title": "(NO-JIRA) Minor improvements",
+        "merged_at": "2025-07-30T09:26:53Z"
+      }
+    },
+    {
+      "jira_key": "PEZ-3161, PEZ-3450",
+      "pull_request": {
+        "number": 1782,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1782",
+        "title": "[INTINDY-3450] Use new integration credentials page route",
+        "merged_at": "2025-07-08T11:09:15Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1286",
+      "pull_request": {
+        "number": 1783,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1783",
+        "title": "Fix DEVTOOLING-1286 - export timeouts/errors explicitly spelled out at end",
+        "merged_at": "2025-07-15T09:24:22Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1784,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1784",
+        "title": "Bump github.com/hashicorp/hcl/v2 from 2.23.0 to 2.24.0",
+        "merged_at": "2025-07-08T10:46:01Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1291",
+      "pull_request": {
+        "number": 1785,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1785",
+        "title": "Fix DEVTOOLING-1291 - Resolving some more references for export",
+        "merged_at": "2025-07-09T10:57:39Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1786,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1786",
+        "title": "(NO-JIRA) Implementing retry logic on 409s / Fixed up failing acc tests / Fixed some lint errors",
+        "merged_at": "2025-07-14T10:07:50Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1787,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1787",
+        "title": "Bump golang.org/x/text from 0.26.0 to 0.27.0",
+        "merged_at": "2025-07-10T10:57:50Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1788,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1788",
+        "title": "NO-JIRA Export as data some resources that get created by default",
+        "merged_at": "2025-07-15T09:24:57Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1789,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1789",
+        "title": "Bump golang.org/x/net from 0.41.0 to 0.42.0",
+        "merged_at": "2025-07-14T09:44:16Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1282",
+      "pull_request": {
+        "number": 1791,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1791",
+        "title": "default_expiration_seconds fixed",
+        "merged_at": "2025-07-22T12:43:04Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1246",
+      "pull_request": {
+        "number": 1792,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1792",
+        "title": "[Devtooling 1246] Ai Guide Jobs & Overall Guide Resource Improvements",
+        "merged_at": "2025-07-29T15:15:50Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-6",
+      "pull_request": {
+        "number": 1793,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1793",
+        "title": "[MRMO-6] Exposing functionality to Mr Mo",
+        "merged_at": "2025-08-07T13:13:48Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1794,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1794",
+        "title": "(NO-JIRA) fixed nil pointers in unit tests",
+        "merged_at": "2025-07-15T12:32:21Z"
+      }
+    },
+    {
+      "jira_key": "AI-1102, CPR-941",
+      "pull_request": {
+        "number": 1799,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1799",
+        "title": "feat: CPR-941: Deprecate WebDeployment Configuration fields",
+        "merged_at": "2025-07-17T14:17:37Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1165",
+      "pull_request": {
+        "number": 1800,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1800",
+        "title": "Feature/devtooling 1165",
+        "merged_at": "2025-07-18T11:21:38Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1801,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1801",
+        "title": "NO-JIRA: Fixed bug where filepath was not being set properly during flow export",
+        "merged_at": "2025-07-18T15:44:24Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1802,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1802",
+        "title": "Bump github.com/nyaruka/phonenumbers from 1.6.3 to 1.6.4",
+        "merged_at": "2025-07-23T10:23:32Z"
+      }
+    },
+    {
+      "jira_key": "RULES-974",
+      "pull_request": {
+        "number": 1803,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1803",
+        "title": "RULES-974: Add support for Rules Schemas Resources and Datasource",
+        "merged_at": "2025-07-28T14:30:18Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1804,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1804",
+        "title": "Feature/fix tests",
+        "merged_at": "2025-07-24T10:39:29Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1261",
+      "pull_request": {
+        "number": 1807,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1807",
+        "title": "[Devtooling 1261] - Quality Forms Exported without QuestionGroups",
+        "merged_at": "2025-08-13T16:41:18Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-30, MRMO-6",
+      "pull_request": {
+        "number": 1808,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1808",
+        "title": "[MRMO-6] S3 Integration with flows resource.",
+        "merged_at": "2025-08-06T12:38:07Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1251",
+      "pull_request": {
+        "number": 1809,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1809",
+        "title": "DEVTOOLING-1251",
+        "merged_at": "2025-08-12T18:22:43Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1104",
+      "pull_request": {
+        "number": 1810,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1810",
+        "title": "add required resource functions for function data action",
+        "merged_at": "2025-08-12T18:21:54Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1811,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1811",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.6 to 4.25.7",
+        "merged_at": "2025-08-05T08:41:10Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1812,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1812",
+        "title": "Feature/fix routing",
+        "merged_at": "2025-08-07T13:34:37Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1816,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1816",
+        "title": "Fix client pool issues during test runs",
+        "merged_at": "2025-08-07T13:41:49Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1820,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1820",
+        "title": "Bump golang.org/x/net from 0.42.0 to 0.43.0",
+        "merged_at": "2025-08-11T10:01:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1821,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1821",
+        "title": "[No jira] test fix business rules schema",
+        "merged_at": "2025-08-12T18:22:07Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1822,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1822",
+        "title": "[No jira] Test Cleanup Functions",
+        "merged_at": "2025-08-12T18:21:39Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1271",
+      "pull_request": {
+        "number": 1823,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1823",
+        "title": "Feature/devtooling 1271",
+        "merged_at": "2025-08-12T18:21:27Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1826,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1826",
+        "title": "Bump actions/checkout from 4 to 5",
+        "merged_at": "2025-08-13T12:08:12Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1827,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1827",
+        "title": "Bump github.com/nyaruka/phonenumbers from 1.6.4 to 1.6.5",
+        "merged_at": "2025-08-13T12:07:36Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1828,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1828",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.29.17 to 1.31.0",
+        "merged_at": "2025-08-13T12:07:18Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1836,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1836",
+        "title": "sync main and dev",
+        "merged_at": "2025-08-13T16:41:31Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "e16807acad878b58ced6274e02eef4761a06c45c",
+    "0591369e3c61aaf240b02cf6b6ae2ebf6c197aa5",
+    "50e7a67d4ce2e8417dff26848eaa56059e862478",
+    "5cb419765418ace75d8d97286d0f273adaa6f379",
+    "50e63fb08cc96bad690a1c497641c84cffccbbce",
+    "6143df0bf86d2e54803dd16020cb414b7a6e3d82",
+    "d9d75e5b56a3c0a91c60fba97610d01af9dd71e4",
+    "0b77f83298e972add4bf76d5db706644f1c10246",
+    "3d1ce7d0b8a0ab8f823fd20ec298d7883659714e",
+    "99383e454ece238fdecb7a2636eb08735f0998bf",
+    "e36b943eefa03bb6257810534231bd0bb890c1a4",
+    "b6b29f1991d4135b5421c872ec008b81c2a797d8",
+    "a0b805f418e56f42565b31b09045c1113cc656c8",
+    "453e1b024b9b442f07c6be7842a15b09f1f4b908",
+    "98c05927770b0d2338d8a9d698c66d1952ec09d5",
+    "915c13675d11e4341b8aeaed232021f30cdf78b6",
+    "c8e16fbcde613280d9ddc40fba221ccec20bd758",
+    "1a6765684a9a1f968bec13c4f6657e96f1d5a10b",
+    "098031eda6f1f79a3eceee1efa2fe0a0378037da",
+    "df79ff99275560ff6355bc84eb495d4393f748b5",
+    "ad6b049d2e3351ec12668f9b599c14a0c3ed903d"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

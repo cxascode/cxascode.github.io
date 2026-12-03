@@ -1,0 +1,25 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.69.3",
+  "previous": "v1.69.2",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.69.3",
+  "release_merge_pull_request": {
+    "number": 1941,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1941",
+    "merge_commit_sha": "5bfe287973d138d45edbeb7adf406c8933aa3d4e",
+    "merged_at": "2025-10-02T08:57:29Z",
+    "base_ref": "main",
+    "title": "cherry pick changes for point rel"
+  },
+  "contributions": [],
+  "unlinked_dev_commits": [
+    "cf5150465499cf05e1d1b735b3c51e280fd29ec5",
+    "8bba444c85fbaa25c6c4447ae34c96cf42e4b16b",
+    "da8c3a35fece278d959d5a81c0bf5e686e71c10f"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

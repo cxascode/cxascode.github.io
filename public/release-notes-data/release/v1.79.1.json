@@ -1,0 +1,53 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.79.1",
+  "previous": "v1.79.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.79.1",
+  "release_merge_pull_request": {
+    "number": 2306,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2306",
+    "merge_commit_sha": "a68bf9966d7bb56de6a3aace29c0d1fc2440c48f",
+    "merged_at": "2026-04-30T14:59:04Z",
+    "base_ref": "main",
+    "title": "Dev to main v1.79.1"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1671",
+      "pull_request": {
+        "number": 2300,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2300",
+        "title": "DEVTOOLING-1671 - genesyscloud_speechandtextanalytics_topic now exports as resources instead of data sources",
+        "merged_at": "2026-04-29T16:22:32Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2302,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2302",
+        "title": "fix/Cache custom retry timeout on provider meta",
+        "merged_at": "2026-04-29T16:21:33Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1446",
+      "pull_request": {
+        "number": 2308,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2308",
+        "title": "DEVTOOLING-1446: Modify customer intent test",
+        "merged_at": "2026-04-30T13:08:31Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "f38989cbea0fc5829aed618b73a7fcf0a47d63f4",
+    "c66f65d3d82f6c336d81d7cb3637c31ab05c8d76",
+    "76a425568590d1773f24ddb954996b09b7a7edda"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

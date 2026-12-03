@@ -1,0 +1,70 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.86.1",
+  "previous": "v1.86.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.86.1",
+  "release_merge_pull_request": {
+    "number": 2547,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2547",
+    "merge_commit_sha": "41178d4ba9dd25d678896fa39ba60337b0d86f9d",
+    "merged_at": "2026-09-02T17:50:20Z",
+    "base_ref": "main",
+    "title": "Dev to main v1.86.1"
+  },
+  "contributions": [
+    {
+      "jira_key": "RULES-1399",
+      "pull_request": {
+        "number": 2424,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2424",
+        "title": "RULES-1399 Update CX as code to use bulk operations",
+        "merged_at": "2026-09-01T12:01:53Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1792",
+      "pull_request": {
+        "number": 2532,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2532",
+        "title": "Bug/devtooling 1792 genesyscloud_architect_user_prompt export panics with index out of range",
+        "merged_at": "2026-09-02T06:02:24Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1804",
+      "pull_request": {
+        "number": 2533,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2533",
+        "title": "DEVTOOLING-1804: Add tests for AVA CX as Code",
+        "merged_at": "2026-09-01T07:48:44Z"
+      }
+    },
+    {
+      "jira_key": "AS-5418",
+      "pull_request": {
+        "number": 2544,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2544",
+        "title": "AS-5418: Add max_inbound_calls to genesyscloud_routing_utilization resource",
+        "merged_at": "2026-09-01T13:59:00Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1804",
+      "pull_request": {
+        "number": 2545,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2545",
+        "title": "DEVTOOLING-1804: Fix tests",
+        "merged_at": "2026-09-01T13:23:36Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "8c8b93fcd2957be4348bb076cfa09bc26992abdc",
+    "26dff7edf9edb8944f0ac4823179b1ed61ac7e21"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

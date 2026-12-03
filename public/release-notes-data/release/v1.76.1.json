@@ -1,0 +1,43 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.76.1",
+  "previous": "v1.76.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.76.1",
+  "release_merge_pull_request": {
+    "number": 2170,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2170",
+    "merge_commit_sha": "876a1df57868349c84b9d0a3b3c3483ca36d7472",
+    "merged_at": "2026-02-25T13:29:47Z",
+    "base_ref": "main",
+    "title": "Dev to main 1.76.1"
+  },
+  "contributions": [
+    {
+      "jira_key": "MRMO-61",
+      "pull_request": {
+        "number": 2143,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2143",
+        "title": "[MRMO-61] added new field to override BaseURL during MRMO integration tests",
+        "merged_at": "2026-02-24T11:44:59Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2168,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2168",
+        "title": "[No Jira] Removed Logs Causing Nil Pointer in Dependent Consumers",
+        "merged_at": "2026-02-25T13:13:03Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "17bec07728c4f04def34d175c4e0438eac252fda",
+    "7bb92e888d8b2d53bb81abaf67bd69a1f3f2c6f7"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

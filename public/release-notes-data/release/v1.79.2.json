@@ -1,0 +1,49 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.79.2",
+  "previous": "v1.79.1",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.79.2",
+  "release_merge_pull_request": {
+    "number": 2317,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2317",
+    "merge_commit_sha": "2dc5b611359a7106bc4a7e7c5a81a269c071b1a4",
+    "merged_at": "2026-05-06T17:04:44Z",
+    "base_ref": "main",
+    "title": "Dev to main 1.79.2"
+  },
+  "contributions": [
+    {
+      "jira_key": "MRMO-466",
+      "pull_request": {
+        "number": 2296,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2296",
+        "title": "MRMO-466: Add get-by-ID fast path for MrMo exports",
+        "merged_at": "2026-04-30T15:02:26Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1685",
+      "pull_request": {
+        "number": 2311,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2311",
+        "title": "Fixes DEVTOOLING-1685 where inin-outbound-id field gets stripped from Contact List Exports",
+        "merged_at": "2026-05-05T16:39:47Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1662",
+      "pull_request": {
+        "number": 2314,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2314",
+        "title": "fix(decision_table): increase read timeout from 1m to 8m to prevent re-reads on large tables",
+        "merged_at": "2026-05-06T09:58:24Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

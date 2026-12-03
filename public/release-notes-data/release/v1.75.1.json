@@ -1,0 +1,52 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.75.1",
+  "previous": "v1.75.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.75.1",
+  "release_merge_pull_request": {
+    "number": 2121,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2121",
+    "merge_commit_sha": "eadbfcab3297818192c5726b2be1ffaae855a570",
+    "merged_at": "2026-02-03T17:24:47Z",
+    "base_ref": "main",
+    "title": "Dev to main"
+  },
+  "contributions": [
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2081,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2081",
+        "title": "Feature: Add Internal BCP specific Exporter that exports only id, name, and dependencies",
+        "merged_at": "2026-02-03T11:25:10Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2082,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2082",
+        "title": "Fix an issue with the Dependency Tree generator that misses resources without an exporter registered",
+        "merged_at": "2026-02-03T11:25:38Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1529",
+      "pull_request": {
+        "number": 2114,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2114",
+        "title": "added support for nested lists and tables in knowledge document variation",
+        "merged_at": "2026-02-03T15:24:20Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "618fdcb75fa2af4f10eb744d1a3ead39a3f4f3da",
+    "0336be64025dd465c4d0571daee7911e852b7286"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

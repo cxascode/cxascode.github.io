@@ -1,0 +1,70 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.87.1",
+  "previous": "v1.87.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.87.1",
+  "release_merge_pull_request": {
+    "number": 2634,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2634",
+    "merge_commit_sha": "a2b34682f7f4d2605f836d1631c240e174674ba0",
+    "merged_at": "2026-10-15T15:36:39Z",
+    "base_ref": "main",
+    "title": "Dev to Main hotfix v1.87.1"
+  },
+  "contributions": [
+    {
+      "jira_key": "MRMO-595",
+      "pull_request": {
+        "number": 2484,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2484",
+        "title": "[MRMO-595] external contacts export improvement",
+        "merged_at": "2026-10-13T12:26:29Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-236, MRMO-586",
+      "pull_request": {
+        "number": 2567,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2567",
+        "title": "[MRMO-236 MRMO-586] Public functions for composite ID handling",
+        "merged_at": "2026-10-13T12:26:12Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-729",
+      "pull_request": {
+        "number": 2580,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2580",
+        "title": "MRMO-729 Proxy config factory pattern for MRMO",
+        "merged_at": "2026-10-13T12:25:54Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1809, DEVTOOLING-1816",
+      "pull_request": {
+        "number": 2612,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2612",
+        "title": "fix(outbound_dnclist): prevent deletion of unmanaged DNC entries on apply (DEVTOOLING-1816)",
+        "merged_at": "2026-10-15T06:38:11Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2633,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2633",
+        "title": "test: fix acceptance test collisions, add DNC list unmanaged-entries coverage",
+        "merged_at": "2026-10-15T14:47:03Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "694c12d26b296a4868d1d01d312f8fc08ddfeba6",
+    "c7b7bc91cd3db99096f284c42bd83eb90ff659e2"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

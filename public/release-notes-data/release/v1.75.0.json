@@ -1,0 +1,151 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.75.0",
+  "previous": "v1.74.0",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.75.0",
+  "release_merge_pull_request": {
+    "number": 2116,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2116",
+    "merge_commit_sha": "8e1a64976b622f66d6a0c215b21ceff4896dd97b",
+    "merged_at": "2026-01-30T16:03:54Z",
+    "base_ref": "main",
+    "title": "Dev to Main"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1486",
+      "pull_request": {
+        "number": 2070,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2070",
+        "title": "[Devtooling-1486] Fixed workforcemanagement_businessunits errors",
+        "merged_at": "2026-01-26T09:56:33Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1493",
+      "pull_request": {
+        "number": 2078,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2078",
+        "title": "Bug/devtooling 1493 - genesyscloud_team membership update fails",
+        "merged_at": "2026-01-27T13:23:42Z"
+      }
+    },
+    {
+      "jira_key": "CPR-944",
+      "pull_request": {
+        "number": 2085,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2085",
+        "title": "feat: CPR-944 - Add tracking_settings support to webdeployments_configuration journey_events",
+        "merged_at": "2026-01-27T11:35:43Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1485",
+      "pull_request": {
+        "number": 2086,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2086",
+        "title": "add spec for quality form",
+        "merged_at": "2026-01-27T11:35:19Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2090,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2090",
+        "title": "Feature/dictionary feedback",
+        "merged_at": "2026-01-30T13:47:14Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1513",
+      "pull_request": {
+        "number": 2101,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2101",
+        "title": "Devtooling 1513",
+        "merged_at": "2026-01-26T10:38:25Z"
+      }
+    },
+    {
+      "jira_key": "MRMO-98",
+      "pull_request": {
+        "number": 2102,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2102",
+        "title": "[MRMO-98] Manually comparing remote and local address to detect changes",
+        "merged_at": "2026-01-21T10:46:45Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1534",
+      "pull_request": {
+        "number": 2104,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2104",
+        "title": "[Devtooling-1534] division_id attribute added to extension pool",
+        "merged_at": "2026-01-27T11:32:04Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1495",
+      "pull_request": {
+        "number": 2105,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2105",
+        "title": "Bug/devtooling 1495 - genesyscloud_flow export Hits 429",
+        "merged_at": "2026-01-27T11:33:33Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1489",
+      "pull_request": {
+        "number": 2106,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2106",
+        "title": "[Devtooling-1489] genesyscloud_routing_queue.conditional_group_activation now emits a reference",
+        "merged_at": "2026-01-27T11:34:06Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1547",
+      "pull_request": {
+        "number": 2108,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2108",
+        "title": "Fix nil pointer dereference in script resource when script is deleted",
+        "merged_at": "2026-01-27T11:33:11Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1518",
+      "pull_request": {
+        "number": 2110,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2110",
+        "title": "[Devtooling 1518] Added Permission suggestion to error",
+        "merged_at": "2026-01-27T11:18:04Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2111,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2111",
+        "title": "[NO JIRA] Not returning an error when division deletion fails with a 404 Not Found",
+        "merged_at": "2026-01-27T11:17:09Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2117,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2117",
+        "title": "Feature/auth client",
+        "merged_at": "2026-01-30T15:56:10Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "2a45f56a5c857ff536a705e1d16a1653049deda0",
+    "1ce3c16de8dc3b2fb67d748155e77f6cf3df6a48"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.73.0",
+  "previous": "v1.72.2",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.73.0",
+  "release_merge_pull_request": {
+    "number": 2067,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2067",
+    "merge_commit_sha": "efe8a6342ab8f919912c1302715ee006aa7f3977",
+    "merged_at": "2025-12-18T13:52:19Z",
+    "base_ref": "main",
+    "title": "Dev to Main"
+  },
+  "contributions": [
+    {
+      "jira_key": "OBR-51",
+      "pull_request": {
+        "number": 1990,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1990",
+        "title": "feat: OBR-51 Add new actions, conditions and messaging campaigns support to Campaign Rules",
+        "merged_at": "2025-12-17T12:04:08Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1165",
+      "pull_request": {
+        "number": 2015,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2015",
+        "title": "Fix Export Dependency Issues - DEVTOOLING-1165",
+        "merged_at": "2025-12-12T17:12:46Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2023,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2023",
+        "title": "Examples Framework Improvements",
+        "merged_at": "2025-12-17T13:05:02Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2029,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2029",
+        "title": "Bump actions/checkout from 5 to 6",
+        "merged_at": "2025-12-01T13:37:04Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2043,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2043",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.10 to 4.25.11",
+        "merged_at": "2025-12-17T12:14:17Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1474",
+      "pull_request": {
+        "number": 2044,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2044",
+        "title": "[Devtooling-1474] Updated Guide Tests to align with v2 requirements",
+        "merged_at": "2025-12-17T09:07:52Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2047,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2047",
+        "title": "Bump github.com/aws/aws-sdk-go-v2 from 1.40.0 to 1.40.1",
+        "merged_at": "2025-12-03T11:15:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2048,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2048",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.32.2 to 1.32.3",
+        "merged_at": "2025-12-03T11:42:53Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2049,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2049",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.92.1 to 1.93.0",
+        "merged_at": "2025-12-03T11:51:35Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2051,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2051",
+        "title": "Bug: genesyscloud_responsemanagement_response schema has 'namespace' field marked as Required",
+        "merged_at": "2025-12-17T09:07:26Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2054,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2054",
+        "title": "[Devtooling 1483] Knowledge tests",
+        "merged_at": "2025-12-15T13:15:33Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2055,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2055",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.32.3 to 1.32.4",
+        "merged_at": "2025-12-09T11:28:30Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2056,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2056",
+        "title": "bump golang.org/x/text from 0.31.0 to 0.32.0",
+        "merged_at": "2025-12-09T12:28:21Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2057,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2057",
+        "title": "bump golang.org/x/net from 0.47.0 to 0.48.0",
+        "merged_at": "2025-12-09T12:36:35Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2058,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2058",
+        "title": "bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.93.0 to 1.93.1",
+        "merged_at": "2025-12-09T13:36:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2059,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2059",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.93.1 to 1.93.2",
+        "merged_at": "2025-12-11T11:44:57Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2060,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2060",
+        "title": "bump github.com/aws/aws-sdk-go-v2/config from 1.32.4 to 1.32.5",
+        "merged_at": "2025-12-11T12:14:02Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2062,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2062",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.93.2 to 1.94.0",
+        "merged_at": "2025-12-17T09:08:51Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1446",
+      "pull_request": {
+        "number": 2063,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2063",
+        "title": "DEVTOOLING-1446: Fix tests",
+        "merged_at": "2025-12-17T09:06:11Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2064,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2064",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.32.5 to 1.32.6",
+        "merged_at": "2025-12-17T11:24:20Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 2065,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2065",
+        "title": "go generate fixes",
+        "merged_at": "2025-12-17T13:51:11Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "54cffa896dec47b780b9fee735bdc3f54bb06618",
+    "346786a7ab60e42480397194b234ad6c1325dc46",
+    "a7f79960116774e6416d679ea5453670ef7c091e",
+    "61b3d425ef7980a33432bbdbbff0234e493581d9"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}

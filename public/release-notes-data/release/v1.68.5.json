@@ -1,0 +1,162 @@
+{
+  "schema": "gra.releaseShipping.v1",
+  "version": "v1.68.5",
+  "previous": "v1.68.4",
+  "release_url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/releases/tag/v1.68.5",
+  "release_merge_pull_request": {
+    "number": 1890,
+    "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1890",
+    "merge_commit_sha": "c154440176926c0bf8586f61fa4c74fc84c3f17f",
+    "merged_at": "2025-09-10T10:42:37Z",
+    "base_ref": "main",
+    "title": "Merge to Main"
+  },
+  "contributions": [
+    {
+      "jira_key": "DEVTOOLING-1209",
+      "pull_request": {
+        "number": 1854,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1854",
+        "title": "[Devtooling-1209] custom resolver for 'genesyscloud_knowledge_document' label_names",
+        "merged_at": "2025-09-04T11:17:19Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1857,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1857",
+        "title": "Bump github.com/stretchr/testify from 1.10.0 to 1.11.1",
+        "merged_at": "2025-09-02T08:49:47Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1863,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1863",
+        "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.7 to 4.25.8",
+        "merged_at": "2025-09-02T08:53:20Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1864,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1864",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.2 to 1.31.6",
+        "merged_at": "2025-09-02T08:55:40Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1866,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1866",
+        "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.87.1 to 1.87.3",
+        "merged_at": "2025-09-03T14:54:00Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1868,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1868",
+        "title": "adding fergal as a reviewer",
+        "merged_at": "2025-09-04T11:07:36Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1869,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1869",
+        "title": "Bump github.com/rjNemo/underscore from 0.7.0 to 0.8.0",
+        "merged_at": "2025-09-04T10:42:14Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1870,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1870",
+        "title": "[NO-JIRA] Fixes issue #1851",
+        "merged_at": "2025-09-05T11:46:53Z"
+      }
+    },
+    {
+      "jira_key": "DEVTOOLING-1374",
+      "pull_request": {
+        "number": 1874,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1874",
+        "title": "Add Mexico and Singapore",
+        "merged_at": "2025-09-10T08:57:57Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1875,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1875",
+        "title": "More changes to address issue 1851",
+        "merged_at": "2025-09-08T13:42:56Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1876,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1876",
+        "title": "Bump golang.org/x/text from 0.28.0 to 0.29.0",
+        "merged_at": "2025-09-08T11:11:28Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1877,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1877",
+        "title": "Bump github.com/zclconf/go-cty from 1.16.4 to 1.17.0",
+        "merged_at": "2025-09-08T11:11:38Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1884,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1884",
+        "title": "[No-Jira] Fix flow and outbound acc tests",
+        "merged_at": "2025-09-09T13:57:54Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1885,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1885",
+        "title": "[No Jira] Functionality to expose client secrets",
+        "merged_at": "2025-09-09T13:59:41Z"
+      }
+    },
+    {
+      "jira_key": null,
+      "pull_request": {
+        "number": 1889,
+        "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1889",
+        "title": "Feature/update regions",
+        "merged_at": "2025-09-10T10:32:34Z"
+      }
+    }
+  ],
+  "unlinked_dev_commits": [
+    "e52d10fc64dc2fbf71da92e3cc6015800f97fbb3",
+    "92255e2c78ec63c9abf8431a386ce0538eaf04b9",
+    "6c6c78a1593c990b722b8d8e82936c7b16da28c9",
+    "1123f1f99b10572b6483ba4bf70368230d239b2f"
+  ],
+  "evidence": {
+    "release_boundary": "github_compare_main_tags_plus_commits_pulls",
+    "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
+    "jira": "atlassian_teamwork_graph_development_panel"
+  }
+}
