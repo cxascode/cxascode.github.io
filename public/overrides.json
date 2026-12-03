@@ -289,5 +289,14 @@
     "genesyscloud_group": [
       "directory:privateGroup:view"
     ]
+  },
+  "by_type": {
+  "genesyscloud_flow": {
+    "dependencies_add": [
+      "genesyscloud_auth_division",
+      "genesyscloud_quality_forms_survey",
+      "genesyscloud_routing_utilization_label"
+      ]
+    }
   }
 }

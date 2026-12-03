@@ -1,11 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
+  AUTOMATED_SOURCE,
   buildFlowDependencyArtifact,
   buildMergedDependencyTree,
+  flowAddDependenciesChanged,
+  flowDependenciesForOverrides,
   formatArchitectDependencyArtifactLog,
   loadDependentConsumerMap,
   loadOverridesByType,
+  withFlowAddDependencies,
 } from "./lib/flow-dependency-merge.mjs";
 import { pathExists } from "./lib/provider-source.mjs";
 import {
@@ -72,6 +76,29 @@ async function listVersionsToBuild(versionOnly) {
   return [...versions].sort(compareVersionsAsc);
 }
 
+async function syncOverridesFlowDependencies(overrides, providerVersion) {
+  const consumerMap = await loadDependentConsumerMap(providerVersion);
+  const overridesByType = loadOverridesByType(overrides);
+  const artifact = buildFlowDependencyArtifact(
+    consumerMap,
+    overridesByType,
+    providerVersion
+  );
+  const dependencies = flowDependenciesForOverrides(artifact);
+
+  if (!flowAddDependenciesChanged(overrides, dependencies)) {
+    return overrides;
+  }
+
+  const next = withFlowAddDependencies(overrides, dependencies);
+  await writeJson(OVERRIDES_PATH, next);
+  console.log(
+    `[info] updated public/overrides.json addDependencies.genesyscloud_flow ` +
+      `(${dependencies.length} types) from provider v${providerVersion} ${AUTOMATED_SOURCE}`
+  );
+  return next;
+}
+
 async function buildProviderVersion(version, overrides) {
   const consumerMap = await loadDependentConsumerMap(version);
   const overridesByType = loadOverridesByType(overrides);
@@ -108,18 +135,19 @@ async function main() {
     console.log(`Removed stale ${path.relative(REPO_ROOT, STALE_MERGED_PATH)}`);
   }
 
-  const overrides = (await pathExists(OVERRIDES_PATH))
+  let overrides = (await pathExists(OVERRIDES_PATH))
     ? await loadJson(OVERRIDES_PATH)
     : {};
 
   const versions = await listVersionsToBuild(versionOnly);
   console.log(`Building dependency trees for ${versions.length} version(s)...`);
 
+  const latest = versions[versions.length - 1];
+  overrides = await syncOverridesFlowDependencies(overrides, latest);
+
   for (const version of versions) {
     await buildProviderVersion(version, overrides);
   }
-
-  const latest = versions[versions.length - 1];
   const latestTree = await refreshPublicVersionAliases(TREE_DIR, latest);
   const latestFlow = await refreshPublicVersionAliases(FLOW_MAPPING_DIR, latest);
   const latestMerged = await refreshPublicVersionAliases(MERGED_DIR, latest);
