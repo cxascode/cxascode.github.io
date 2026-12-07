@@ -39,5 +39,6 @@
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
     "jira": "atlassian_teamwork_graph_development_panel"
-  }
+  },
+  "dev_head_sha": "7bb92e888d8b2d53bb81abaf67bd69a1f3f2c6f7"
 }
