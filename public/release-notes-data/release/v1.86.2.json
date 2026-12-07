@@ -13,7 +13,7 @@
   },
   "contributions": [
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1711",
       "pull_request": {
         "number": 2446,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2446",
@@ -22,7 +22,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "IAM-4803",
       "pull_request": {
         "number": 2508,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2508",
@@ -31,7 +31,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1446",
       "pull_request": {
         "number": 2557,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2557",
@@ -40,7 +40,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "PLUS-2895",
       "pull_request": {
         "number": 2562,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2562",
@@ -49,7 +49,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "AS-5605",
       "pull_request": {
         "number": 2563,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2563",
@@ -58,7 +58,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "AS-5605",
       "pull_request": {
         "number": 2568,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2568",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1809",
       "pull_request": {
         "number": 2574,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2574",
@@ -102,7 +102,7 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "pending_or_enriched_via_jira_graph"
+    "jira": "atlassian_teamwork_graph_development_panel"
   },
   "dev_head_sha": "2ecfd6be1ba8c6329c932d1e0b78feae635cc056"
 }

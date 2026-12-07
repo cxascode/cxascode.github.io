@@ -13,7 +13,7 @@
   },
   "contributions": [
     {
-      "jira_key": null,
+      "jira_key": "MRMO-61",
       "pull_request": {
         "number": 2143,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2143",
@@ -38,7 +38,7 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "pending_or_enriched_via_jira_graph"
+    "jira": "atlassian_teamwork_graph_development_panel"
   },
   "dev_head_sha": "7bb92e888d8b2d53bb81abaf67bd69a1f3f2c6f7"
 }

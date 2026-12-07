@@ -13,7 +13,7 @@
   },
   "contributions": [
     {
-      "jira_key": null,
+      "jira_key": "OBR-1671",
       "pull_request": {
         "number": 2552,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2552",
@@ -22,7 +22,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1759, OBR-1683, OBR-723",
       "pull_request": {
         "number": 2553,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2553",
@@ -31,7 +31,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1801",
       "pull_request": {
         "number": 2566,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2566",
@@ -40,7 +40,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "JM-5911",
       "pull_request": {
         "number": 2594,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2594",
@@ -49,7 +49,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "PURE-8006, WORKITEMS-9167",
       "pull_request": {
         "number": 2598,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2598",
@@ -58,7 +58,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1847",
       "pull_request": {
         "number": 2605,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2605",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1843",
       "pull_request": {
         "number": 2618,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2618",
@@ -76,7 +76,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1405",
       "pull_request": {
         "number": 2620,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2620",
@@ -85,7 +85,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1852",
       "pull_request": {
         "number": 2625,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2625",
@@ -94,7 +94,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1802",
       "pull_request": {
         "number": 2631,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2631",
@@ -103,7 +103,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1860",
       "pull_request": {
         "number": 2642,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2642",
@@ -112,7 +112,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1714, QM-24852, QM-24853",
       "pull_request": {
         "number": 2653,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2653",
@@ -130,7 +130,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1483",
       "pull_request": {
         "number": 2669,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2669",
@@ -148,7 +148,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "AUTHZ-1652",
       "pull_request": {
         "number": 2682,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2682",
@@ -157,7 +157,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1898",
       "pull_request": {
         "number": 2685,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2685",
@@ -166,7 +166,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "REC-14236",
       "pull_request": {
         "number": 2686,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2686",
@@ -175,7 +175,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1859",
       "pull_request": {
         "number": 2687,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2687",
@@ -184,7 +184,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1899",
       "pull_request": {
         "number": 2689,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2689",
@@ -193,7 +193,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1881",
       "pull_request": {
         "number": 2698,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2698",
@@ -202,7 +202,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "DEVTOOLING-1881",
       "pull_request": {
         "number": 2712,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2712",
@@ -220,7 +220,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "MRMO-938",
       "pull_request": {
         "number": 2716,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2716",
@@ -238,7 +238,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "SAGE-1927",
       "pull_request": {
         "number": 2718,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2718",
@@ -247,7 +247,7 @@
       }
     },
     {
-      "jira_key": null,
+      "jira_key": "REC-14236",
       "pull_request": {
         "number": 2719,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2719",
@@ -279,7 +279,7 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "pending_or_enriched_via_jira_graph"
+    "jira": "atlassian_teamwork_graph_development_panel"
   },
   "dev_head_sha": "5d5a358e07aa8a0776912cac035ceb99f61ec8db"
 }
