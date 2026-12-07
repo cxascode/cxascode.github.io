@@ -25,7 +25,9 @@
     "verify-overrides-advisory": "node scripts/verify-overrides-advisory.mjs",
     "verify-resource-classification": "node scripts/verify-resource-classification.mjs",
     "generate-site-updates": "node scripts/generate-site-updates.mjs",
-    "build": "node scripts/build-dependency-trees.mjs && node scripts/write-sitemap.mjs && node scripts/verify-overrides-advisory.mjs && vite build",
+    "generate-release-mapping-search-index": "node scripts/generate-release-mapping-search-index.mjs",
+    "verify-release-mapping-search-index": "node scripts/verify-release-mapping-search-index.mjs",
+    "build": "node scripts/build-dependency-trees.mjs && node scripts/verify-release-mapping-search-index.mjs && node scripts/write-sitemap.mjs && node scripts/verify-overrides-advisory.mjs && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

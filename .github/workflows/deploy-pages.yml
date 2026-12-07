@@ -319,6 +319,7 @@ jobs:
           node scripts/generate-schema-force-new.mjs
           node scripts/generate-resource-classification.mjs
           node scripts/verify-tf-export-env-vars.mjs
+          node scripts/verify-release-mapping-search-index.mjs
           node scripts/verify-overrides-advisory.mjs --latest="${latest}"
           node scripts/build-dependency-trees.mjs
 
@@ -406,6 +407,7 @@ jobs:
           node scripts/generate-schema-force-new.mjs
           node scripts/generate-resource-classification.mjs
           node scripts/verify-tf-export-env-vars.mjs
+          node scripts/verify-release-mapping-search-index.mjs
           node scripts/verify-overrides-advisory.mjs --latest="${latest}"
           node scripts/build-dependency-trees.mjs
 
@@ -479,6 +481,7 @@ jobs:
         if: steps.check.outputs.needs_deploy == 'true'
         run: |
           node scripts/verify-tf-export-env-vars.mjs
+          node scripts/verify-release-mapping-search-index.mjs
           node scripts/verify-overrides-advisory.mjs
 
       - uses: actions/upload-pages-artifact@v5

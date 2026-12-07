@@ -7,6 +7,7 @@ export const DIALOG_SITE_UPDATES = "site-updates";
 export const DIALOG_CREATION_ORDER = "creation-order";
 export const DIALOG_ATTRIBUTE_INDEX = "attribute-index";
 export const DIALOG_ENV_VARS = "env-vars";
+export const DIALOG_RELEASE_MAPPING = "release-mapping";
 export const DIALOG_DEBUGGING = "debugging";
 
 export const SITE_UPDATES_ENTRY_QUERY_KEY = "entry";
@@ -39,10 +40,15 @@ const DIALOG_PATH_SEGMENT = {
   [DIALOG_CREATION_ORDER]: "creation-order",
   [DIALOG_ATTRIBUTE_INDEX]: "attribute-index",
   [DIALOG_ENV_VARS]: "env-vars",
+  [DIALOG_RELEASE_MAPPING]: "release-mapping",
   [DIALOG_DEBUGGING]: "debugging",
 };
 
-const DIALOGS_WITHOUT_PROVIDER_VERSION = new Set([DIALOG_SITE_UPDATES, DIALOG_DEBUGGING]);
+const DIALOGS_WITHOUT_PROVIDER_VERSION = new Set([
+  DIALOG_SITE_UPDATES,
+  DIALOG_RELEASE_MAPPING,
+  DIALOG_DEBUGGING,
+]);
 
 export const VALID_DIALOGS = new Set(Object.keys(DIALOG_PATH_SEGMENT));
 
@@ -197,6 +203,18 @@ export function attributeIndexLocation(filter = "", version = "latest") {
 export function creationOrderLocation(filter = "", version = "latest") {
   const url = new URL(dialogPathname(DIALOG_CREATION_ORDER, version), "http://local");
   setDialogFilterOnUrl(url, filter);
+  return `${url.pathname}${url.search}`;
+}
+
+export function releaseMappingLocation(filter = "", release = "all") {
+  const url = new URL(dialogPathname(DIALOG_RELEASE_MAPPING), "http://local");
+  setDialogFilterOnUrl(url, filter);
+  const scoped = String(release || "").trim();
+  if (scoped && scoped !== "all") {
+    url.searchParams.set("release", scoped);
+  } else {
+    url.searchParams.delete("release");
+  }
   return `${url.pathname}${url.search}`;
 }
 
@@ -532,6 +550,35 @@ export function replaceCreationOrderInUrl(filter = "", version = "latest") {
   }
 }
 
+export const RELEASE_MAPPING_RELEASE_QUERY_KEY = "release";
+
+export function readReleaseMappingReleaseFromLocation() {
+  try {
+    const url = new URL(window.location.href);
+    return (url.searchParams.get(RELEASE_MAPPING_RELEASE_QUERY_KEY) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+export function replaceReleaseMappingInUrl(filter = "", release = "all") {
+  try {
+    const url = new URL(window.location.href);
+    stripLegacyQueryParams(url);
+    url.pathname = dialogPathname(DIALOG_RELEASE_MAPPING);
+    setDialogFilterOnUrl(url, filter);
+    const scoped = String(release || "").trim();
+    if (scoped && scoped !== "all") {
+      url.searchParams.set(RELEASE_MAPPING_RELEASE_QUERY_KEY, scoped);
+    } else {
+      url.searchParams.delete(RELEASE_MAPPING_RELEASE_QUERY_KEY);
+    }
+    replaceIfChanged(url);
+  } catch {
+    /* ignore invalid URLs */
+  }
+}
+
 export function replaceResourceInUrl(resourceType, version = "latest") {
   if (readDialogFromLocation()) return;
 
@@ -567,8 +614,15 @@ export function buildDialogPermalink(dialogId, version = "latest") {
       dialogId === DIALOG_SITE_UPDATES
         ? siteUpdatesPathname(readSiteUpdatesEntryFromLocation() || "latest")
         : dialogPathname(dialogId, version);
-    if (dialogId !== DIALOG_ATTRIBUTE_INDEX && dialogId !== DIALOG_CREATION_ORDER) {
+    if (
+      dialogId !== DIALOG_ATTRIBUTE_INDEX &&
+      dialogId !== DIALOG_CREATION_ORDER &&
+      dialogId !== DIALOG_RELEASE_MAPPING
+    ) {
       url.searchParams.delete(DIALOG_FILTER_QUERY_KEY);
+    }
+    if (dialogId !== DIALOG_RELEASE_MAPPING) {
+      url.searchParams.delete(RELEASE_MAPPING_RELEASE_QUERY_KEY);
     }
     url.searchParams.delete(SITE_UPDATES_ENTRY_QUERY_KEY);
     return url.toString();

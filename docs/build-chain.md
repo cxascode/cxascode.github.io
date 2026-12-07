@@ -6,7 +6,7 @@ Operational reference: what runs in what order, and **what to rerun when a step 
 
 | # | Repo | Workflow / trigger | Writes to |
 |---|------|-------------------|-----------|
-| 1 | `scheblein/releasenotes` | Daily 21:37 UTC + manual | `cxascode.github.io` → `public/release-notes-data/**` |
+| 1 | `scheblein/releasenotes` | Daily 21:37 UTC + manual | `cxascode.github.io` → `public/release-notes-data/**` (provider notes + `release/` mapping manifests + `release/search-index.json`) |
 | 2 | `cxascode/cxascode.github.io` | Push to `main` (except release-notes-only), daily 22:17 UTC, manual | GitHub Pages `dist/` + generated `public/**` |
 | 3 | `cxascode/exportbuilder` | Push to `main` | `cxascode.github.io/exportbuilder/` |
 | 4 | `scheblein-genesys/splitter` | Push to `main` | Splitter Pages site (runtime fetch from cxascode) |
@@ -30,6 +30,14 @@ Operational reference: what runs in what order, and **what to rerun when a step 
 | Notes committed but site still shows old content | Release-notes-only push skipped deploy. Run **Deploy to GitHub Pages** on `cxascode.github.io` with **`force_deploy`**. |
 
 No local npm equivalent — fix and re-run the GitHub workflow.
+
+**Track B — release mapping (`release/`):** `mapping_only` (and full notes when mapping runs) publishes `public/release-notes-data/release/index.json`, per-tag `gra.releaseShipping.v1` manifests, and **`search-index.json`** (`gra.releaseMappingSearch.v1`). Jira keys come from Teamwork Graph Development links only; `jira_key: null` is expected when no link exists. The site **`/release-mapping`** UI reads the search index + manifest catalog; it does not use `versions/` for this feature.
+
+| If this failed… | Do this |
+|-----------------|---------|
+| Mapping committed but `search-index.json` missing or stale | Re-run releasenotes mapping publish, or on the website repo: `npm run generate-release-mapping-search-index` and commit. |
+| Jira-enriched manifests not on site after green workflow | Fixed: duplicate Actions artifact name no longer drops Jira payloads. Pull latest `release/**` from website repo. |
+| Mapping landed but Pages still old | Release-notes-only push may skip deploy → **Deploy to GitHub Pages** with `force_deploy`. |
 
 ---
 
@@ -60,14 +68,15 @@ Run downstream steps only after upstream steps succeed.
 6. generate-schema-force-new.mjs
 7. generate-resource-classification.mjs
 8. verify-tf-export-env-vars.mjs
-9. verify-overrides-advisory.mjs
-10. build-dependency-trees.mjs
-11. generate-spreadsheet-template.mjs --incremental       (CI; --force with force_deploy)
-12. generate-supported-resources-spreadsheet.mjs --incremental
-13. generate-lab-package.mjs --incremental
-14. generate-site-updates.mjs                               (push events only)
-15. npm run build                                         (re-runs 10, sitemap, verify, Vite)
-16. verify-tf-export-env-vars + verify-overrides-advisory   (post-build gate)
+9. verify-release-mapping-search-index.mjs
+10. verify-overrides-advisory.mjs
+11. build-dependency-trees.mjs
+12. generate-spreadsheet-template.mjs --incremental       (CI; --force with force_deploy)
+13. generate-supported-resources-spreadsheet.mjs --incremental
+14. generate-lab-package.mjs --incremental
+15. generate-site-updates.mjs                               (push events only)
+16. npm run build                                         (re-runs 11, verify search-index, sitemap, verify, Vite)
+17. verify-tf-export-env-vars + verify-release-mapping-search-index + verify-overrides-advisory   (post-build gate)
 ```
 
 ### If this step failed → fix → rerun locally
@@ -84,6 +93,7 @@ Replace `{latest}` with the provider version (e.g. `1.86.0`).
 | **generate-schema-force-new** | Same as tf-export names | `npm run generate-schema-force-new` |
 | **generate-resource-classification** | Provider scan error or disk | `npm run generate-resource-classification` |
 | **verify-tf-export-env-vars** | New provider env var not triaged | Edit `public/provider-env-vars.json`: add `export-template` **or** `providerEnvVarsIgnore` for each new name. Commit, push. Script auto-appends placeholders on run. |
+| **verify-release-mapping-search-index** | `release/search-index.json` stale vs `release/v*.json` | Merge index from **releasenotes** publish, or `npm run generate-release-mapping-search-index` and commit. UI: `/release-mapping` (semi-public). |
 | **verify-overrides-advisory** | `resource-classification` stale **or** `overrides.json` missing new deprecated/non-deletable types | 1) `npm run generate-resource-classification` 2) Update `public/overrides.json` (`deprecatedResourceTypes`, `cannotBeDestroyedResourceTypes`) per scan output. Advisory: `npm run scan-overrides-advisory`. |
 | **build-dependency-trees** | Missing raw tree JSON or provider source for flow merge | Ensure `public/dependency-tree-json/{version}.json` exists. Rerun `node scripts/build-dependency-trees.mjs` (or `npm run build`). |
 | **Spreadsheet / supported-resources / lab** | Missing merged trees or fingerprint mismatch | Run `node scripts/build-dependency-trees.mjs` first. Then the failed generator with `--latest={latest} --force`. |

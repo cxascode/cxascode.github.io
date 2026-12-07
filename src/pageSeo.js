@@ -7,8 +7,11 @@ import {
   DIALOG_DEBUGGING,
   DIALOG_ENV_VARS,
   DIALOG_RELEASE_NOTES,
+  DIALOG_RELEASE_MAPPING,
   DIALOG_SITE_UPDATES,
   dialogPathname,
+  releaseMappingLocation,
+  readDialogFilterFromLocation,
   readAttributeIndexFilterFromLocation,
   readCreationOrderFilterFromLocation,
   readDialogFromLocation,
@@ -56,6 +59,11 @@ const DIALOG_SEO = {
     title: "Provider environment variables — CX as Code Explorer",
     description:
       "Catalog of Genesys Cloud Terraform provider environment variables used by genesyscloud_tf_export, including export-template mappings.",
+  },
+  [DIALOG_RELEASE_MAPPING]: {
+    title: "Provider release mapping — CX as Code Explorer",
+    description:
+      "Map Genesys Cloud Terraform provider release tags to merged dev pull requests and linked Jira issues (Atlassian Development links).",
   },
   [DIALOG_DEBUGGING]: {
     title: "Debugging — CX as Code Explorer",
@@ -112,9 +120,11 @@ export function resolvePageSeo({
   creationOrderOpen,
   attributeIndexOpen,
   envVarsOpen,
+  releaseMappingOpen,
   debuggingOpen,
   attributeIndexFilter = "",
   creationOrderFilter = "",
+  releaseMappingFilter = "",
   siteUpdatesEntry = "",
 }) {
   const version = resolveVersion(selectedVersion);
@@ -149,6 +159,13 @@ export function resolvePageSeo({
   }
   if (envVarsOpen) {
     return { dialogId: DIALOG_ENV_VARS, resourceType: "", version };
+  }
+  if (releaseMappingOpen) {
+    return {
+      dialogId: DIALOG_RELEASE_MAPPING,
+      resourceType: (releaseMappingFilter || "").trim() || readDialogFilterFromLocation(),
+      version: "",
+    };
   }
   if (debuggingOpen) {
     return { dialogId: DIALOG_DEBUGGING, resourceType: "", version: "" };
@@ -215,6 +232,22 @@ function buildCreationOrderTitle(filter, version) {
   return buildDialogTitle(DIALOG_CREATION_ORDER, version);
 }
 
+function buildReleaseMappingDescription(filter) {
+  const trimmed = (filter || "").trim();
+  if (trimmed) {
+    return `Release mapping lookup for "${trimmed}": provider release tags, GitHub pull requests, and Jira Development links.`;
+  }
+  return DIALOG_SEO[DIALOG_RELEASE_MAPPING].description;
+}
+
+function buildReleaseMappingTitle(filter) {
+  const trimmed = (filter || "").trim();
+  if (trimmed) {
+    return `Release mapping: ${trimmed} — CX as Code Explorer`;
+  }
+  return DIALOG_SEO[DIALOG_RELEASE_MAPPING].title;
+}
+
 export function pageSeoStateFromPathname(pathname) {
   const dialogId = readDialogFromPathname(pathname);
   const version = readVersionFromPathname(pathname);
@@ -267,6 +300,14 @@ export function pageSeoForState({ dialogId, resourceType, version = "" }) {
       title: buildCreationOrderTitle(resourceType, version),
       description: buildCreationOrderDescription(resourceType, version),
       pathname: creationOrderLocation(resourceType, version),
+    };
+  }
+
+  if (dialogId === DIALOG_RELEASE_MAPPING) {
+    return {
+      title: buildReleaseMappingTitle(resourceType),
+      description: buildReleaseMappingDescription(resourceType),
+      pathname: releaseMappingLocation(resourceType),
     };
   }
 

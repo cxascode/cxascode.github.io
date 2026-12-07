@@ -141,6 +141,26 @@ export const SITE_FEATURES = [
     },
   },
   {
+    id: "release-mapping",
+    visibility: "semi-public",
+    permalink: { segment: "release-mapping" },
+    siteUpdates: {
+      commitKeywords: [
+        "release mapping",
+        "/release-mapping",
+        "release shipping manifests",
+        "release shipping search index",
+      ],
+      scrubKeywords: [],
+      dataOnlyPaths: [
+        /^public\/release-notes-data\/release\//,
+        /^scripts\/generate-release-mapping-search-index\.mjs$/,
+        /^scripts\/verify-release-mapping-search-index\.mjs$/,
+        /^scripts\/lib\/release-mapping-search-index\.mjs$/,
+      ],
+    },
+  },
+  {
     id: "debugging",
     visibility: "public",
     permalink: { segment: "debugging" },
