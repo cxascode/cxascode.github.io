@@ -87,7 +87,7 @@ export const SITE_FEATURES = [
   },
   {
     id: "supported-resources",
-    visibility: "hidden",
+    visibility: "semi-public",
     permalink: { segment: "supported-resources" },
     siteUpdates: {
       commitKeywords: [
@@ -96,12 +96,7 @@ export const SITE_FEATURES = [
         "/supported-resources",
         "configuration coverage",
       ],
-      scrubKeywords: [
-        "supported resources",
-        "supported-resources",
-        "/supported-resources",
-        "configuration coverage",
-      ],
+      scrubKeywords: [],
       dataOnlyPaths: [
         /^public\/supported-resources-templates\//,
         /^src\/private-overrides\.json$/,
@@ -113,7 +108,7 @@ export const SITE_FEATURES = [
   },
   {
     id: "roles",
-    visibility: "shareable",
+    visibility: "semi-public",
     permalink: { segment: "roles", subSegments: ["read-write", "read-only", "read-write-csv", "read-only-csv"] },
     siteUpdates: {
       commitKeywords: ["role template", "/roles"],
@@ -123,6 +118,16 @@ export const SITE_FEATURES = [
         /^public\/resource-permissions-tf\//,
         /^scripts\/generate-resource-permissions-tf\.mjs$/,
       ],
+    },
+  },
+  {
+    id: "site-updates",
+    visibility: "semi-public",
+    permalink: { segment: "site-updates" },
+    siteUpdates: {
+      commitKeywords: ["site updates", "site notes", "/site-updates"],
+      scrubKeywords: [],
+      dataOnlyPaths: [/^public\/site-updates-data\//, /^scripts\/generate-site-updates\.mjs$/],
     },
   },
   {
@@ -308,7 +313,6 @@ export function getFeaturesByVisibility(visibility) {
 /** Dialog routes that belong in the public sitemap (not download permalinks). */
 export const PUBLIC_SITEMAP_DIALOG_PATHS = [
   "/release-notes",
-  "/site-updates",
   "/creation-order",
   "/attribute-index",
   "/debugging",
