@@ -7,6 +7,7 @@ import {
   fetchReleaseMappingSearchIndex,
   filterReleaseMappingRows,
   normalizeReleaseMappingSearchIndex,
+  normalizeReleaseMappingSummaries,
   releaseVersionsFromMappingManifestIndex,
 } from "./releaseMapping.js";
 
@@ -51,14 +52,19 @@ export default function ReleaseMappingDialog({
   const [loading, setLoading] = useState(false);
 
   const rows = useMemo(() => normalizeReleaseMappingSearchIndex(catalog), [catalog]);
+  const releaseSummaries = useMemo(
+    () => normalizeReleaseMappingSummaries(catalog, rows),
+    [catalog, rows]
+  );
   const visibleRows = useMemo(
     () => filterReleaseMappingRows(rows, { query, release: releaseFilter }),
     [rows, query, releaseFilter]
   );
 
-  const hasActiveFilters = Boolean((query || "").trim() || (releaseFilter && releaseFilter !== "all"));
-  const scopedToRelease =
-    (releaseFilter && releaseFilter !== "all") || Boolean((query || "").trim());
+  const trimmedQuery = (query || "").trim();
+  const scopedRelease = releaseFilter && releaseFilter !== "all" ? releaseFilter : "";
+  const hasActiveFilters = Boolean(trimmedQuery || scopedRelease);
+  const showReleaseSummary = !trimmedQuery && !scopedRelease;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -114,15 +120,25 @@ export default function ReleaseMappingDialog({
     onReleaseFilterChange?.("all");
   };
 
+  const openRelease = useCallback(
+    (version) => {
+      const normalized = String(version || "").trim();
+      if (!normalized) return;
+      onQueryChange?.("");
+      onReleaseFilterChange?.(normalized);
+    },
+    [onQueryChange, onReleaseFilterChange]
+  );
+
   const entryCountLabel = loading
-    ? "Loading release mapping data…"
+    ? "Loading…"
     : loadError
-      ? "Could not load release mapping data"
-      : !scopedToRelease
-        ? `Pick a provider release or search by release tag, PR (#), or Jira key (${rows.length} mapped PRs across ${releaseOptions.length || "…"} releases)`
-        : hasActiveFilters
-          ? `${visibleRows.length} of ${rows.length} mapped pull requests`
-          : `${visibleRows.length} pull requests`;
+      ? "Could not load release data"
+      : showReleaseSummary
+        ? `${releaseSummaries.length} releases, ${rows.length} pull requests total`
+        : trimmedQuery
+          ? `${visibleRows.length} match${visibleRows.length === 1 ? "" : "es"}`
+          : `${visibleRows.length} pull request${visibleRows.length === 1 ? "" : "s"}`;
 
   return createPortal(
     <dialog
@@ -137,14 +153,14 @@ export default function ReleaseMappingDialog({
           <div className="gcOrderDialog__header">
             <div className="gcOrderDialog__headerMain">
               <h2 id="release-mapping-title" className="gcOrderDialog__title">
-                Provider release mapping
+                Release map
               </h2>
               <p className="gcOrderDialog__subtitle">{RELEASE_MAPPING_DESCRIPTION}</p>
             </div>
             <button
               type="button"
               className="gcOrderDialog__close"
-              aria-label="Close provider release mapping"
+              aria-label="Close"
               onClick={handleClose}
             >
               ×
@@ -155,7 +171,7 @@ export default function ReleaseMappingDialog({
             <input
               type="search"
               className="gcSearchInput gcOrderDialog__search"
-              placeholder="Search release tag, PR number (#), Jira key, or title"
+              placeholder="Version, PR #, Jira key, or title"
               value={query}
               onInput={(event) => onQueryChange?.(event.target.value)}
               disabled={loading}
@@ -165,7 +181,7 @@ export default function ReleaseMappingDialog({
               value={releaseFilter || "all"}
               onChange={(event) => onReleaseFilterChange?.(event.target.value)}
               disabled={loading}
-              aria-label="Filter by provider release"
+              aria-label="Release"
             >
               <option value="all">All releases</option>
               {releaseOptions.map((version) => (
@@ -187,58 +203,124 @@ export default function ReleaseMappingDialog({
 
         <div className="gcOrderDialog__body">
           {loading ? (
-            <div className="gcMuted">Loading release mapping data…</div>
+            <div className="gcMuted">Loading…</div>
           ) : loadError ? (
             <div className="gcMuted">{loadError}</div>
-          ) : !scopedToRelease ? (
-            <div className="gcMuted">
-              Select a release from the dropdown or search by provider version, GitHub pull request
-              number, Jira key, or PR title. Jira keys appear only when Development links exist in
-              Atlassian; blank cells are expected otherwise.
-            </div>
-          ) : visibleRows.length === 0 ? (
-            <div className="gcMuted">No pull requests match the current filters.</div>
-          ) : (
-            <table className="gcReleaseMapping__table">
+          ) : showReleaseSummary ? (
+            <table className="gcReleaseMapping__table gcReleaseMapping__table--summary">
               <thead>
                 <tr>
                   <th scope="col">Release</th>
-                  <th scope="col">Pull request</th>
-                  <th scope="col">Jira</th>
-                  <th scope="col">Title</th>
-                  <th scope="col">Merged</th>
+                  <th scope="col">Released</th>
+                  <th scope="col">Pull requests</th>
+                  <th scope="col">Jira issues</th>
                 </tr>
               </thead>
               <tbody>
-                {visibleRows.map((row) => (
-                  <tr key={`${row.release}-${row.pr}`}>
+                {releaseSummaries.map((summary) => (
+                  <tr
+                    key={summary.version}
+                    className="gcReleaseMapping__summaryRow"
+                    onClick={() => openRelease(summary.version)}
+                  >
                     <td className="gcReleaseMapping__release">
-                      {row.release_url ? (
-                        <a href={row.release_url} target="_blank" rel="noreferrer">
-                          {toReleaseNotesVersion(row.release)}
+                      <span className="gcReleaseMapping__summaryVersion">
+                        {toReleaseNotesVersion(summary.version)}
+                      </span>
+                      {summary.release_url ? (
+                        <a
+                          className="gcReleaseMapping__summaryExternal"
+                          href={summary.release_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          GitHub
                         </a>
-                      ) : (
-                        toReleaseNotesVersion(row.release)
-                      )}
+                      ) : null}
                     </td>
-                    <td className="gcReleaseMapping__pr">
-                      {row.pr_url ? (
-                        <a href={row.pr_url} target="_blank" rel="noreferrer">
-                          #{row.pr}
-                        </a>
-                      ) : (
-                        `#${row.pr}`
-                      )}
+                    <td className="gcReleaseMapping__merged">
+                      {formatMergedAt(summary.released_at)}
                     </td>
-                    <td>
-                      <JiraCell keys={row.jira_keys} />
+                    <td className="gcReleaseMapping__stat">{summary.pr_count}</td>
+                    <td className="gcReleaseMapping__stat">
+                      {summary.jira_issue_count}
+                      {summary.jira_linked_pr_count < summary.pr_count ? (
+                        <span className="gcMuted gcReleaseMapping__statNote">
+                          {" "}
+                          ({summary.jira_linked_pr_count}/
+                          {summary.pr_count} PRs)
+                        </span>
+                      ) : null}
                     </td>
-                    <td>{row.title || "—"}</td>
-                    <td className="gcReleaseMapping__merged">{formatMergedAt(row.merged_at)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          ) : visibleRows.length === 0 ? (
+            <div className="gcMuted">No matching pull requests.</div>
+          ) : (
+            <>
+              {scopedRelease && !trimmedQuery ? (
+                <p className="gcReleaseMapping__drillHint gcMuted">
+                  <button
+                    type="button"
+                    className="gcLinkButton"
+                    onClick={() => onReleaseFilterChange?.("all")}
+                  >
+                    All releases
+                  </button>
+                  {" · "}
+                  {toReleaseNotesVersion(scopedRelease)}
+                  {(() => {
+                    const releasedLabel = formatMergedAt(
+                      releaseSummaries.find((s) => s.version === scopedRelease)?.released_at
+                    );
+                    return releasedLabel !== "—" ? ` · ${releasedLabel}` : "";
+                  })()}
+                </p>
+              ) : null}
+              <table className="gcReleaseMapping__table">
+                <thead>
+                  <tr>
+                    <th scope="col">Release</th>
+                    <th scope="col">Pull request</th>
+                    <th scope="col">Jira</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Merged</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleRows.map((row) => (
+                    <tr key={`${row.release}-${row.pr}`}>
+                      <td className="gcReleaseMapping__release">
+                        {row.release_url ? (
+                          <a href={row.release_url} target="_blank" rel="noreferrer">
+                            {toReleaseNotesVersion(row.release)}
+                          </a>
+                        ) : (
+                          toReleaseNotesVersion(row.release)
+                        )}
+                      </td>
+                      <td className="gcReleaseMapping__pr">
+                        {row.pr_url ? (
+                          <a href={row.pr_url} target="_blank" rel="noreferrer">
+                            #{row.pr}
+                          </a>
+                        ) : (
+                          `#${row.pr}`
+                        )}
+                      </td>
+                      <td>
+                        <JiraCell keys={row.jira_keys} />
+                      </td>
+                      <td>{row.title || "—"}</td>
+                      <td className="gcReleaseMapping__merged">{formatMergedAt(row.merged_at)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
           )}
         </div>
 
