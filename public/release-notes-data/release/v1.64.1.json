@@ -19,6 +19,7 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
-  }
+    "jira": "pending_or_enriched_via_jira_graph"
+  },
+  "dev_head_sha": "a8247f6dd0f11969a8d4f6ac0061a34ac4940b08"
 }

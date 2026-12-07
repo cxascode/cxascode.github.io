@@ -13,7 +13,7 @@
   },
   "contributions": [
     {
-      "jira_key": "DEVTOOLING-1468",
+      "jira_key": null,
       "pull_request": {
         "number": 2006,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2006",
@@ -29,6 +29,7 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
-  }
+    "jira": "pending_or_enriched_via_jira_graph"
+  },
+  "dev_head_sha": "2313942fbed11c23bc7aa504e4baac0a14f80444"
 }

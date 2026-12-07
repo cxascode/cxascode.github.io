@@ -13,7 +13,7 @@
   },
   "contributions": [
     {
-      "jira_key": "DEVTOOLING-1208",
+      "jira_key": null,
       "pull_request": {
         "number": 1736,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1736",
@@ -31,7 +31,7 @@
       }
     },
     {
-      "jira_key": "DEVTOOLING-1224",
+      "jira_key": null,
       "pull_request": {
         "number": 1757,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1757",
@@ -40,7 +40,7 @@
       }
     },
     {
-      "jira_key": "DEVTOOLING-1210",
+      "jira_key": null,
       "pull_request": {
         "number": 1759,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1759",
@@ -49,7 +49,7 @@
       }
     },
     {
-      "jira_key": "DEVTOOLING-1245",
+      "jira_key": null,
       "pull_request": {
         "number": 1761,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1761",
@@ -85,7 +85,7 @@
       }
     },
     {
-      "jira_key": "DEVTOOLING-1191, DEVTOOLING-1230, DEVTOOLING-991",
+      "jira_key": null,
       "pull_request": {
         "number": 1765,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1765",
@@ -94,7 +94,7 @@
       }
     },
     {
-      "jira_key": "DEVTOOLING-1238",
+      "jira_key": null,
       "pull_request": {
         "number": 1768,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1768",
@@ -103,7 +103,7 @@
       }
     },
     {
-      "jira_key": "DEVTOOLING-1280",
+      "jira_key": null,
       "pull_request": {
         "number": 1769,
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1769",
@@ -155,6 +155,7 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
-  }
+    "jira": "pending_or_enriched_via_jira_graph"
+  },
+  "dev_head_sha": "b6b29f1991d4135b5421c872ec008b81c2a797d8"
 }
