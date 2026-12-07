@@ -61,9 +61,9 @@ const DIALOG_SEO = {
       "Catalog of Genesys Cloud Terraform provider environment variables used by genesyscloud_tf_export, including export-template mappings.",
   },
   [DIALOG_RELEASE_MAPPING]: {
-    title: "Provider release mapping — CX as Code Explorer",
+    title: "Release map — CX as Code Explorer",
     description:
-      "Map Genesys Cloud Terraform provider release tags to merged dev pull requests and linked Jira issues (Atlassian Development links).",
+      "Genesys Cloud Terraform provider releases, merged dev pull requests, and Jira issues linked in Atlassian.",
   },
   [DIALOG_DEBUGGING]: {
     title: "Debugging — CX as Code Explorer",
@@ -235,7 +235,7 @@ function buildCreationOrderTitle(filter, version) {
 function buildReleaseMappingDescription(filter) {
   const trimmed = (filter || "").trim();
   if (trimmed) {
-    return `Release mapping lookup for "${trimmed}": provider release tags, GitHub pull requests, and Jira Development links.`;
+    return `Release map results for "${trimmed}" — provider releases, pull requests, and linked Jira issues.`;
   }
   return DIALOG_SEO[DIALOG_RELEASE_MAPPING].description;
 }
@@ -243,7 +243,7 @@ function buildReleaseMappingDescription(filter) {
 function buildReleaseMappingTitle(filter) {
   const trimmed = (filter || "").trim();
   if (trimmed) {
-    return `Release mapping: ${trimmed} — CX as Code Explorer`;
+    return `Release map: ${trimmed} — CX as Code Explorer`;
   }
   return DIALOG_SEO[DIALOG_RELEASE_MAPPING].title;
 }

@@ -1498,17 +1498,20 @@ a.gcHeaderNavMenu__item:visited:focus-visible {
   flex-shrink: 0;
 }
 
-.gcOrderDialog__toolbar--providerEnvVars {
+.gcOrderDialog__toolbar--providerEnvVars,
+.gcOrderDialog__toolbar--releaseMapping {
   flex-wrap: wrap;
   align-items: center;
 }
 
-.gcOrderDialog__toolbar--providerEnvVars .gcOrderDialog__search {
+.gcOrderDialog__toolbar--providerEnvVars .gcOrderDialog__search,
+.gcOrderDialog__toolbar--releaseMapping .gcOrderDialog__search {
   flex: 1 1 14rem;
   min-width: 0;
 }
 
-.gcOrderDialog__toolbar--providerEnvVars .gcSelectInput {
+.gcOrderDialog__toolbar--providerEnvVars .gcSelectInput,
+.gcOrderDialog__toolbar--releaseMapping .gcSelectInput {
   flex: 0 1 12rem;
   min-width: 10rem;
 }
@@ -1550,6 +1553,49 @@ a.gcHeaderNavMenu__item:visited:focus-visible {
 .gcReleaseMapping__jiraKeys code {
   font-size: 0.8125rem;
   white-space: nowrap;
+}
+
+.gcReleaseMapping__summaryRow {
+  cursor: pointer;
+}
+
+.gcReleaseMapping__summaryRow:hover td {
+  background: var(--gux-grey-95, #f2f2f2);
+}
+
+.gcReleaseMapping__summaryVersion {
+  font-weight: 600;
+}
+
+.gcReleaseMapping__summaryExternal {
+  margin-left: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: normal;
+}
+
+.gcReleaseMapping__stat {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gcReleaseMapping__statNote {
+  font-size: 0.8125rem;
+  font-weight: normal;
+}
+
+.gcReleaseMapping__drillHint {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+}
+
+.gcLinkButton {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .gcProviderEnvVars__table {

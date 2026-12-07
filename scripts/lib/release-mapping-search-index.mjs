@@ -72,6 +72,31 @@ export function buildSearchIndexEntries(manifests) {
   return entries;
 }
 
+export function buildReleaseSummariesFromManifests(manifests) {
+  return manifests.map((manifest) => {
+    const version = String(manifest.version || "").trim();
+    const contributions = Array.isArray(manifest.contributions) ? manifest.contributions : [];
+    const jiraIssueKeys = new Set();
+
+    let jiraLinkedPrCount = 0;
+    for (const row of contributions) {
+      const keys = parseJiraKeys(row?.jira_key);
+      if (keys.length === 0) continue;
+      jiraLinkedPrCount += 1;
+      for (const key of keys) jiraIssueKeys.add(key);
+    }
+
+    return {
+      version,
+      release_url: String(manifest.release_url || "").trim(),
+      released_at: String(manifest.release_merge_pull_request?.merged_at || "").trim(),
+      pr_count: contributions.length,
+      jira_linked_pr_count: jiraLinkedPrCount,
+      jira_issue_count: jiraIssueKeys.size,
+    };
+  });
+}
+
 export function buildSearchIndexPayload(manifests, { generatedAt = new Date().toISOString() } = {}) {
   const entries = buildSearchIndexEntries(manifests);
   return {
@@ -79,6 +104,7 @@ export function buildSearchIndexPayload(manifests, { generatedAt = new Date().to
     generated_at: generatedAt,
     release_count: manifests.length,
     entry_count: entries.length,
+    releases: buildReleaseSummariesFromManifests(manifests),
     entries,
   };
 }

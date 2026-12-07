@@ -6,7 +6,7 @@ const SEARCH_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "search-index.json");
 const MANIFEST_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "index.json");
 
 export const RELEASE_MAPPING_DESCRIPTION =
-  "Terraform provider release mapping: each provider release tag, the dev pull requests merged for that window, and Jira issues linked via Atlassian Development (Teamwork Graph Development panel). Blank Jira means no Development link in Atlassian—not title or branch guessing.";
+  "Provider releases, the dev pull requests merged for each tag, and Jira issues linked in Atlassian. Jira appears only when a Development link exists.";
 
 const VERSION_QUERY_RE = /^v?\d+\.\d+\.\d+$/i;
 const JIRA_QUERY_RE = /^[A-Z][A-Z0-9]+-\d+$/i;
@@ -71,6 +71,72 @@ export function releaseVersionsFromMappingManifestIndex(payload) {
   return payload.releases
     .map((entry) => String(entry?.version || "").trim())
     .filter(Boolean);
+}
+
+function normalizeReleaseSummaryRow(row) {
+  return {
+    version: String(row?.version || "").trim(),
+    release_url: String(row?.release_url || "").trim(),
+    released_at: String(row?.released_at || "").trim(),
+    pr_count: Number(row?.pr_count),
+    jira_linked_pr_count: Number(row?.jira_linked_pr_count),
+    jira_issue_count: Number(row?.jira_issue_count),
+  };
+}
+
+export function buildReleaseSummariesFromRows(rows) {
+  const byVersion = new Map();
+
+  for (const row of rows) {
+    const version = String(row?.release || "").trim();
+    if (!version) continue;
+
+    let summary = byVersion.get(version);
+    if (!summary) {
+      summary = {
+        version,
+        release_url: String(row?.release_url || "").trim(),
+        released_at: "",
+        pr_count: 0,
+        jira_linked_pr_count: 0,
+        jira_issue_keys: new Set(),
+      };
+      byVersion.set(version, summary);
+    }
+
+    summary.pr_count += 1;
+    if (row.jira_keys?.length) {
+      summary.jira_linked_pr_count += 1;
+      for (const key of row.jira_keys) summary.jira_issue_keys.add(key);
+    }
+  }
+
+  return [...byVersion.values()]
+    .map((summary) => ({
+      version: summary.version,
+      release_url: summary.release_url,
+      released_at: summary.released_at,
+      pr_count: summary.pr_count,
+      jira_linked_pr_count: summary.jira_linked_pr_count,
+      jira_issue_count: summary.jira_issue_keys.size,
+    }))
+    .sort((a, b) =>
+      b.version.localeCompare(a.version, undefined, { numeric: true })
+    );
+}
+
+export function normalizeReleaseMappingSummaries(payload, rows = []) {
+  const fromIndex = Array.isArray(payload?.releases)
+    ? payload.releases.map(normalizeReleaseSummaryRow).filter((row) => row.version)
+    : [];
+
+  if (fromIndex.length > 0) {
+    return fromIndex.sort((a, b) =>
+      b.version.localeCompare(a.version, undefined, { numeric: true })
+    );
+  }
+
+  return buildReleaseSummariesFromRows(rows);
 }
 
 export function filterReleaseMappingRows(rows, { query = "", release = "" } = {}) {
