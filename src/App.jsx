@@ -3,6 +3,7 @@ import PageTitle from "./PageTitle.jsx";
 import DependencyNote from "./DependencyNote.jsx";
 import OrderOfOperationsDialog from "./OrderOfOperationsDialog.jsx";
 import ProviderEnvVarsDialog from "./ProviderEnvVarsDialog.jsx";
+import ReleaseMappingDialog from "./ReleaseMappingDialog.jsx";
 import AttributeIndexDialog from "./AttributeIndexDialog.jsx";
 import ReleaseNotesDialog from "./ReleaseNotesDialog.jsx";
 import SiteUpdatesDialog from "./SiteUpdatesDialog.jsx";
@@ -68,12 +69,15 @@ import {
   DIALOG_DEBUGGING,
   DIALOG_ENV_VARS,
   DIALOG_RELEASE_NOTES,
+  DIALOG_RELEASE_MAPPING,
   DIALOG_SITE_UPDATES,
   migrateLegacyAttributeIndexUrl,
   migrateLegacySiteUpdatesEntryUrl,
   readAttributeIndexFilterFromLocation,
   readCreationOrderFilterFromLocation,
+  readDialogFilterFromLocation,
   readDialogFromLocation,
+  readReleaseMappingReleaseFromLocation,
   readSiteUpdatesEntryFromLocation,
   readResourceTypeFromLocation,
   readLabFilesDownloadFromLocation,
@@ -89,6 +93,7 @@ import {
   replaceAttributeIndexInUrl,
   replaceCreationOrderInUrl,
   replaceDialogInUrl,
+  replaceReleaseMappingInUrl,
   replaceSiteUpdatesInUrl,
   replaceResourceInUrl,
 } from "./appPermalinks.js";
@@ -972,6 +977,7 @@ export default function App() {
   const [siteUpdatesDialogOpen, setSiteUpdatesDialogOpen] = useState(false);
   const [attributeIndexDialogOpen, setAttributeIndexDialogOpen] = useState(false);
   const [envVarsDialogOpen, setEnvVarsDialogOpen] = useState(false);
+  const [releaseMappingDialogOpen, setReleaseMappingDialogOpen] = useState(false);
   const [debuggingDialogOpen, setDebuggingDialogOpen] = useState(false);
   const spreadsheetPermalinkRef = useRef("");
   const supportedResourcesPermalinkRef = useRef("");
@@ -984,6 +990,13 @@ export default function App() {
   const [creationOrderQuery, setCreationOrderQuery] = useState(() =>
     readCreationOrderFilterFromLocation()
   );
+  const [releaseMappingQuery, setReleaseMappingQuery] = useState(() =>
+    readDialogFilterFromLocation()
+  );
+  const [releaseMappingReleaseFilter, setReleaseMappingReleaseFilter] = useState(() => {
+    const fromUrl = readReleaseMappingReleaseFromLocation();
+    return fromUrl || "all";
+  });
   const [siteUpdatesEntry, setSiteUpdatesEntry] = useState(() => {
     const fromUrl = readSiteUpdatesEntryFromLocation();
     return fromUrl || "latest";
@@ -1000,6 +1013,12 @@ export default function App() {
 
   const syncCreationOrderFromUrl = useCallback(() => {
     setCreationOrderQuery(readCreationOrderFilterFromLocation());
+  }, []);
+
+  const syncReleaseMappingFromUrl = useCallback(() => {
+    setReleaseMappingQuery(readDialogFilterFromLocation());
+    const release = readReleaseMappingReleaseFromLocation();
+    setReleaseMappingReleaseFilter(release || "all");
   }, []);
 
   const syncSiteUpdatesFromUrl = useCallback(() => {
@@ -1043,12 +1062,19 @@ export default function App() {
     setSiteUpdatesDialogOpen(dialogId === DIALOG_SITE_UPDATES);
     setAttributeIndexDialogOpen(dialogId === DIALOG_ATTRIBUTE_INDEX);
     setEnvVarsDialogOpen(dialogId === DIALOG_ENV_VARS);
+    setReleaseMappingDialogOpen(dialogId === DIALOG_RELEASE_MAPPING);
     setDebuggingDialogOpen(dialogId === DIALOG_DEBUGGING);
     if (dialogId === DIALOG_ATTRIBUTE_INDEX) {
       setAttributeIndexQuery("");
     }
     if (dialogId === DIALOG_CREATION_ORDER) {
       setCreationOrderQuery("");
+    }
+    if (dialogId === DIALOG_RELEASE_MAPPING) {
+      setReleaseMappingQuery("");
+      setReleaseMappingReleaseFilter("all");
+      replaceReleaseMappingInUrl("", "all");
+      return;
     }
     if (dialogId === DIALOG_SITE_UPDATES) {
       setSiteUpdatesEntry("latest");
@@ -1068,6 +1094,20 @@ export default function App() {
     setCreationOrderQuery(nextQuery);
     replaceCreationOrderInUrl(nextQuery, selectedVersionRef.current);
   }, []);
+
+  const handleReleaseMappingQueryChange = useCallback((nextQuery) => {
+    setReleaseMappingQuery(nextQuery);
+    replaceReleaseMappingInUrl(nextQuery, releaseMappingReleaseFilter);
+  }, [releaseMappingReleaseFilter]);
+
+  const handleReleaseMappingReleaseFilterChange = useCallback(
+    (nextRelease) => {
+      const normalized = (nextRelease || "").trim() || "all";
+      setReleaseMappingReleaseFilter(normalized);
+      replaceReleaseMappingInUrl(releaseMappingQuery, normalized);
+    },
+    [releaseMappingQuery]
+  );
 
   const handleAttributeIndexQueryChange = useCallback((nextQuery) => {
     setAttributeIndexQuery(nextQuery);
@@ -1105,9 +1145,12 @@ export default function App() {
       setSiteUpdatesDialogOpen(false);
       setAttributeIndexDialogOpen(false);
       setEnvVarsDialogOpen(false);
+      setReleaseMappingDialogOpen(false);
       setDebuggingDialogOpen(false);
       setAttributeIndexQuery("");
       setCreationOrderQuery("");
+      setReleaseMappingQuery("");
+      setReleaseMappingReleaseFilter("all");
       setSiteUpdatesEntry("latest");
 
       const resource =
@@ -1143,6 +1186,7 @@ export default function App() {
     setSiteUpdatesDialogOpen(dialog === DIALOG_SITE_UPDATES);
     setAttributeIndexDialogOpen(dialog === DIALOG_ATTRIBUTE_INDEX);
     setEnvVarsDialogOpen(dialog === DIALOG_ENV_VARS);
+    setReleaseMappingDialogOpen(dialog === DIALOG_RELEASE_MAPPING);
     setDebuggingDialogOpen(dialog === DIALOG_DEBUGGING);
     if (dialog === DIALOG_ATTRIBUTE_INDEX) {
       syncAttributeIndexFromUrl();
@@ -1150,10 +1194,21 @@ export default function App() {
     if (dialog === DIALOG_CREATION_ORDER) {
       syncCreationOrderFromUrl();
     }
+    if (dialog === DIALOG_RELEASE_MAPPING) {
+      syncReleaseMappingFromUrl();
+    }
     if (dialog === DIALOG_SITE_UPDATES) {
       syncSiteUpdatesFromUrl();
     }
-  }, [raw, showDependencyLoading, error, syncAttributeIndexFromUrl, syncCreationOrderFromUrl, syncSiteUpdatesFromUrl]);
+  }, [
+    raw,
+    showDependencyLoading,
+    error,
+    syncAttributeIndexFromUrl,
+    syncCreationOrderFromUrl,
+    syncReleaseMappingFromUrl,
+    syncSiteUpdatesFromUrl,
+  ]);
 
   useEffect(() => {
     if (migrateLegacyAttributeIndexUrl()) {
@@ -1321,9 +1376,11 @@ export default function App() {
       setSiteUpdatesDialogOpen(dialog === DIALOG_SITE_UPDATES);
       setAttributeIndexDialogOpen(dialog === DIALOG_ATTRIBUTE_INDEX);
       setEnvVarsDialogOpen(dialog === DIALOG_ENV_VARS);
-    setDebuggingDialogOpen(dialog === DIALOG_DEBUGGING);
+      setReleaseMappingDialogOpen(dialog === DIALOG_RELEASE_MAPPING);
+      setDebuggingDialogOpen(dialog === DIALOG_DEBUGGING);
       syncAttributeIndexFromUrl();
       syncCreationOrderFromUrl();
+      syncReleaseMappingFromUrl();
       syncSiteUpdatesFromUrl();
 
       const versionFromUrl = readVersionFromLocation();
@@ -1362,6 +1419,7 @@ export default function App() {
     handleRoleDownloadPermalink,
     syncAttributeIndexFromUrl,
     syncCreationOrderFromUrl,
+    syncReleaseMappingFromUrl,
     syncSiteUpdatesFromUrl,
   ]);
 
@@ -1375,9 +1433,11 @@ export default function App() {
         creationOrderOpen: orderDialogOpen,
         attributeIndexOpen: attributeIndexDialogOpen,
         envVarsOpen: envVarsDialogOpen,
+        releaseMappingOpen: releaseMappingDialogOpen,
         debuggingOpen: debuggingDialogOpen,
         attributeIndexFilter: attributeIndexQuery,
         creationOrderFilter: creationOrderQuery,
+        releaseMappingFilter: releaseMappingQuery,
         siteUpdatesEntry,
       })
     );
@@ -1389,9 +1449,11 @@ export default function App() {
     orderDialogOpen,
     attributeIndexDialogOpen,
     envVarsDialogOpen,
+    releaseMappingDialogOpen,
     debuggingDialogOpen,
     attributeIndexQuery,
     creationOrderQuery,
+    releaseMappingQuery,
     siteUpdatesEntry,
   ]);
 
@@ -2307,6 +2369,15 @@ export default function App() {
         onClose={closeDialogs}
         catalog={providerEnvVarCatalog}
         loadingCatalog={!providerEnvVarCatalog}
+      />
+
+      <ReleaseMappingDialog
+        open={releaseMappingDialogOpen}
+        onClose={closeDialogs}
+        query={releaseMappingQuery}
+        onQueryChange={handleReleaseMappingQueryChange}
+        releaseFilter={releaseMappingReleaseFilter}
+        onReleaseFilterChange={handleReleaseMappingReleaseFilterChange}
       />
 
       <DebuggingDialog open={debuggingDialogOpen} onClose={closeDialogs} />

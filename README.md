@@ -79,6 +79,8 @@ All generators read `public/overrides.json` unless `--overrides=` is passed (spr
 | `npm run generate-schema-force-new` | `public/schema-force-new/{version}.json` | Same pattern as tf-export resource names |
 | `npm run generate-gui-menu-paths` | `src/gui-menu-paths.json` (app bundle), `.cache-meta/gui-menu-paths-debug.json` (full catalog) | Genesys Cloud `admin/menu.json` plus Directory command-nav. `--latest=X.Y.Z`, `--union-permissions` (default in CI), `--no-union-permissions`, `--menu=`, `--permissions=`, `--directory-base=`, `--directory-bundle=`, `--directory-translations=`, `--no-directory-nav`, `--stdout` (full JSON). |
 | `npm run verify-tf-export-env-vars` | Updates `public/provider-env-vars.json` | `--version=X.Y.Z`, `--latest=X.Y.Z`. Auto-appends new provider env vars; **exits non-zero** until each is triaged (`export-template` or `providerEnvVarsIgnore`). Runs in CI after upstream refresh. |
+| `npm run verify-release-mapping-search-index` | exit 0/1 | Ensures `public/release-notes-data/release/search-index.json` matches committed `release/v*.json` manifests (`gra.releaseMappingSearch.v1`). Index is **published** by `cxascode/releasenotes`; site verifies only. Runs in CI and `npm run build`. |
+| `npm run generate-release-mapping-search-index` | `public/release-notes-data/release/search-index.json` | Rebuild index from manifests when releasenotes publish omitted it or after local manifest edits. |
 | `npm run verify-overrides-advisory` | stdout + exit 0/1 | `--provider-root=path`, `--latest=X.Y.Z`, `--overrides=path`. Compares override scans to `public/overrides.json`; fails on blocking drift (see [overrides.json](#overridesjson)). |
 | `npm run generate-site-updates` | `public/site-updates-data/` | `--base`, `--head`, `--date=YYYY-MM-DD`, `--dry-run`, `--force`, `--scrub`. Normally CI-only on push to `main`; use locally to preview changelog entries from a commit range. `--scrub` re-filters auto-generated entries using `scripts/lib/site-feature-policy.mjs`. |
 
@@ -88,7 +90,7 @@ All generators read `public/overrides.json` unless `--overrides=` is passed (spr
 
 When you add a download permalink or other feature that should **not** appear in Site updates, add one entry to `SITE_FEATURES` with:
 
-- `visibility`: `hidden` (private permalink like `/spreadsheet`, `/labfiles`), `semi-public` (link-only, not in sitemap: `/roles/…`, `/supported-resources`, `/env-vars`, …), or `public`
+- `visibility`: `hidden` (private permalink like `/spreadsheet`, `/labfiles`), `semi-public` (link-only, not in sitemap: `/roles/…`, `/supported-resources`, `/env-vars`, `/release-mapping`, …), or `public`
 - `siteUpdates.commitKeywords` — git commit subjects to ignore
 - `siteUpdates.scrubKeywords` — text to strip from auto-generated site-update markdown
 - `siteUpdates.dataOnlyPaths` — paths that never trigger “user-visible change” on their own
@@ -204,7 +206,7 @@ GitHub Pages is static-only. Client-side React routes do not exist as files unle
 Route lists live in `scripts/lib/public-route-paths.mjs` (shared with `scripts/write-sitemap.mjs`):
 
 - **Sitemap only:** explorer dialogs in `PUBLIC_SITEMAP_DIALOG_PATHS`, resource types from the latest merged dependency tree (minus hidden types), plus external Export Builder / Stagehand URLs
-- **Static shells (HTTP 200) but not sitemap:** semi-public permalinks from `SITE_FEATURES` (`/env-vars`, `/site-updates`, `/site-updates/YYYY-MM-DD`, `/roles/…`, `/supported-resources`, …) and hidden download permalinks (`/spreadsheet`, `/labfiles`, …), including provider-versioned paths
+- **Static shells (HTTP 200) but not sitemap:** semi-public permalinks from `SITE_FEATURES` (`/env-vars`, `/release-mapping`, `/site-updates`, `/site-updates/YYYY-MM-DD`, `/roles/…`, `/supported-resources`, …) and hidden download permalinks (`/spreadsheet`, `/labfiles`, …), including provider-versioned paths
 - Provider-versioned resource and dialog URLs
 
 `404.html` remains the SPA fallback for **genuinely unknown** paths (still HTTP 404).

@@ -1513,8 +1513,43 @@ a.gcHeaderNavMenu__item:visited:focus-visible {
   min-width: 10rem;
 }
 
-.gcOrderDialog__toolbar--providerEnvVars .gcClearButton--toolbarEnd {
+.gcOrderDialog__toolbar--providerEnvVars .gcClearButton--toolbarEnd,
+.gcOrderDialog__toolbar--releaseMapping .gcClearButton--toolbarEnd {
   margin-left: auto;
+}
+
+.gcReleaseMapping__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.gcReleaseMapping__table th,
+.gcReleaseMapping__table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--gux-grey-90, #d8d8d8);
+  text-align: left;
+  vertical-align: top;
+}
+
+.gcReleaseMapping__table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--gux-grey-95, #f2f2f2);
+  font-weight: 600;
+}
+
+.gcReleaseMapping__release,
+.gcReleaseMapping__pr,
+.gcReleaseMapping__merged {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.gcReleaseMapping__jiraKeys code {
+  font-size: 0.8125rem;
+  white-space: nowrap;
 }
 
 .gcProviderEnvVars__table {
