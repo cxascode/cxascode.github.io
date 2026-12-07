@@ -47,7 +47,7 @@ Reference for `package.json` scripts. CI behavior is described in [Deploy workfl
 | Script | What it does |
 |--------|----------------|
 | `npm run dev` | Start the Vite dev server (hot reload). |
-| `npm run build` | Run `scripts/build-dependency-trees.mjs` (writes `public/architect_flow_dependency_type_mapping-json/` and `public/dependency-tree-merged-json/` from provider `dependent_consumers.go` + `overrides.json`), `scripts/write-sitemap.mjs` (writes `public/sitemap.xml`, `public/seo/sitemap.xml`, `public/sitemap.txt`, `public/.nojekyll` from latest merged dependency tree + site updates), then Vite production build to `dist/`. |
+| `npm run build` | Run `scripts/build-dependency-trees.mjs` (writes `public/architect_flow_dependency_type_mapping-json/` and `public/dependency-tree-merged-json/` from provider `dependent_consumers.go` + `overrides.json`), `scripts/write-sitemap.mjs` (writes `public/sitemap.xml`, `public/seo/sitemap.xml`, `public/sitemap.txt`, `public/.nojekyll` from latest merged dependency tree + site updates), then Vite production build to `dist/` and static `dist/{route}/index.html` shells for every public app route (HTTP 200 on GitHub Pages for crawlers). |
 | `npm run preview` | Serve the production build locally after `npm run build`. |
 | `npm run lint` | Run ESLint on the repo. |
 
@@ -88,7 +88,7 @@ All generators read `public/overrides.json` unless `--overrides=` is passed (spr
 
 When you add a download permalink or other feature that should **not** appear in Site updates, add one entry to `SITE_FEATURES` with:
 
-- `visibility`: `hidden` (private permalink like `/spreadsheet`, `/labfiles`, `/supported-resources`), `shareable` (link-only like `/roles/...`), `semi-public`, or `public`
+- `visibility`: `hidden` (private permalink like `/spreadsheet`, `/labfiles`), `semi-public` (link-only, not in sitemap: `/roles/…`, `/supported-resources`, `/env-vars`, …), or `public`
 - `siteUpdates.commitKeywords` — git commit subjects to ignore
 - `siteUpdates.scrubKeywords` — text to strip from auto-generated site-update markdown
 - `siteUpdates.dataOnlyPaths` — paths that never trigger “user-visible change” on their own
@@ -192,6 +192,47 @@ When resources or `genesyscloud_tf_export` arguments appear or disappear across 
 ## Build chain & rerun guide
 
 End-to-end pipeline (release notes → site generators → Export Builder / Splitter / Stagehand) and **what to rerun when a step fails**: [`docs/build-chain.md`](docs/build-chain.md).
+
+## Search indexing (GitHub Pages + SPA)
+
+GitHub Pages is static-only. Client-side React routes do not exist as files unless the build creates them.
+
+**Root cause:** The Vite build copies `index.html` to `404.html` so unknown paths still boot the SPA in the browser. GitHub Pages serves that file with **HTTP 404**, so Google Search Console reports valid routes as “Not found” even when they work in a browser.
+
+**Fix:** After `vite build`, `scripts/generate-static-routes.mjs` (invoked from `vite.config.js`) writes a physical `index.html` for every public route under `dist/`, using the same JS/CSS bundle as the home page. Each shell gets per-route `<title>`, description, canonical URL, and Open Graph/Twitter meta via `src/pageSeo.js`.
+
+Route lists live in `scripts/lib/public-route-paths.mjs` (shared with `scripts/write-sitemap.mjs`):
+
+- **Sitemap only:** explorer dialogs in `PUBLIC_SITEMAP_DIALOG_PATHS`, resource types from the latest merged dependency tree (minus hidden types), plus external Export Builder / Stagehand URLs
+- **Static shells (HTTP 200) but not sitemap:** semi-public permalinks from `SITE_FEATURES` (`/env-vars`, `/site-updates`, `/site-updates/YYYY-MM-DD`, `/roles/…`, `/supported-resources`, …) and hidden download permalinks (`/spreadsheet`, `/labfiles`, …), including provider-versioned paths
+- Provider-versioned resource and dialog URLs
+
+`404.html` remains the SPA fallback for **genuinely unknown** paths (still HTTP 404).
+
+### Validate locally
+
+```bash
+npm run build
+npm run preview
+curl -sI http://127.0.0.1:4173/release-notes | head -n 1   # HTTP/1.1 200 OK
+test -f dist/release-notes/index.html
+```
+
+`vite preview` may return 200 for some missing paths; trust `dist/` layout and GitHub Pages after deploy.
+
+### Validate in Google Search Console
+
+After deploy to `main`:
+
+1. **URL Inspection** → enter `https://cxascode.github.io/release-notes` (and other dialog URLs) → **Test live URL** → expect **200** and indexable HTML with route-specific title/description.
+2. **Sitemaps** → confirm `https://cxascode.github.io/sitemap.xml` is processed without errors.
+3. **Page indexing** → use **Validate fix** on prior “Not found (404)” issues after Google recrawls (often days).
+
+### Limitations
+
+- URLs that use **only query strings** (for example `/attribute-index?filter=…`) have no static file; pathname-based permalinks are indexed.
+- **Trailing slashes:** Canonical URLs omit trailing slashes; match link shapes in the sitemap.
+- JSON-LD in each shell still describes the app root; interactive content is rendered client-side after JavaScript runs (same as before).
 
 ## Deploy workflow (GitHub Actions)
 

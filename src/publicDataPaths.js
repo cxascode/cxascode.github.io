@@ -18,7 +18,7 @@ export {
   LAB_PACKAGES_DIR,
 } from "../scripts/lib/public-data-path-constants.mjs";
 
-const BASE = import.meta.env.BASE_URL;
+const BASE = import.meta.env?.BASE_URL || "/";
 
 export function publicDataUrl(segment, ...parts) {
   const suffix = parts.filter(Boolean).join("/");

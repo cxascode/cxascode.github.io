@@ -12,9 +12,14 @@ import {
   readAttributeIndexFilterFromLocation,
   readCreationOrderFilterFromLocation,
   readDialogFromLocation,
+  readDialogFromPathname,
   readResourceTypeFromLocation,
+  readResourceTypeFromPathname,
+  readLegacyAttributeIndexFilterFromPath,
+  readSiteUpdatesEntryFromPath,
   readSiteUpdatesEntryFromLocation,
   readVersionFromLocation,
+  readVersionFromPathname,
   resourcePathname,
   siteUpdatesLocation,
   toVersionPathSegment,
@@ -208,6 +213,35 @@ function buildCreationOrderTitle(filter, version) {
     return `Creation order: ${trimmed}${suffix} — CX as Code Explorer`;
   }
   return buildDialogTitle(DIALOG_CREATION_ORDER, version);
+}
+
+export function pageSeoStateFromPathname(pathname) {
+  const dialogId = readDialogFromPathname(pathname);
+  const version = readVersionFromPathname(pathname);
+
+  if (dialogId) {
+    if (dialogId === DIALOG_SITE_UPDATES) {
+      return {
+        dialogId,
+        resourceType: readSiteUpdatesEntryFromPath(pathname),
+        version: "",
+      };
+    }
+    if (dialogId === DIALOG_ATTRIBUTE_INDEX) {
+      return {
+        dialogId,
+        resourceType: readLegacyAttributeIndexFilterFromPath(pathname),
+        version,
+      };
+    }
+    return { dialogId, resourceType: "", version };
+  }
+
+  return {
+    dialogId: "",
+    resourceType: readResourceTypeFromPathname(pathname),
+    version,
+  };
 }
 
 export function pageSeoForState({ dialogId, resourceType, version = "" }) {

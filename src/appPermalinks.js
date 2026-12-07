@@ -1,6 +1,6 @@
 import { GENERATED_PUBLIC_DATA_DIRS } from "./publicDataPaths.js";
 
-const BASE = import.meta.env.BASE_URL || "/";
+const BASE = import.meta.env?.BASE_URL || "/";
 
 export const DIALOG_RELEASE_NOTES = "release-notes";
 export const DIALOG_SITE_UPDATES = "site-updates";
@@ -158,7 +158,7 @@ export function dialogPathname(dialogId, version = "latest") {
   return appendVersionSegment(base, version);
 }
 
-function readLegacyAttributeIndexFilterFromPath(pathname) {
+export function readLegacyAttributeIndexFilterFromPath(pathname) {
   const segments = pathSegments(pathname);
   if (segments[0] !== DIALOG_PATH_SEGMENT[DIALOG_ATTRIBUTE_INDEX]) return "";
 
@@ -322,7 +322,7 @@ export function readDialogFromLocation() {
   }
 }
 
-function readDialogFromPathname(pathname) {
+export function readDialogFromPathname(pathname) {
   const segments = pathSegments(pathname);
   if (segments.length === 0 || segments.length > 2) return "";
 
@@ -344,12 +344,20 @@ function readDialogFromPathname(pathname) {
   return "";
 }
 
-export function readVersionFromLocation() {
+export function readVersionFromPathname(pathname) {
   try {
-    const segments = pathSegments(window.location.pathname);
+    const segments = pathSegments(pathname);
     if (segments.length !== 2) return "";
     if (!isVersionPathSegment(segments[1])) return "";
     return fromVersionPathSegment(segments[1]);
+  } catch {
+    return "";
+  }
+}
+
+export function readVersionFromLocation() {
+  try {
+    return readVersionFromPathname(window.location.pathname);
   } catch {
     return "";
   }
@@ -364,7 +372,7 @@ export function readDialogFilterFromLocation() {
   }
 }
 
-function readSiteUpdatesEntryFromPath(pathname) {
+export function readSiteUpdatesEntryFromPath(pathname) {
   const segments = pathSegments(pathname);
   if (segments[0] !== DIALOG_PATH_SEGMENT[DIALOG_SITE_UPDATES]) return "";
   if (segments.length === 2 && isSiteUpdatesEntryPathSegment(segments[1])) {
@@ -428,11 +436,11 @@ export function migrateLegacyAttributeIndexUrl() {
   }
 }
 
-export function readResourceTypeFromLocation() {
+export function readResourceTypeFromPathname(pathname) {
   try {
-    if (readDialogFromLocation()) return "";
+    if (readDialogFromPathname(pathname)) return "";
 
-    const segments = pathSegments(window.location.pathname);
+    const segments = pathSegments(pathname);
     if (segments.length === 0 || segments.length > 2) return "";
     if (
       segments.length === 2 &&
@@ -447,6 +455,14 @@ export function readResourceTypeFromLocation() {
     if (!segment || RESERVED_PATH_SEGMENTS.has(segment)) return "";
 
     return normalizeResourceType(segment);
+  } catch {
+    return "";
+  }
+}
+
+export function readResourceTypeFromLocation() {
+  try {
+    return readResourceTypeFromPathname(window.location.pathname);
   } catch {
     return "";
   }
