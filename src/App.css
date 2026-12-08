@@ -1550,9 +1550,15 @@ a.gcHeaderNavMenu__item:visited:focus-visible {
   white-space: nowrap;
 }
 
-.gcReleaseMapping__jiraKeys code {
+.gcReleaseMapping__jiraKeys code,
+.gcReleaseMapping__packages code {
   font-size: 0.8125rem;
   white-space: nowrap;
+}
+
+.gcReleaseMapping__sweepLabel {
+  font-size: 0.8125rem;
+  font-style: italic;
 }
 
 .gcReleaseMapping__summaryRow {

@@ -21,6 +21,16 @@ export function parseJiraKeys(raw) {
     .filter(Boolean);
 }
 
+export function parseProviderPackages(raw) {
+  if (!Array.isArray(raw)) return [];
+  const unique = new Set();
+  for (const item of raw) {
+    const slug = String(item || "").trim();
+    if (slug) unique.add(slug);
+  }
+  return [...unique].sort((a, b) => a.localeCompare(b));
+}
+
 export async function loadReleaseMappingManifests(releaseDir = RELEASE_MAPPING_DIR) {
   const names = await fs.readdir(releaseDir);
   const manifests = [];
@@ -57,7 +67,7 @@ export function buildSearchIndexEntries(manifests) {
       const prNumber = Number(pr?.number);
       if (!Number.isFinite(prNumber)) continue;
 
-      entries.push({
+      const entry = {
         release,
         release_url: releaseUrl,
         pr: prNumber,
@@ -65,11 +75,35 @@ export function buildSearchIndexEntries(manifests) {
         title: String(pr?.title || "").trim(),
         merged_at: String(pr?.merged_at || "").trim(),
         jira_keys: parseJiraKeys(row?.jira_key),
-      });
+        provider_packages: parseProviderPackages(row?.provider_packages),
+      };
+      if (row?.provider_package_sweep) {
+        entry.provider_package_sweep = true;
+      }
+      entries.push(entry);
     }
   }
 
   return entries;
+}
+
+function normalizeEntryForCompare(row) {
+  const normalized = {
+    release: String(row?.release || "").trim(),
+    release_url: String(row?.release_url || "").trim(),
+    pr: Number(row?.pr),
+    pr_url: String(row?.pr_url || "").trim(),
+    title: String(row?.title || "").trim(),
+    merged_at: String(row?.merged_at || "").trim(),
+    jira_keys: Array.isArray(row?.jira_keys)
+      ? row.jira_keys.map((key) => String(key || "").trim()).filter(Boolean)
+      : [],
+    provider_packages: parseProviderPackages(row?.provider_packages),
+  };
+  if (row?.provider_package_sweep) {
+    normalized.provider_package_sweep = true;
+  }
+  return normalized;
 }
 
 export function buildReleaseSummariesFromManifests(manifests) {
@@ -133,19 +167,7 @@ export function normalizeSearchIndexForCompare(payload) {
     schema,
     release_count: Number(payload.release_count),
     entry_count: Number(payload.entry_count),
-    entries: sortEntries(
-      entries.map((row) => ({
-        release: String(row?.release || "").trim(),
-        release_url: String(row?.release_url || "").trim(),
-        pr: Number(row?.pr),
-        pr_url: String(row?.pr_url || "").trim(),
-        title: String(row?.title || "").trim(),
-        merged_at: String(row?.merged_at || "").trim(),
-        jira_keys: Array.isArray(row?.jira_keys)
-          ? row.jira_keys.map((key) => String(key || "").trim()).filter(Boolean)
-          : [],
-      }))
-    ),
+    entries: sortEntries(entries.map(normalizeEntryForCompare)),
   };
 }
 

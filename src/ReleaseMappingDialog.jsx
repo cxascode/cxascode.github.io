@@ -37,6 +37,23 @@ function JiraCell({ keys }) {
   );
 }
 
+function PackagesCell({ packages, sweep }) {
+  if (sweep) {
+    return <span className="gcMuted gcReleaseMapping__sweepLabel">sweep</span>;
+  }
+  if (!packages?.length) return "—";
+  return (
+    <span className="gcReleaseMapping__packages">
+      {packages.map((slug, index) => (
+        <React.Fragment key={slug}>
+          {index > 0 ? ", " : null}
+          <code>{slug}</code>
+        </React.Fragment>
+      ))}
+    </span>
+  );
+}
+
 export default function ReleaseMappingDialog({
   open,
   onClose,
@@ -171,7 +188,7 @@ export default function ReleaseMappingDialog({
             <input
               type="search"
               className="gcSearchInput gcOrderDialog__search"
-              placeholder="Version, PR #, Jira key, or title"
+              placeholder="Version, PR #, Jira, package, or title"
               value={query}
               onInput={(event) => onQueryChange?.(event.target.value)}
               disabled={loading}
@@ -285,6 +302,7 @@ export default function ReleaseMappingDialog({
                   <tr>
                     <th scope="col">Release</th>
                     <th scope="col">Pull request</th>
+                    <th scope="col">Packages</th>
                     <th scope="col">Jira</th>
                     <th scope="col">Title</th>
                     <th scope="col">Merged</th>
@@ -310,6 +328,12 @@ export default function ReleaseMappingDialog({
                         ) : (
                           `#${row.pr}`
                         )}
+                      </td>
+                      <td>
+                        <PackagesCell
+                          packages={row.provider_packages}
+                          sweep={row.provider_package_sweep}
+                        />
                       </td>
                       <td>
                         <JiraCell keys={row.jira_keys} />

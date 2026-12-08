@@ -6,7 +6,7 @@ const SEARCH_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "search-index.json");
 const MANIFEST_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "index.json");
 
 export const RELEASE_MAPPING_DESCRIPTION =
-  "Provider releases, the dev pull requests merged for each tag, and Jira issues linked in Atlassian. Jira appears only when a Development link exists.";
+  "Provider releases, merged dev pull requests, Jira issues linked in Atlassian, and provider repo package folders touched per PR. Package slugs (e.g. architect_flow) are not always the same as Terraform resource type names (e.g. genesyscloud_flow).";
 
 const VERSION_QUERY_RE = /^v?\d+\.\d+\.\d+$/i;
 const JIRA_QUERY_RE = /^[A-Z][A-Z0-9]+-\d+$/i;
@@ -46,6 +46,30 @@ function jiraKeyFromQuery(query) {
   return "";
 }
 
+function parseProviderPackageQuery(query) {
+  const trimmed = normalizeQuery(query);
+  if (!trimmed) return { needle: "", pathSlug: "" };
+
+  const pathMatch = trimmed.match(/genesyscloud\/([a-z0-9_]+)/i);
+  const pathSlug = pathMatch ? pathMatch[1].toLowerCase() : "";
+
+  return { needle: trimmed.toLowerCase(), pathSlug };
+}
+
+function rowMatchesProviderPackageQuery(row, { needle, pathSlug }) {
+  if (!needle && !pathSlug) return false;
+  if (needle === "sweep" && row.provider_package_sweep) return true;
+
+  for (const pkg of row.provider_packages || []) {
+    const slug = String(pkg || "").trim().toLowerCase();
+    if (!slug) continue;
+    if (pathSlug && slug === pathSlug) return true;
+    if (needle && (slug === needle || slug.includes(needle))) return true;
+  }
+
+  return false;
+}
+
 export function normalizeReleaseMappingSearchIndex(payload) {
   if (!payload || !Array.isArray(payload.entries)) return [];
   if (payload.schema && !SEARCH_INDEX_SCHEMAS.has(payload.schema)) {
@@ -62,6 +86,12 @@ export function normalizeReleaseMappingSearchIndex(payload) {
       jira_keys: Array.isArray(row?.jira_keys)
         ? row.jira_keys.map((key) => String(key || "").trim()).filter(Boolean)
         : [],
+      provider_packages: Array.isArray(row?.provider_packages)
+        ? [...new Set(row.provider_packages.map((pkg) => String(pkg || "").trim()).filter(Boolean))].sort(
+            (a, b) => a.localeCompare(b)
+          )
+        : [],
+      provider_package_sweep: Boolean(row?.provider_package_sweep),
     }))
     .filter((row) => row.release && Number.isFinite(row.pr));
 }
@@ -158,6 +188,7 @@ export function filterReleaseMappingRows(rows, { query = "", release = "" } = {}
   const releaseMatch = releaseToken(q);
   const prMatch = prNumberFromQuery(q);
   const jiraMatch = jiraKeyFromQuery(q);
+  const packageQuery = parseProviderPackageQuery(q);
 
   return base.filter((row) => {
     if (releaseMatch && row.release.toLowerCase() === releaseMatch.toLowerCase()) {
@@ -167,6 +198,7 @@ export function filterReleaseMappingRows(rows, { query = "", release = "" } = {}
     if (jiraMatch && row.jira_keys.some((key) => key.toUpperCase() === jiraMatch)) {
       return true;
     }
+    if (rowMatchesProviderPackageQuery(row, packageQuery)) return true;
     if (row.title.toLowerCase().includes(qLower)) return true;
     if (String(row.pr).includes(q)) return true;
     if (row.jira_keys.some((key) => key.toLowerCase().includes(qLower))) return true;

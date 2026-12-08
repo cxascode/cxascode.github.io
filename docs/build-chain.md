@@ -31,7 +31,7 @@ Operational reference: what runs in what order, and **what to rerun when a step 
 
 No local npm equivalent — fix and re-run the GitHub workflow.
 
-**Track B — release mapping (`release/`):** `mapping_only` (and full notes when mapping runs) publishes `public/release-notes-data/release/index.json`, per-tag `gra.releaseShipping.v1` manifests, and **`search-index.json`** (`gra.releaseMappingSearch.v1`). Jira keys come from Teamwork Graph Development links only; `jira_key: null` is expected when no link exists. The site **`/release-mapping`** UI reads the search index + manifest catalog; it does not use `versions/` for this feature.
+**Track B — release mapping (`release/`):** `mapping_only` (and full notes when mapping runs) publishes `public/release-notes-data/release/index.json`, per-tag `gra.releaseShipping.v1` manifests, and **`search-index.json`** (`gra.releaseMappingSearch.v1`). Manifest rows include `contributions[].provider_packages` (provider repo `genesyscloud/<slug>/` folders from PR paths) and optional `provider_package_sweep` when a PR touched many packages. Jira keys come from Teamwork Graph Development links only; `jira_key: null` is expected when no link exists. The site **`/release-mapping`** UI reads the search index (`provider_packages` per entry, not Terraform `genesyscloud_*` type names); it does not use `versions/` for this feature.
 
 | If this failed… | Do this |
 |-----------------|---------|
