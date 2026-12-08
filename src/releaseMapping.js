@@ -79,6 +79,7 @@ export function normalizeReleaseMappingSearchIndex(payload) {
     .map((row) => ({
       release: String(row?.release || "").trim(),
       release_url: String(row?.release_url || "").trim(),
+      released_at: String(row?.released_at || "").trim(),
       pr: Number(row?.pr),
       pr_url: String(row?.pr_url || "").trim(),
       title: String(row?.title || "").trim(),
@@ -135,6 +136,9 @@ export function buildReleaseSummariesFromRows(rows) {
     }
 
     summary.pr_count += 1;
+    if (!summary.released_at && row.released_at) {
+      summary.released_at = row.released_at;
+    }
     if (row.jira_keys?.length) {
       summary.jira_linked_pr_count += 1;
       for (const key of row.jira_keys) summary.jira_issue_keys.add(key);
