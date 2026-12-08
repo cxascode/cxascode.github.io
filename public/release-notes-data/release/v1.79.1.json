@@ -19,7 +19,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2300",
         "title": "DEVTOOLING-1671 - genesyscloud_speechandtextanalytics_topic now exports as resources instead of data sources",
         "merged_at": "2026-04-29T16:22:32Z"
-      }
+      },
+      "provider_packages": [
+        "speechandtextanalytics_topic"
+      ]
     },
     {
       "jira_key": null,
@@ -28,7 +31,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2302",
         "title": "fix/Cache custom retry timeout on provider meta",
         "merged_at": "2026-04-29T16:21:33Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1446",
@@ -37,7 +41,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2308",
         "title": "DEVTOOLING-1446: Modify customer intent test",
         "merged_at": "2026-04-30T13:08:31Z"
-      }
+      },
+      "provider_packages": [
+        "customer_intent"
+      ]
     }
   ],
   "unlinked_dev_commits": [
@@ -48,7 +55,27 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "370f027f1bf9a0e08b342d2f5bedfe94cefda81a"
+  "dev_head_sha": "370f027f1bf9a0e08b342d2f5bedfe94cefda81a",
+  "provider_packages_summary": [
+    "customer_intent",
+    "speechandtextanalytics_topic"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.79.1",
+    "package_count": 138,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

@@ -19,7 +19,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2070",
         "title": "[Devtooling-1486] Fixed workforcemanagement_businessunits errors",
         "merged_at": "2026-01-26T09:56:33Z"
-      }
+      },
+      "provider_packages": [
+        "workforcemanagement_businessunits"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1493",
@@ -28,7 +31,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2078",
         "title": "Bug/devtooling 1493 - genesyscloud_team membership update fails",
         "merged_at": "2026-01-27T13:23:42Z"
-      }
+      },
+      "provider_packages": [
+        "team"
+      ]
     },
     {
       "jira_key": "CPR-944",
@@ -37,7 +43,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2085",
         "title": "feat: CPR-944 - Add tracking_settings support to webdeployments_configuration journey_events",
         "merged_at": "2026-01-27T11:35:43Z"
-      }
+      },
+      "provider_packages": [
+        "webdeployments_configuration"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1485",
@@ -46,7 +55,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2086",
         "title": "add spec for quality form",
         "merged_at": "2026-01-27T11:35:19Z"
-      }
+      },
+      "provider_packages": [
+        "quality_forms_evaluation"
+      ]
     },
     {
       "jira_key": null,
@@ -55,7 +67,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2090",
         "title": "Feature/dictionary feedback",
         "merged_at": "2026-01-30T13:47:14Z"
-      }
+      },
+      "provider_packages": [
+        "speechandtextanalytics_dictionaryfeedback"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1513",
@@ -64,7 +79,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2101",
         "title": "Devtooling 1513",
         "merged_at": "2026-01-26T10:38:25Z"
-      }
+      },
+      "provider_packages": [
+        "architect_datatable"
+      ]
     },
     {
       "jira_key": "MRMO-98",
@@ -73,7 +91,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2102",
         "title": "[MRMO-98] Manually comparing remote and local address to detect changes",
         "merged_at": "2026-01-21T10:46:45Z"
-      }
+      },
+      "provider_packages": [
+        "location"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1534",
@@ -82,7 +103,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2104",
         "title": "[Devtooling-1534] division_id attribute added to extension pool",
         "merged_at": "2026-01-27T11:32:04Z"
-      }
+      },
+      "provider_packages": [
+        "telephony_providers_edges_extension_pool"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1495",
@@ -91,7 +115,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2105",
         "title": "Bug/devtooling 1495 - genesyscloud_flow export Hits 429",
         "merged_at": "2026-01-27T11:33:33Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1489",
@@ -100,7 +127,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2106",
         "title": "[Devtooling-1489] genesyscloud_routing_queue.conditional_group_activation now emits a reference",
         "merged_at": "2026-01-27T11:34:06Z"
-      }
+      },
+      "provider_packages": [
+        "routing_queue"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1547",
@@ -109,7 +139,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2108",
         "title": "Fix nil pointer dereference in script resource when script is deleted",
         "merged_at": "2026-01-27T11:33:11Z"
-      }
+      },
+      "provider_packages": [
+        "scripts"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1518",
@@ -118,7 +151,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2110",
         "title": "[Devtooling 1518] Added Permission suggestion to error",
         "merged_at": "2026-01-27T11:18:04Z"
-      }
+      },
+      "provider_packages": [
+        "group"
+      ]
     },
     {
       "jira_key": null,
@@ -127,7 +163,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2111",
         "title": "[NO JIRA] Not returning an error when division deletion fails with a 404 Not Found",
         "merged_at": "2026-01-27T11:17:09Z"
-      }
+      },
+      "provider_packages": [
+        "auth_division"
+      ]
     },
     {
       "jira_key": null,
@@ -136,7 +175,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2117",
         "title": "Feature/auth client",
         "merged_at": "2026-01-30T15:56:10Z"
-      }
+      },
+      "provider_packages": [
+        "oauth_client"
+      ]
     }
   ],
   "unlinked_dev_commits": [
@@ -146,7 +188,39 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "ba7496f7b2f09d076c99772644f43cbabfbb6e4d"
+  "dev_head_sha": "ba7496f7b2f09d076c99772644f43cbabfbb6e4d",
+  "provider_packages_summary": [
+    "architect_datatable",
+    "architect_flow",
+    "auth_division",
+    "group",
+    "location",
+    "oauth_client",
+    "quality_forms_evaluation",
+    "routing_queue",
+    "scripts",
+    "speechandtextanalytics_dictionaryfeedback",
+    "team",
+    "telephony_providers_edges_extension_pool",
+    "webdeployments_configuration",
+    "workforcemanagement_businessunits"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.75.0",
+    "package_count": 133,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

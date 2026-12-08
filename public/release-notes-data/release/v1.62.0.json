@@ -19,7 +19,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1154",
         "title": "Refactor/devtooling 724 Outbound Messaging Campaign",
         "merged_at": "2025-04-01T12:54:04Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "CPR-418",
@@ -28,7 +29,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1577",
         "title": "Feat/gpe 14858 update segment contract",
         "merged_at": "2025-03-31T11:33:37Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "WORKITEMS-3797",
@@ -37,7 +39,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1622",
         "title": "WORKITEMS-3797 Add script ID to the Worktype resource",
         "merged_at": "2025-03-31T09:09:07Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -46,7 +49,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1630",
         "title": "Removed unnecesary RefAttr because field has been removed from resource",
         "merged_at": "2025-03-28T16:56:43Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1147",
@@ -55,7 +59,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1632",
         "title": "DEVTOOLING-1147: Fixes #1598 - Adding missing fields to callback media settings",
         "merged_at": "2025-04-01T16:46:53Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -64,7 +69,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1633",
         "title": "Fixed lint errors and updated docs",
         "merged_at": "2025-03-28T16:56:25Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1166",
@@ -73,7 +79,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1638",
         "title": "DEVTOOLING-1166: genesyscloud_routing_queue: canned_response_libraries.library_ids TypeList to TypeSet",
         "merged_at": "2025-04-07T12:13:26Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -82,7 +89,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1639",
         "title": "NO-JIRA: genesyscloud_telephony_providers_edges_trunkbasesettings: Increasing retry timeout on delete for eventual consistency",
         "merged_at": "2025-04-07T14:28:45Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -91,7 +99,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1641",
         "title": "Architect IVR dnis computed issue",
         "merged_at": "2025-04-07T14:30:40Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -100,7 +109,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1642",
         "title": "Bump golang.org/x/text from 0.23.0 to 0.24.0",
         "merged_at": "2025-04-07T09:25:07Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -109,7 +119,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1643",
         "title": "NO-JIRA: fix journey test cases",
         "merged_at": "2025-04-07T14:28:26Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -118,7 +129,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1645",
         "title": "(NO-JIRA) genesyscloud_architect_ivr: Fixed test cases",
         "merged_at": "2025-04-08T13:53:37Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -127,7 +139,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1649",
         "title": "(NO-JIRA) Fixed forms_evaluations & email_route test case failures",
         "merged_at": "2025-04-08T13:53:07Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -136,7 +149,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1652",
         "title": "(NO-JIRA) genesyscloud_quality_forms_evaluation: Bug fix",
         "merged_at": "2025-04-09T08:11:37Z"
-      }
+      },
+      "provider_packages": []
     }
   ],
   "unlinked_dev_commits": [
@@ -148,7 +162,24 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "8d1500477c2b37a06df5bb8b030786dcd2235269"
+  "dev_head_sha": "8d1500477c2b37a06df5bb8b030786dcd2235269",
+  "provider_packages_summary": [],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.62.0",
+    "package_count": 0,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

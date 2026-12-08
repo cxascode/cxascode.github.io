@@ -19,7 +19,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1873",
         "title": "RULES-975: Add Decision Table Resources and data source to CX as Code",
         "merged_at": "2025-09-30T09:33:24Z"
-      }
+      },
+      "provider_packages": [
+        "business_rules_decision_table",
+        "business_rules_schema"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1290",
@@ -28,7 +32,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1914",
         "title": "[Devtooling-1290] Add missing languages to 'genesyscloud_quality_forms_survey'",
         "merged_at": "2025-10-03T16:18:54Z"
-      }
+      },
+      "provider_packages": [
+        "quality_forms_survey"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1327",
@@ -37,7 +44,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1921",
         "title": "[Devtooling-1327] Reference to Flows Missing on Export",
         "merged_at": "2025-10-06T13:48:42Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -46,7 +54,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1923",
         "title": "Fix #1906. This was originally put in as part of #1846 but not needed in reality",
         "merged_at": "2025-10-02T08:19:53Z"
-      }
+      },
+      "provider_packages": [
+        "group"
+      ]
     },
     {
       "jira_key": "MRMO-22",
@@ -55,7 +66,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1924",
         "title": "[MRMO-22]: Improvements to the existing MrMo Export logic",
         "merged_at": "2025-09-30T12:05:39Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -64,7 +76,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1928",
         "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.10 to 1.31.11",
         "merged_at": "2025-09-29T12:11:45Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -73,7 +86,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1929",
         "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.88.2 to 1.88.3",
         "merged_at": "2025-09-30T09:32:49Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1380",
@@ -82,7 +96,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1932",
         "title": "[Devtooling-1380] E.164 validation for DID pools #1879",
         "merged_at": "2025-10-14T14:26:12Z"
-      }
+      },
+      "provider_packages": [
+        "telephony_providers_edges_did_pool"
+      ]
     },
     {
       "jira_key": null,
@@ -91,7 +108,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1934",
         "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.11 to 1.31.12",
         "merged_at": "2025-09-30T10:58:02Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "RULES-977",
@@ -100,7 +118,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1935",
         "title": "RULES-977: Add Decision Table Rows Resources and data source to CX as Code",
         "merged_at": "2025-10-09T11:00:42Z"
-      }
+      },
+      "provider_packages": [
+        "business_rules_decision_table"
+      ]
     },
     {
       "jira_key": null,
@@ -109,7 +130,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1936",
         "title": "Bump github.com/shirou/gopsutil/v4 from 4.25.8 to 4.25.9",
         "merged_at": "2025-10-06T11:14:19Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1399",
@@ -118,7 +140,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1938",
         "title": "Feature/devtooling 1399 1",
         "merged_at": "2025-10-02T07:19:05Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow"
+      ]
     },
     {
       "jira_key": "RULES-975",
@@ -127,7 +152,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1942",
         "title": "Revert rules 975",
         "merged_at": "2025-10-02T14:07:03Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow",
+        "business_rules_decision_table"
+      ]
     },
     {
       "jira_key": null,
@@ -136,7 +165,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1943",
         "title": "No Jira Knowledge Tests",
         "merged_at": "2025-10-19T00:10:45Z"
-      }
+      },
+      "provider_packages": [
+        "knowledge_knowledgebase"
+      ]
     },
     {
       "jira_key": null,
@@ -145,7 +177,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1946",
         "title": "Bump golang.org/x/net from 0.44.0 to 0.45.0",
         "merged_at": "2025-10-08T12:30:03Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -154,7 +187,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1947",
         "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.88.3 to 1.88.4",
         "merged_at": "2025-10-08T13:53:05Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1327",
@@ -163,7 +197,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1948",
         "title": "Devtooling1327 Improvements",
         "merged_at": "2025-10-19T00:09:45Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -172,7 +207,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1949",
         "title": "NO-JIRA Make callable_times an optional field",
         "merged_at": "2025-10-13T10:32:21Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_callabletimeset"
+      ]
     },
     {
       "jira_key": null,
@@ -181,7 +219,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1950",
         "title": "Bump golang.org/x/net from 0.45.0 to 0.46.0",
         "merged_at": "2025-10-09T08:47:59Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -190,7 +229,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1952",
         "title": "[No-jira] fix supportedcontent test failures",
         "merged_at": "2025-10-13T10:32:08Z"
-      }
+      },
+      "provider_packages": [
+        "conversations_messaging_supportedcontent",
+        "conversations_messaging_supportedcontent_default"
+      ]
     },
     {
       "jira_key": null,
@@ -199,7 +242,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1953",
         "title": "Bump github.com/nyaruka/phonenumbers from 1.6.5 to 1.6.6",
         "merged_at": "2025-10-13T10:31:18Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1390",
@@ -208,7 +252,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1954",
         "title": "[Devtooling-1390] outbound_campaign fix campaign status",
         "merged_at": "2025-10-19T00:08:46Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_campaign"
+      ]
     },
     {
       "jira_key": null,
@@ -217,7 +264,15 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1957",
         "title": "[No-jira] fix architect and knowledge variation acc tests + unit tests",
         "merged_at": "2025-10-19T00:05:40Z"
-      }
+      },
+      "provider_packages": [
+        "architect_emergencygroup",
+        "architect_flow",
+        "conversations_messaging_integrations_instagram",
+        "conversations_messaging_integrations_whatsapp",
+        "flow_outcome",
+        "knowledge_document_variation"
+      ]
     }
   ],
   "unlinked_dev_commits": [
@@ -228,7 +283,41 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "23359045d7706a23464eb7b5050ebccc15693c83"
+  "dev_head_sha": "23359045d7706a23464eb7b5050ebccc15693c83",
+  "provider_packages_summary": [
+    "architect_emergencygroup",
+    "architect_flow",
+    "business_rules_decision_table",
+    "business_rules_schema",
+    "conversations_messaging_integrations_instagram",
+    "conversations_messaging_integrations_whatsapp",
+    "conversations_messaging_supportedcontent",
+    "conversations_messaging_supportedcontent_default",
+    "flow_outcome",
+    "group",
+    "knowledge_document_variation",
+    "knowledge_knowledgebase",
+    "outbound_callabletimeset",
+    "outbound_campaign",
+    "quality_forms_survey",
+    "telephony_providers_edges_did_pool"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.70.0",
+    "package_count": 129,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

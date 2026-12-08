@@ -19,7 +19,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2424",
         "title": "RULES-1399 Update CX as code to use bulk operations",
         "merged_at": "2026-09-01T12:01:53Z"
-      }
+      },
+      "provider_packages": [
+        "business_rules_decision_table"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1792",
@@ -28,7 +31,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2532",
         "title": "Bug/devtooling 1792 genesyscloud_architect_user_prompt export panics with index out of range",
         "merged_at": "2026-09-02T06:02:24Z"
-      }
+      },
+      "provider_packages": [
+        "architect_user_prompt"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1804",
@@ -37,7 +43,12 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2533",
         "title": "DEVTOOLING-1804: Add tests for AVA CX as Code",
         "merged_at": "2026-09-01T07:48:44Z"
-      }
+      },
+      "provider_packages": [
+        "agentic_virtual_agent_version",
+        "agentic_virtual_agent_version_publish",
+        "business_rules_decision_table"
+      ]
     },
     {
       "jira_key": "AS-5418",
@@ -46,7 +57,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2544",
         "title": "AS-5418: Add max_inbound_calls to genesyscloud_routing_utilization resource",
         "merged_at": "2026-09-01T13:59:00Z"
-      }
+      },
+      "provider_packages": [
+        "routing_utilization"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1804",
@@ -55,7 +69,13 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2545",
         "title": "DEVTOOLING-1804: Fix tests",
         "merged_at": "2026-09-01T13:23:36Z"
-      }
+      },
+      "provider_packages": [
+        "agentic_virtual_agent_version",
+        "agentic_virtual_agent_version_publish",
+        "ai_studio_summary_setting",
+        "integration_config"
+      ]
     }
   ],
   "unlinked_dev_commits": [
@@ -65,7 +85,32 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "ed470c55f8984b5d500b3d26aa8dcb3876886b4c"
+  "dev_head_sha": "ed470c55f8984b5d500b3d26aa8dcb3876886b4c",
+  "provider_packages_summary": [
+    "agentic_virtual_agent_version",
+    "agentic_virtual_agent_version_publish",
+    "ai_studio_summary_setting",
+    "architect_user_prompt",
+    "business_rules_decision_table",
+    "integration_config",
+    "routing_utilization"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.86.1",
+    "package_count": 151,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

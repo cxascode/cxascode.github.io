@@ -19,7 +19,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1846",
         "title": "NO-JIRA: Export Groups: Allow Empty Arrays",
         "merged_at": "2025-09-11T12:48:50Z"
-      }
+      },
+      "provider_packages": [
+        "group"
+      ]
     },
     {
       "jira_key": null,
@@ -28,7 +31,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1847",
         "title": "NO-JIRA: Exporter: Adds a RemoveIfSelfReferential filter",
         "merged_at": "2025-09-12T08:41:57Z"
-      }
+      },
+      "provider_packages": [
+        "routing_queue"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1205",
@@ -37,7 +43,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1878",
         "title": "[Devtooling 1205] Knowledge Document Variation 'Plan to Change' fix",
         "merged_at": "2025-09-10T15:35:14Z"
-      }
+      },
+      "provider_packages": [
+        "knowledge_document_variation"
+      ]
     },
     {
       "jira_key": null,
@@ -46,7 +55,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1881",
         "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.6 to 1.31.7",
         "merged_at": "2025-09-10T11:37:08Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -55,7 +65,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1882",
         "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.87.3 to 1.88.0",
         "merged_at": "2025-09-10T13:12:35Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -64,7 +75,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1887",
         "title": "Bump golang.org/x/net from 0.43.0 to 0.44.0",
         "merged_at": "2025-09-10T15:23:28Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -73,7 +85,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1892",
         "title": "(NO-JIRA) Updated CODEOWNERS",
         "merged_at": "2025-09-10T13:02:47Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -82,7 +95,14 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1893",
         "title": "[No Jira] Fixing Failed Acceptance Tests",
         "merged_at": "2025-09-12T09:54:13Z"
-      }
+      },
+      "provider_packages": [
+        "conversations_messaging_integrations_open",
+        "conversations_messaging_supportedcontent",
+        "journey_segment",
+        "oauth_client",
+        "outbound_campaignrule"
+      ]
     },
     {
       "jira_key": null,
@@ -91,7 +111,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1895",
         "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.88.0 to 1.88.1",
         "merged_at": "2025-09-11T11:18:03Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -100,14 +121,41 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1896",
         "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.7 to 1.31.8",
         "merged_at": "2025-09-11T12:16:02Z"
-      }
+      },
+      "provider_packages": []
     }
   ],
   "unlinked_dev_commits": [],
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "a1fefd3808eee0879b607883dbec25e58f63e6c8"
+  "dev_head_sha": "a1fefd3808eee0879b607883dbec25e58f63e6c8",
+  "provider_packages_summary": [
+    "conversations_messaging_integrations_open",
+    "conversations_messaging_supportedcontent",
+    "group",
+    "journey_segment",
+    "knowledge_document_variation",
+    "oauth_client",
+    "outbound_campaignrule",
+    "routing_queue"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.68.6",
+    "package_count": 128,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

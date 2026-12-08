@@ -19,7 +19,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2296",
         "title": "MRMO-466: Add get-by-ID fast path for MrMo exports",
         "merged_at": "2026-04-30T15:02:26Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1685",
@@ -28,7 +29,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2311",
         "title": "Fixes DEVTOOLING-1685 where inin-outbound-id field gets stripped from Contact List Exports",
         "merged_at": "2026-05-05T16:39:47Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_contact_list"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1662",
@@ -37,14 +41,37 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2314",
         "title": "fix(decision_table): increase read timeout from 1m to 8m to prevent re-reads on large tables",
         "merged_at": "2026-05-06T09:58:24Z"
-      }
+      },
+      "provider_packages": [
+        "business_rules_decision_table"
+      ]
     }
   ],
   "unlinked_dev_commits": [],
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "d618cae87d5c856fd8dfd4056e55b12e8304d088"
+  "dev_head_sha": "d618cae87d5c856fd8dfd4056e55b12e8304d088",
+  "provider_packages_summary": [
+    "business_rules_decision_table",
+    "outbound_contact_list"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.79.2",
+    "package_count": 138,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

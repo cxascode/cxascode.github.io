@@ -19,7 +19,13 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2131",
         "title": "Created User Greeting Resource",
         "merged_at": "2026-06-02T11:48:12Z"
-      }
+      },
+      "provider_packages": [
+        "case_management_caseplan",
+        "case_management_stageplan",
+        "case_management_stepplan",
+        "greeting_user"
+      ]
     },
     {
       "jira_key": null,
@@ -28,7 +34,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2136",
         "title": "Created Resource Group Greeting",
         "merged_at": "2026-06-02T11:47:55Z"
-      }
+      },
+      "provider_packages": [
+        "greeting",
+        "group_greeting"
+      ]
     },
     {
       "jira_key": "OBR-213",
@@ -37,7 +47,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2185",
         "title": "OBR-213 Add advanced processing with condition groups and execution settings",
         "merged_at": "2026-06-01T11:24:37Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_campaignrule"
+      ]
     },
     {
       "jira_key": null,
@@ -46,7 +59,27 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2204",
         "title": "Consolidate the various approaches for making custom calls to the Genesys Cloud API apart from the SDK Client into a single Custom API Client library.",
         "merged_at": "2026-06-01T10:09:22Z"
-      }
+      },
+      "provider_packages": [
+        "architect_datatable",
+        "architect_datatable_row",
+        "architect_flow",
+        "business_rules_schema",
+        "external_user",
+        "guide",
+        "guide_version",
+        "integration_action",
+        "knowledge_document",
+        "process_automation_trigger",
+        "recording_media_retention_policy",
+        "routing_queue",
+        "scripts",
+        "task_management_workitem_schema",
+        "task_management_worktype_status_transition",
+        "telephony_providers_edges_trunkbasesettings",
+        "user"
+      ],
+      "provider_package_sweep": true
     },
     {
       "jira_key": "WORKITEMS-7165",
@@ -55,7 +88,12 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2287",
         "title": "WORKITEMS-7165: Case Management Caseplan resources",
         "merged_at": "2026-06-01T11:26:31Z"
-      }
+      },
+      "provider_packages": [
+        "case_management_caseplan",
+        "case_management_stageplan",
+        "case_management_stepplan"
+      ]
     },
     {
       "jira_key": null,
@@ -64,7 +102,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2292",
         "title": "Aligns Routing Queue resource's attributes with SDK's attributes and descriptions",
         "merged_at": "2026-06-01T10:51:00Z"
-      }
+      },
+      "provider_packages": [
+        "routing_queue"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1678",
@@ -73,7 +114,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2307",
         "title": "Fixes DEVTOOLING-1678 and GH-2303",
         "merged_at": "2026-06-01T10:49:54Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_campaignrule"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1438",
@@ -82,7 +126,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2309",
         "title": "DEVTOOLING-1438 - genesyscloud_integration_action - Updated provider docs with note about static data actions",
         "merged_at": "2026-06-04T15:22:25Z"
-      }
+      },
+      "provider_packages": [
+        "integration_action"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1681",
@@ -91,7 +138,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2321",
         "title": "DEVTOOLING-1681 - genesyscloud_outbound_campaign agentOwnedColumn + other missing fields",
         "merged_at": "2026-06-04T14:13:37Z"
-      }
+      },
+      "provider_packages": [
+        "auth_role",
+        "outbound_campaign"
+      ]
     },
     {
       "jira_key": null,
@@ -100,7 +151,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2337",
         "title": "NO-JIRA: Add export option to exclude_deprecated fields",
         "merged_at": "2026-06-01T10:46:19Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-282, DEVTOOLING-310",
@@ -109,7 +161,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2340",
         "title": "Updates the 'integration_credential' proxy to look up integrations by credential ID",
         "merged_at": "2026-06-01T10:49:05Z"
-      }
+      },
+      "provider_packages": [
+        "integration",
+        "integration_credential"
+      ]
     },
     {
       "jira_key": null,
@@ -118,7 +174,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2352",
         "title": "fixed integration action draft and publish version mismatch",
         "merged_at": "2026-06-04T08:56:02Z"
-      }
+      },
+      "provider_packages": [
+        "integration_action"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1680",
@@ -127,7 +186,12 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2354",
         "title": "Fix stale import paths for renamed intent packages (DEVTOOLING-1680)",
         "merged_at": "2026-06-04T08:58:24Z"
-      }
+      },
+      "provider_packages": [
+        "case_management_caseplan",
+        "case_management_stageplan",
+        "case_management_stepplan"
+      ]
     },
     {
       "jira_key": null,
@@ -136,7 +200,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2356",
         "title": "updated sdk versions",
         "merged_at": "2026-06-05T09:55:36Z"
-      }
+      },
+      "provider_packages": [
+        "integration_action"
+      ]
     },
     {
       "jira_key": null,
@@ -145,7 +212,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2357",
         "title": "Nojira test run issues",
         "merged_at": "2026-06-05T12:36:35Z"
-      }
+      },
+      "provider_packages": [
+        "case_management_caseplan"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1446",
@@ -154,7 +224,13 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2359",
         "title": "DEVTOOLING-1446 Fix failure",
         "merged_at": "2026-06-08T06:02:14Z"
-      }
+      },
+      "provider_packages": [
+        "case_management_caseplan",
+        "case_management_stageplan",
+        "case_management_stepplan",
+        "routing_queue"
+      ]
     },
     {
       "jira_key": null,
@@ -163,7 +239,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2360",
         "title": "preserve the conditions logic in state",
         "merged_at": "2026-06-08T06:25:46Z"
-      }
+      },
+      "provider_packages": [
+        "auth_role"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1446",
@@ -172,7 +251,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2364",
         "title": "DEVTOOLING-1446: fix auth tests",
         "merged_at": "2026-06-10T06:25:14Z"
-      }
+      },
+      "provider_packages": [
+        "auth_role"
+      ]
     }
   ],
   "unlinked_dev_commits": [
@@ -182,7 +264,38 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "39fb3df7d31debc9f276e9d7f4bd5a86d805be8d"
+  "dev_head_sha": "39fb3df7d31debc9f276e9d7f4bd5a86d805be8d",
+  "provider_packages_summary": [
+    "auth_role",
+    "case_management_caseplan",
+    "case_management_stageplan",
+    "case_management_stepplan",
+    "greeting",
+    "greeting_user",
+    "group_greeting",
+    "integration",
+    "integration_action",
+    "integration_credential",
+    "outbound_campaign",
+    "outbound_campaignrule",
+    "routing_queue"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.82.0",
+    "package_count": 146,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

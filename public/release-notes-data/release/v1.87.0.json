@@ -19,7 +19,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2436",
         "title": "[No Jira] Bug Fixes and MRMO Improvements",
         "merged_at": "2026-10-07T17:28:06Z"
-      }
+      },
+      "provider_packages": [
+        "telephony_providers_edges_phone"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1774",
@@ -28,7 +31,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2481",
         "title": "Fixes DEVTOOLING-1774 by re-sending file content on upload retries",
         "merged_at": "2026-09-30T14:53:38Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1794",
@@ -37,7 +41,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2517",
         "title": "DEVTOOLING-1794 : Add integration_type filter to genesyscloud_integration data source",
         "merged_at": "2026-09-30T17:48:26Z"
-      }
+      },
+      "provider_packages": [
+        "integration"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1631",
@@ -46,7 +53,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2518",
         "title": "Fix pagination for responsemanagement_response data source with library_id",
         "merged_at": "2026-10-07T11:16:15Z"
-      }
+      },
+      "provider_packages": [
+        "responsemanagement_response"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1796",
@@ -55,7 +65,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2519",
         "title": "DEVTOOLING-1796 - genesyscloud_outbound_attempt_limit.reset_period now supports \"DAYS_xx\" values",
         "merged_at": "2026-09-30T17:23:45Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_attempt_limit"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1764",
@@ -64,7 +77,16 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2520",
         "title": "DEVTOOLING-1764 - Fix missing bullseye member_groups on routing queue export",
         "merged_at": "2026-10-02T11:05:52Z"
-      }
+      },
+      "provider_packages": [
+        "external_contacts_organization",
+        "integration",
+        "recording_settings",
+        "routing_queue",
+        "speechandtextanalytics_category",
+        "speechandtextanalytics_sentimentfeedback",
+        "task_management_worktype_status_transition"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1798",
@@ -73,7 +95,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2523",
         "title": "DEVTOOLING-1798: schema validation for timeout_seconds ( ranges from 1 to 15 seconds )\u2026",
         "merged_at": "2026-09-30T17:49:32Z"
-      }
+      },
+      "provider_packages": [
+        "integration_action"
+      ]
     },
     {
       "jira_key": null,
@@ -82,7 +107,15 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2529",
         "title": "Potential fix for #2509",
         "merged_at": "2026-10-07T09:08:44Z"
-      }
+      },
+      "provider_packages": [
+        "business_rules_decision_table",
+        "routing_queue",
+        "routing_queue_conditional_group_activation",
+        "routing_queue_conditional_group_routing",
+        "routing_queue_identity_resolution",
+        "routing_queue_outbound_email_address"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1403",
@@ -91,7 +124,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2539",
         "title": "DEVTOOLING-1403 - genesyscloud_speechandtextanalytics_sentimentfeedback resource",
         "merged_at": "2026-09-30T18:11:29Z"
-      }
+      },
+      "provider_packages": [
+        "speechandtextanalytics_sentimentfeedback"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1400",
@@ -100,7 +136,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2540",
         "title": "DEVTOOLING-1400 - genesyscloud_recording_settings resource",
         "merged_at": "2026-09-30T18:26:58Z"
-      }
+      },
+      "provider_packages": [
+        "recording_settings"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1401",
@@ -109,7 +148,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2541",
         "title": "DEVTOOLING-1401: genesyscloud_speechandtextanalytics_settings resource",
         "merged_at": "2026-10-06T16:48:00Z"
-      }
+      },
+      "provider_packages": [
+        "speechandtextanalytics_settings"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1723",
@@ -118,7 +160,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2543",
         "title": "fix:Devtooling-1723 turned of duplicate role which is increasing payi\u2026",
         "merged_at": "2026-10-07T16:05:33Z"
-      }
+      },
+      "provider_packages": [
+        "group_roles",
+        "user_roles"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1797",
@@ -127,7 +173,12 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2546",
         "title": "DEVTOOLING-1797: Strip org-specific GUIDs from exported function-data-action config",
         "merged_at": "2026-10-08T08:59:18Z"
-      }
+      },
+      "provider_packages": [
+        "integration_action",
+        "knowledge_document",
+        "task_management_worktype"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1530, DEVTOOLING-1789",
@@ -136,7 +187,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2548",
         "title": "Keep datatable during filtered row export unless anchored pattern exc\u2026",
         "merged_at": "2026-10-01T16:40:08Z"
-      }
+      },
+      "provider_packages": [
+        "architect_datatable_row"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1783",
@@ -145,7 +199,16 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2549",
         "title": "DEVTOOLING-1783 - genesyscloud_integration_action apply no longer fails looking for a missing zip",
         "merged_at": "2026-10-02T11:06:29Z"
-      }
+      },
+      "provider_packages": [
+        "external_contacts_organization",
+        "integration",
+        "integration_action",
+        "recording_settings",
+        "speechandtextanalytics_category",
+        "speechandtextanalytics_sentimentfeedback",
+        "task_management_worktype_status_transition"
+      ]
     },
     {
       "jira_key": "WORKITEMS-8335",
@@ -154,7 +217,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2551",
         "title": "feat: WORKITEMS-8335 - add missing genesyscloud_task_management_worktype attributes",
         "merged_at": "2026-10-09T05:10:41Z"
-      }
+      },
+      "provider_packages": [
+        "task_management_worktype"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1810",
@@ -163,7 +229,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2554",
         "title": "DEVTOOLING-1810: Preserve user config on export when export_computed=\u2026",
         "merged_at": "2026-10-07T16:22:17Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -172,7 +239,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2555",
         "title": "Add resource-creation skill and steering files for kiro",
         "merged_at": "2026-10-01T16:41:31Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1404",
@@ -181,7 +249,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2556",
         "title": "DEVTOOLING-1404 : Create genesyscloud_speechandtextanalytics_category",
         "merged_at": "2026-10-01T17:06:41Z"
-      }
+      },
+      "provider_packages": [
+        "speechandtextanalytics_category"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1677",
@@ -190,7 +261,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2559",
         "title": "Fixed prompt filename GUID issue",
         "merged_at": "2026-10-05T14:08:59Z"
-      }
+      },
+      "provider_packages": [
+        "architect_user_prompt"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1811",
@@ -199,7 +273,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2560",
         "title": "DEVTOOLING-1811 - Fix 400 when clearing worktype status transition destinations",
         "merged_at": "2026-09-30T15:43:01Z"
-      }
+      },
+      "provider_packages": [
+        "task_management_worktype_status_transition"
+      ]
     },
     {
       "jira_key": "JM-6828",
@@ -208,7 +285,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2561",
         "title": "feat: JM-6828 CX as Code - Journey View Chart rank",
         "merged_at": "2026-10-01T16:13:10Z"
-      }
+      },
+      "provider_packages": [
+        "journey_views"
+      ]
     },
     {
       "jira_key": "MRMO-615",
@@ -217,7 +297,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2564",
         "title": "MRMO-615 Failure refactor",
         "merged_at": "2026-10-07T11:53:19Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1812",
@@ -226,7 +309,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2565",
         "title": "feat: DEVTOOLING-1812: Configure auto-created Open/Closed statuses on\u2026",
         "merged_at": "2026-10-07T16:41:30Z"
-      }
+      },
+      "provider_packages": [
+        "task_management_worktype"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1817",
@@ -235,7 +321,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2569",
         "title": "DEVTOOLING-1817 - Add Default Media Language in Routing Queue",
         "merged_at": "2026-10-01T17:07:36Z"
-      }
+      },
+      "provider_packages": [
+        "routing_queue"
+      ]
     },
     {
       "jira_key": "LM-4598",
@@ -244,7 +333,13 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2575",
         "title": "[LM-4598] - Add contact list retention fields",
         "merged_at": "2026-10-06T09:11:04Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_contact_list",
+        "outbound_contact_list_contact",
+        "outbound_contact_list_template",
+        "outbound_settings"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1496",
@@ -253,7 +348,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2576",
         "title": "DEVTOOLING-1496: add create_stubs option to architect flow deploy jobs",
         "merged_at": "2026-09-30T14:42:33Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1185",
@@ -262,7 +360,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2581",
         "title": "DEVTOOLING-1185 speechandtextanalytics-program resource",
         "merged_at": "2026-10-06T16:47:44Z"
-      }
+      },
+      "provider_packages": [
+        "speechandtextanalytics_program"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1539, DEVTOOLING-1622, DEVTOOLING-1708, DEVTOOLING-1821",
@@ -271,7 +372,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2584",
         "title": "fix(DEVTOOLING-1821): resolve knowledge_document label and category n\u2026",
         "merged_at": "2026-10-07T17:01:24Z"
-      }
+      },
+      "provider_packages": [
+        "knowledge_document"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1805",
@@ -280,7 +384,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2587",
         "title": "[DEVTOOLING-1805] - fix(location): resolve perpetual notes diff on genesyscloud_location",
         "merged_at": "2026-10-01T17:28:07Z"
-      }
+      },
+      "provider_packages": [
+        "location"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1826",
@@ -289,7 +396,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2590",
         "title": "DEVTOOLING-1826 - Fix external contacts organization export in division-aware orgs",
         "merged_at": "2026-09-30T14:57:03Z"
-      }
+      },
+      "provider_packages": [
+        "external_contacts_organization"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1838",
@@ -298,7 +408,160 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2591",
         "title": "Feature/devtooling 1838",
         "merged_at": "2026-10-01T06:52:18Z"
-      }
+      },
+      "provider_packages": [
+        "access_policy",
+        "agentic_virtual_agent",
+        "agentic_virtual_agent_version",
+        "agentic_virtual_agent_version_publish",
+        "ai_studio_summary_setting",
+        "architect_datatable",
+        "architect_datatable_row",
+        "architect_emergencygroup",
+        "architect_flow",
+        "architect_grammar",
+        "architect_grammar_language",
+        "architect_ivr",
+        "architect_schedulegroups",
+        "architect_schedules",
+        "architect_user_prompt",
+        "auth_division",
+        "auth_role",
+        "authorization_product",
+        "business_rules_decision_table",
+        "business_rules_schema",
+        "case_management_caseplan",
+        "case_management_stageplan",
+        "case_management_stepplan",
+        "conversations_messaging_integrations_apple",
+        "conversations_messaging_integrations_instagram",
+        "conversations_messaging_integrations_open",
+        "conversations_messaging_integrations_whatsapp",
+        "conversations_messaging_settings",
+        "conversations_messaging_settings_default",
+        "conversations_messaging_supportedcontent",
+        "conversations_messaging_supportedcontent_default",
+        "conversations_settings",
+        "employeeperformance_externalmetrics_definitions",
+        "external_contacts",
+        "external_contacts_external_source",
+        "external_contacts_organization",
+        "external_user",
+        "flow_loglevel",
+        "flow_milestone",
+        "flow_outcome",
+        "greeting",
+        "greeting_user",
+        "group",
+        "group_greeting",
+        "group_roles",
+        "guide",
+        "guide_version",
+        "idp_adfs",
+        "idp_generic",
+        "idp_gsuite",
+        "idp_okta",
+        "idp_onelogin",
+        "idp_ping",
+        "idp_salesforce",
+        "integration",
+        "integration_action",
+        "integration_action_draft",
+        "integration_config",
+        "integration_credential",
+        "integration_custom_auth_action",
+        "integration_facebook",
+        "intents_categories",
+        "intents_customerintents",
+        "journey_action_map",
+        "journey_action_template",
+        "journey_outcome_predictor",
+        "journey_segment",
+        "journey_view_schedule",
+        "journey_views",
+        "knowledge_category",
+        "knowledge_document",
+        "knowledge_document_variation",
+        "knowledge_knowledgebase",
+        "knowledge_label",
+        "learning_modules",
+        "location",
+        "oauth_client",
+        "organization_authentication_settings",
+        "organization_presence_definition",
+        "orgauthorization_pairing",
+        "outbound_attempt_limit",
+        "outbound_callabletimeset",
+        "outbound_callanalysisresponseset",
+        "outbound_campaign",
+        "outbound_campaignrule",
+        "outbound_contact_list",
+        "outbound_contact_list_contact",
+        "outbound_contact_list_template",
+        "outbound_contactlistfilter",
+        "outbound_digitalruleset",
+        "outbound_dnclist",
+        "outbound_filespecificationtemplate",
+        "outbound_messagingcampaign",
+        "outbound_ruleset",
+        "outbound_sequence",
+        "outbound_settings",
+        "outbound_wrapupcode_mappings",
+        "process_automation_trigger",
+        "quality_forms_evaluation",
+        "quality_forms_survey",
+        "recording_media_retention_policy",
+        "responsemanagement_library",
+        "responsemanagement_response",
+        "responsemanagement_responseasset",
+        "routing_email_domain",
+        "routing_email_route",
+        "routing_language",
+        "routing_queue",
+        "routing_queue_conditional_group_activation",
+        "routing_queue_conditional_group_routing",
+        "routing_queue_identity_resolution",
+        "routing_queue_outbound_email_address",
+        "routing_settings",
+        "routing_skill",
+        "routing_skill_group",
+        "routing_sms_addresses",
+        "routing_utilization",
+        "routing_utilization_label",
+        "routing_wrapupcode",
+        "scripts",
+        "speechandtextanalytics_dictionaryfeedback",
+        "speechandtextanalytics_topic",
+        "station",
+        "task_management_workbin",
+        "task_management_workitem",
+        "task_management_workitem_schema",
+        "task_management_worktype",
+        "task_management_worktype_flow_datebased_rule",
+        "task_management_worktype_flow_onattributechange_rule",
+        "task_management_worktype_flow_oncreate_rule",
+        "task_management_worktype_status",
+        "task_management_worktype_status_transition",
+        "team",
+        "telephony_providers_edges_did",
+        "telephony_providers_edges_did_pool",
+        "telephony_providers_edges_edge_group",
+        "telephony_providers_edges_extension_pool",
+        "telephony_providers_edges_linebasesettings",
+        "telephony_providers_edges_phone",
+        "telephony_providers_edges_phonebasesettings",
+        "telephony_providers_edges_site",
+        "telephony_providers_edges_site_outbound_route",
+        "telephony_providers_edges_trunk",
+        "telephony_providers_edges_trunkbasesettings",
+        "user",
+        "user_roles",
+        "users_rules",
+        "webdeployments_configuration",
+        "webdeployments_deployment",
+        "workforcemanagement_businessunits"
+      ],
+      "provider_package_sweep": true
     },
     {
       "jira_key": "DEVTOOLING-1829, SAGE-1169",
@@ -307,7 +570,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2593",
         "title": "DEVTOOLING-1829: add dynamic turn instructions (repetition checks) to AVA version",
         "merged_at": "2026-10-06T09:28:26Z"
-      }
+      },
+      "provider_packages": [
+        "agentic_virtual_agent_version"
+      ]
     },
     {
       "jira_key": "WORKITEMS-9171",
@@ -316,7 +582,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2595",
         "title": "bug: WORKITEMS-9171 - Fix a bug where default status update was silently dropped",
         "merged_at": "2026-10-07T17:02:43Z"
-      }
+      },
+      "provider_packages": [
+        "task_management_worktype_status"
+      ]
     },
     {
       "jira_key": "RULES-1999",
@@ -325,7 +594,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2596",
         "title": "RULES-1999: Decision table export fails hard on concurrent-export-job limit (403)",
         "merged_at": "2026-10-06T12:01:01Z"
-      }
+      },
+      "provider_packages": [
+        "business_rules_decision_table"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1837",
@@ -334,7 +606,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2599",
         "title": "DEVTOOLING-1837 - Data source support introduce for organization_presence_definition resource",
         "merged_at": "2026-10-06T16:48:56Z"
-      }
+      },
+      "provider_packages": [
+        "organization_presence_definition"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1815",
@@ -343,7 +618,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2600",
         "title": "bug/devtooling1815 - status_id composite issue fix",
         "merged_at": "2026-10-07T11:26:23Z"
-      }
+      },
+      "provider_packages": [
+        "task_management_worktype_status"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1814",
@@ -352,7 +630,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2602",
         "title": "bug/DEVTOOLING 1814 - Reduce genesyscloud_user updates for BCP export/state sync",
         "merged_at": "2026-10-07T12:15:22Z"
-      }
+      },
+      "provider_packages": [
+        "user"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1816",
@@ -361,7 +642,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2603",
         "title": "fix(routing_queue): strip unresolvable script GUIDs from default_script_ids during export",
         "merged_at": "2026-10-07T11:49:32Z"
-      }
+      },
+      "provider_packages": [
+        "routing_queue"
+      ]
     },
     {
       "jira_key": null,
@@ -370,7 +654,14 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2613",
         "title": "Bug/no jira dev - issue fixes",
         "merged_at": "2026-10-09T05:13:09Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_contact_list",
+        "outbound_contact_list_contact",
+        "outbound_contact_list_template",
+        "outbound_settings",
+        "user"
+      ]
     },
     {
       "jira_key": null,
@@ -379,7 +670,13 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2616",
         "title": "Fix flaky and stale acceptance tests, add export coverage for new speech/text analytics and recording resources",
         "merged_at": "2026-10-09T12:05:23Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow",
+        "outbound_contact_list_template",
+        "speechandtextanalytics_category",
+        "speechandtextanalytics_sentimentfeedback"
+      ]
     },
     {
       "jira_key": null,
@@ -388,7 +685,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2617",
         "title": "test: don't pin AVA version model to Preview (API returns Stable after APT-1->APT-2 migration)",
         "merged_at": "2026-10-09T11:49:33Z"
-      }
+      },
+      "provider_packages": [
+        "agentic_virtual_agent_version"
+      ]
     }
   ],
   "unlinked_dev_commits": [
@@ -398,7 +698,60 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "6384539b5dd5420cb190a26b11f307e9a7dc1928"
+  "dev_head_sha": "6384539b5dd5420cb190a26b11f307e9a7dc1928",
+  "provider_packages_summary": [
+    "agentic_virtual_agent_version",
+    "architect_datatable_row",
+    "architect_flow",
+    "architect_user_prompt",
+    "business_rules_decision_table",
+    "external_contacts_organization",
+    "group_roles",
+    "integration",
+    "integration_action",
+    "journey_views",
+    "knowledge_document",
+    "location",
+    "organization_presence_definition",
+    "outbound_attempt_limit",
+    "outbound_contact_list",
+    "outbound_contact_list_contact",
+    "outbound_contact_list_template",
+    "outbound_settings",
+    "recording_settings",
+    "responsemanagement_response",
+    "routing_queue",
+    "routing_queue_conditional_group_activation",
+    "routing_queue_conditional_group_routing",
+    "routing_queue_identity_resolution",
+    "routing_queue_outbound_email_address",
+    "speechandtextanalytics_category",
+    "speechandtextanalytics_program",
+    "speechandtextanalytics_sentimentfeedback",
+    "speechandtextanalytics_settings",
+    "task_management_worktype",
+    "task_management_worktype_status",
+    "task_management_worktype_status_transition",
+    "telephony_providers_edges_phone",
+    "user",
+    "user_roles"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.87.0",
+    "package_count": 156,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }
