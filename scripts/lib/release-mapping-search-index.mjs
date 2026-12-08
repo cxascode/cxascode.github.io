@@ -61,6 +61,7 @@ export function buildSearchIndexEntries(manifests) {
   for (const manifest of manifests) {
     const release = String(manifest.version || "").trim();
     const releaseUrl = String(manifest.release_url || "").trim();
+    const releasedAt = String(manifest.release_merge_pull_request?.merged_at || "").trim();
 
     for (const row of manifest.contributions || []) {
       const pr = row?.pull_request;
@@ -70,6 +71,7 @@ export function buildSearchIndexEntries(manifests) {
       const entry = {
         release,
         release_url: releaseUrl,
+        released_at: releasedAt,
         pr: prNumber,
         pr_url: String(pr?.url || "").trim(),
         title: String(pr?.title || "").trim(),
@@ -91,6 +93,7 @@ function normalizeEntryForCompare(row) {
   const normalized = {
     release: String(row?.release || "").trim(),
     release_url: String(row?.release_url || "").trim(),
+    released_at: String(row?.released_at || "").trim(),
     pr: Number(row?.pr),
     pr_url: String(row?.pr_url || "").trim(),
     title: String(row?.title || "").trim(),
@@ -155,18 +158,37 @@ function sortEntries(entries) {
   });
 }
 
+function normalizeReleaseSummaryForCompare(row) {
+  return {
+    version: String(row?.version || "").trim(),
+    release_url: String(row?.release_url || "").trim(),
+    released_at: String(row?.released_at || "").trim(),
+    pr_count: Number(row?.pr_count),
+    jira_linked_pr_count: Number(row?.jira_linked_pr_count),
+    jira_issue_count: Number(row?.jira_issue_count),
+  };
+}
+
 export function normalizeSearchIndexForCompare(payload) {
   if (!payload || typeof payload !== "object") {
-    return { schema: "", release_count: -1, entry_count: -1, entries: [] };
+    return {
+      schema: "",
+      release_count: -1,
+      entry_count: -1,
+      releases: [],
+      entries: [],
+    };
   }
 
   const schema = String(payload.schema || "").trim();
   const entries = Array.isArray(payload.entries) ? payload.entries : [];
+  const releases = Array.isArray(payload.releases) ? payload.releases : [];
 
   return {
     schema,
     release_count: Number(payload.release_count),
     entry_count: Number(payload.entry_count),
+    releases: releases.map(normalizeReleaseSummaryForCompare),
     entries: sortEntries(entries.map(normalizeEntryForCompare)),
   };
 }
@@ -193,6 +215,14 @@ export function searchIndexMatchesManifests(committed, manifests) {
 
   if (actual.entry_count !== expected.entry_count) {
     errors.push(`entry_count: committed ${actual.entry_count}, expected ${expected.entry_count}`);
+  }
+
+  const actualReleasesJson = JSON.stringify(actual.releases);
+  const expectedReleasesJson = JSON.stringify(expected.releases);
+  if (actualReleasesJson !== expectedReleasesJson) {
+    errors.push(
+      "releases: committed search-index.json summary does not match manifests in release/*.json"
+    );
   }
 
   const actualJson = JSON.stringify(actual.entries);
