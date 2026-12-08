@@ -4,8 +4,6 @@ import { publicDataUrl } from "./publicDataPaths.js";
 const MAPPING_DATA_DIR = `${RELEASE_NOTES_DATA_PATH}/release`;
 const SEARCH_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "search-index.json");
 const MANIFEST_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "index.json");
-export const PROVIDER_CHANGES_OVER_TIME_FILENAME = "cx-as-code-provider-changes-over-time.html";
-
 export const PROVIDER_CHANGES_OVER_TIME_URL = publicDataUrl(
   MAPPING_DATA_DIR,
   "provider-changes-over-time.html"
@@ -26,7 +24,7 @@ export function providerPackageSweepTooltip(packageCount) {
 }
 
 export const RELEASE_MAPPING_DESCRIPTION =
-  "Provider releases, merged dev pull requests, Jira issues linked in Atlassian, and provider repo package folders touched per PR. PRs that touch more than 10 folders show as 10+ packages. Package slugs (e.g. architect_flow) are not always the same as Terraform resource type names (e.g. genesyscloud_flow).";
+  "Provider releases, merged dev pull requests, Jira issues, and provider repo package folders touched per PR. PRs that touch more than 10 package folders show as 10+ packages. Also, folder names (e.g. architect_flow) are not always the same as Terraform resource type names (e.g. genesyscloud_flow).";
 
 const VERSION_QUERY_RE = /^v?\d+\.\d+\.\d+$/i;
 const JIRA_QUERY_RE = /^[A-Z][A-Z0-9]+-\d+$/i;
