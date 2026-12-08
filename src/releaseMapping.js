@@ -5,8 +5,22 @@ const MAPPING_DATA_DIR = `${RELEASE_NOTES_DATA_PATH}/release`;
 const SEARCH_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "search-index.json");
 const MANIFEST_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "index.json");
 
+export const PROVIDER_PACKAGE_SWEEP_THRESHOLD = 10;
+
+export const PROVIDER_PACKAGE_SWEEP_LABEL = "10+ packages";
+
+export const PROVIDER_PACKAGE_SWEEP_TOOLTIP = `This pull request changed files in more than ${PROVIDER_PACKAGE_SWEEP_THRESHOLD} registrar-backed provider subfolders (genesyscloud/<name>/). The folder list is omitted here and excluded from the release package summary.`;
+
+export function providerPackageSweepTooltip(packageCount) {
+  const count = Number(packageCount);
+  if (Number.isFinite(count) && count > PROVIDER_PACKAGE_SWEEP_THRESHOLD) {
+    return `${PROVIDER_PACKAGE_SWEEP_TOOLTIP} (${count} folders.)`;
+  }
+  return PROVIDER_PACKAGE_SWEEP_TOOLTIP;
+}
+
 export const RELEASE_MAPPING_DESCRIPTION =
-  "Provider releases, merged dev pull requests, Jira issues linked in Atlassian, and provider repo package folders touched per PR. Package slugs (e.g. architect_flow) are not always the same as Terraform resource type names (e.g. genesyscloud_flow).";
+  "Provider releases, merged dev pull requests, Jira issues linked in Atlassian, and provider repo package folders touched per PR. PRs that touch more than 10 folders show as 10+ packages. Package slugs (e.g. architect_flow) are not always the same as Terraform resource type names (e.g. genesyscloud_flow).";
 
 const VERSION_QUERY_RE = /^v?\d+\.\d+\.\d+$/i;
 const JIRA_QUERY_RE = /^[A-Z][A-Z0-9]+-\d+$/i;
@@ -56,9 +70,18 @@ function parseProviderPackageQuery(query) {
   return { needle: trimmed.toLowerCase(), pathSlug };
 }
 
+function queryMatchesPackageSweep(needle) {
+  if (!needle) return false;
+  if (needle === "sweep") return true;
+  if (needle === "10+ packages" || needle === "10+ package" || needle === "10+") {
+    return true;
+  }
+  return needle.includes("10+") && needle.includes("package");
+}
+
 function rowMatchesProviderPackageQuery(row, { needle, pathSlug }) {
   if (!needle && !pathSlug) return false;
-  if (needle === "sweep" && row.provider_package_sweep) return true;
+  if (queryMatchesPackageSweep(needle) && row.provider_package_sweep) return true;
 
   for (const pkg of row.provider_packages || []) {
     const slug = String(pkg || "").trim().toLowerCase();
