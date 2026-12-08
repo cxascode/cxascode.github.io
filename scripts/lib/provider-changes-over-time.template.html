@@ -132,16 +132,21 @@
       display: flex;
       align-items: flex-start;
       width: 100%;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding-bottom: 0.25rem;
+      scrollbar-gutter: stable;
     }
     .heat-labels-wrap {
       flex: 0 0 auto;
+      position: sticky;
+      left: 0;
+      z-index: 2;
       background: var(--gc-surface);
-      z-index: 1;
       box-shadow: 4px 0 8px -4px rgba(31, 45, 61, 0.12);
     }
-    .heat-layout .chart-wrap.heat-scroll {
-      flex: 1;
-      min-width: 0;
+    .heat-grid-wrap {
+      flex: 0 0 auto;
     }
     svg { display: block; overflow: visible; }
     .axis text { fill: var(--gc-subtle); font-size: 10px; }
@@ -273,7 +278,7 @@
       <button type="button" class="js-mode-summary" aria-pressed="true" title="Release rollup; PRs that touch 10+ packages are omitted from the union">Focused PRs</button>
       <button type="button" class="js-mode-all" aria-pressed="false" title="Union across every PR, including PRs that touch 10+ packages">10+ Packages per PR</button>
     </div>
-    <div class="chart-wrap"><svg id="line-chart" role="img" aria-label="Package counts per release"></svg></div>
+    <div class="chart-wrap js-scroll-to-newest"><svg id="line-chart" role="img" aria-label="Package counts per release"></svg></div>
   </section>
 
   <section>
@@ -282,11 +287,11 @@
       <button type="button" class="js-mode-summary" aria-pressed="true" title="Release rollup; PRs that touch 10+ packages are omitted from the union">Focused PRs</button>
       <button type="button" class="js-mode-all" aria-pressed="false" title="Union across every PR, including PRs that touch 10+ packages">10+ Packages per PR</button>
     </div>
-    <div class="heat-layout">
+    <div class="heat-layout js-scroll-to-newest">
       <div class="heat-labels-wrap">
         <svg id="heat-labels" role="img" aria-label="Package names for heatmap rows"></svg>
       </div>
-      <div class="chart-wrap heat-scroll">
+      <div class="heat-grid-wrap">
         <svg id="heat-chart" role="img" aria-label="Heatmap cells by release"></svg>
       </div>
     </div>
@@ -354,6 +359,17 @@ function isDotZeroRelease(tag) {
     .trim()
     .match(/^v?(\d+)\.(\d+)\.(\d+)$/i);
   return Boolean(m && m[3] === "0");
+}
+
+/** Newest releases are on the right; start scrolled to the end (once layout is ready). */
+function scrollChartsToNewestReleases() {
+  document.querySelectorAll(".js-scroll-to-newest").forEach((el) => {
+    const apply = () => {
+      el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+    };
+    apply();
+    requestAnimationFrame(apply);
+  });
 }
 
 function appendReleaseAxisLabels(g, n, xAt, labelY) {
@@ -493,6 +509,7 @@ document.querySelectorAll(".js-mode-summary").forEach((btn) => {
 
 renderLine();
 renderHeat();
+scrollChartsToNewestReleases();
   </script>
 </body>
 </html>
