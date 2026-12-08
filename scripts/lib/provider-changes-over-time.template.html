@@ -128,7 +128,8 @@
       overflow-y: visible;
       padding-bottom: 0.25rem;
     }
-    .heat-layout {
+    .heat-layout,
+    .line-layout {
       display: flex;
       align-items: flex-start;
       width: 100%;
@@ -136,6 +137,17 @@
       overflow-y: visible;
       padding-bottom: 0.25rem;
       scrollbar-gutter: stable;
+    }
+    .line-yaxis-wrap {
+      flex: 0 0 auto;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--gc-surface);
+      box-shadow: 4px 0 8px -4px rgba(31, 45, 61, 0.12);
+    }
+    .line-plot-wrap {
+      flex: 0 0 auto;
     }
     .heat-labels-wrap {
       flex: 0 0 auto;
@@ -357,7 +369,14 @@
       <button type="button" class="js-mode-summary" aria-pressed="true" title="Release rollup; PRs that touch 10+ packages are omitted from the union">Focused PRs</button>
       <button type="button" class="js-mode-all" aria-pressed="false" title="Union across every PR, including PRs that touch 10+ packages">10+ Packages per PR</button>
     </div>
-    <div class="chart-wrap js-scroll-to-newest"><svg id="line-chart" role="img" aria-label="Package counts per release"></svg></div>
+    <div class="line-layout js-scroll-to-newest">
+      <div class="line-yaxis-wrap">
+        <svg id="line-y-axis" role="img" aria-label="Package count scale"></svg>
+      </div>
+      <div class="line-plot-wrap">
+        <svg id="line-chart" role="img" aria-label="Package counts per release"></svg>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -498,25 +517,39 @@ function appendReleaseAxisLabels(g, n, xAt, labelY) {
 }
 
 function renderLine() {
+  const yAxisSvg = document.getElementById("line-y-axis");
   const svg = document.getElementById("line-chart");
   const n = DATA.releases.length;
   const counts = heatMode === "all" ? DATA.counts_all : DATA.counts_summary;
-  const margin = { top: 16, right: 24, bottom: 120, left: 44 };
-  const w = Math.max(960, n * 28);
+  const yAxisW = 44;
+  const plotMargin = { top: 16, right: 24, bottom: 120, left: 8 };
   const h = 320;
-  svg.setAttribute("width", w);
-  svg.setAttribute("height", h);
-  const iw = w - margin.left - margin.right;
-  const ih = h - margin.top - margin.bottom;
+  const plotW = Math.max(960, n * 28) - yAxisW;
+  const iw = plotW - plotMargin.left - plotMargin.right;
+  const ih = h - plotMargin.top - plotMargin.bottom;
   const maxY = Math.max(1, ...counts);
-  const x = (i) => margin.left + (i / Math.max(1, n - 1)) * iw;
-  const y = (v) => margin.top + ih - (v / maxY) * ih;
+  const x = (i) => plotMargin.left + (i / Math.max(1, n - 1)) * iw;
+  const y = (v) => plotMargin.top + ih - (v / maxY) * ih;
+
+  if (yAxisSvg) {
+    yAxisSvg.setAttribute("width", yAxisW);
+    yAxisSvg.setAttribute("height", h);
+    let yG = "";
+    for (let gy = 0; gy <= 4; gy += 1) {
+      const val = Math.round((maxY * gy) / 4);
+      const yy = y(val);
+      yG += `<text class="axis" x="${yAxisW - 8}" y="${yy + 3}" text-anchor="end">${val}</text>`;
+    }
+    yAxisSvg.innerHTML = yG;
+  }
+
+  svg.setAttribute("width", plotW);
+  svg.setAttribute("height", h);
   let g = "";
-  for (let gy = 0; gy <= 4; gy++) {
+  for (let gy = 0; gy <= 4; gy += 1) {
     const val = Math.round((maxY * gy) / 4);
     const yy = y(val);
-    g += `<line class="grid-line" x1="${margin.left}" x2="${w - margin.right}" y1="${yy}" y2="${yy}"/>`;
-    g += `<text class="axis" x="${margin.left - 8}" y="${yy + 3}" text-anchor="end">${val}</text>`;
+    g += `<line class="grid-line" x1="${plotMargin.left}" x2="${plotW - plotMargin.right}" y1="${yy}" y2="${yy}"/>`;
   }
   function pathFor(arr) {
     let d = "";
@@ -526,7 +559,7 @@ function renderLine() {
   counts.forEach((c, i) => {
     g += `<circle class="dot-series" cx="${x(i)}" cy="${y(c)}" r="3" data-i="${i}"/>`;
   });
-  const labelY = margin.top + ih + 28;
+  const labelY = plotMargin.top + ih + 28;
   g = appendReleaseAxisLabels(g, n, x, labelY);
   svg.innerHTML = g + `<path class="line-series" d="${pathFor(counts)}"/>`;
   svg.querySelectorAll("circle[data-i]").forEach((el) => {
