@@ -141,7 +141,7 @@ npm run download-provider-versions
 - `tfExportResourceNames` — optional per-type override for **genesyscloud_tf_export template** filter placeholders; wins over the generated map in `tf-export-resource-names.json`
 - `tfExportExcludeAttributes` — per resource type, `attributes` (labels for the Recommendation prose), plus literal list entries for `exclude_attributes` and `ignore_changes` (what goes inside each `[...]` in HCL). Types not listed show no note.
 - `dependencyNotes` — per resource type, Markdown note (GFM) shown at the bottom of Resource Type Details when that type is selected. Use `\n` in JSON for line breaks (not `\\n`).
-- `guiMenuPaths` — optional per-type override for Genesys Cloud admin menu paths shown in Resource Type Details and the GUI list view; wins over `src/gui-menu-paths.json`
+- `guiMenuPaths` — optional per-type override for Genesys Cloud admin menu paths shown in Resource Type Details, the GUI list view, and **dependency graph** legend colors; wins over `src/gui-menu-paths.json`
 - `hiddenResourceTypes` — resource types omitted from the left-hand list (still appear in Depends on / Dependency for when referenced)
 - **Division aware** — badge when **Depends on** includes `genesyscloud_auth_division`; list filter **Division Aware** → *Yes* / *No* (blank = all types; same heuristic)
 - `deprecatedResourceTypes` — **Deprecated** badge in resource details; **Notes** column in spreadsheet templates (`Deprecated`). Maintainer aid: `npm run scan-deprecated-resources` (harvests `DeprecationMessage` from provider source; advisory only).
@@ -196,6 +196,49 @@ When resources or `genesyscloud_tf_export` arguments appear or disappear across 
 
 End-to-end pipeline (release notes → site generators → Export Builder / Splitter / Stagehand) and **what to rerun when a step fails**: [`docs/build-chain.md`](docs/build-chain.md).
 
+## Dependency graph
+
+Interactive **Depends on** / **Dependency for** visualization in the explorer ([`/dependency-graph`](https://cxascode.github.io/dependency-graph)), aligned with the same merged dependency tree as resource details and **Creation order**.
+
+### Data (edges and lists)
+
+Nodes and directed edges come from **`public/dependency-tree-merged-json/{version}.json`** (provider release `dependency_tree` + `overrides.json` + flow deps from `dependent_consumers.go`). That is the **same source** as the **Depends on** and **Dependency for** tag lists on each resource. The graph does not omit types because of GUI menu mapping; if a type appears in those panels, it appears in the graph when it is in scope.
+
+`hiddenResourceTypes` still hides types from the **left-hand resource list** only—they remain in dependency panels and in the graph when linked.
+
+### Entry points and URLs
+
+| Entry | Behavior |
+|-------|----------|
+| **Graph** on **Depends on** / **Dependency for** | Opens the dialog **focused** on the selected type (`?filter=genesyscloud_…`). |
+| **Reference → Dependency graph** | Opens with no filter (**full provider graph**). |
+| Permalink | `/dependency-graph`, optional `/vX.Y.Z`, optional `?filter=type` (same query key as creation order / attribute index). |
+
+Provider **version** in the dialog uses the same version picker / merged tree as the main explorer.
+
+### Views
+
+- **Focused** — center type plus one hop of depends-on and dependency-for. Default layout **Radial** (hub-and-spoke: depends-on left, dependency-for right, center purple). **Force** uses the same physics layout as full graph.
+- **Full graph** — all resource types in the merged tree for the selected version (~160 nodes). Use **Fit view** after switching from focused if the camera looks wrong.
+
+**Mutual dependency cycles** (same set as creation order) show an **orange ring** around the node; fill color still follows the category legend.
+
+### Legend colors (GUI mapping)
+
+Node **colors** and the on-graph **legend** group types into coarse Genesys admin areas (Architect, Routing & ACD, Outbound, …). Resolution order per type:
+
+1. `resolveGuiMenuPath()` — `overrides.json` → `guiMenuPaths`, else `src/gui-menu-paths.json`
+2. First menu segment (`Architect > …` → Architect), via `src/dependencyGraphCategories.js`
+3. Terraform type-prefix heuristic, then **Other / unmapped**
+
+**Other / unmapped** affects **legend color only**, not whether a type or edge appears. It is **not** a dependency gap: unmapped GUI paths still show full **Depends on** / **Dependency for** data and correct graph connectivity; those types are drawn with the neutral “Other” swatch until menu coverage or `guiMenuPaths` improves (the same mapping work that fills in **GUI menu path** on resource details).
+
+### Implementation notes
+
+- UI: `src/DependencyGraphDialog.jsx` (lazy `react-force-graph-2d` chunk)
+- Graph build: `src/dependencyGraphData.js`, radial layout `src/dependencyGraphRadialLayout.js`, categories `src/dependencyGraphCategories.js`
+- Routing / SEO: `DIALOG_DEPENDENCY_GRAPH` in `src/appPermalinks.js`, `src/pageSeo.js`, `PUBLIC_SITEMAP_DIALOG_PATHS` in `scripts/lib/site-feature-policy.mjs`, static shells via `scripts/lib/public-route-paths.mjs`
+
 ## Search indexing (GitHub Pages + SPA)
 
 GitHub Pages is static-only. Client-side React routes do not exist as files unless the build creates them.
@@ -206,7 +249,7 @@ GitHub Pages is static-only. Client-side React routes do not exist as files unle
 
 Route lists live in `scripts/lib/public-route-paths.mjs` (shared with `scripts/write-sitemap.mjs`):
 
-- **Sitemap only:** explorer dialogs in `PUBLIC_SITEMAP_DIALOG_PATHS`, resource types from the latest merged dependency tree (minus hidden types), plus external Export Builder / Stagehand URLs
+- **Sitemap only:** explorer dialogs in `PUBLIC_SITEMAP_DIALOG_PATHS` (includes `/dependency-graph`, `/creation-order`, `/release-notes`, `/attribute-index`, `/debugging`), resource types from the latest merged dependency tree (minus hidden types), plus external Export Builder / Stagehand URLs
 - **Static shells (HTTP 200) but not sitemap:** semi-public permalinks from `SITE_FEATURES` (`/env-vars`, `/release-mapping`, `/site-updates`, `/site-updates/YYYY-MM-DD`, `/roles/…`, `/supported-resources`, …) and hidden download permalinks (`/spreadsheet`, `/labfiles`, …), including provider-versioned paths
 - Provider-versioned resource and dialog URLs
 
@@ -342,7 +385,7 @@ node scripts/generate-schema-force-new.mjs --provider=/path/to/genesyscloud --st
 
 ## gui-menu-paths.json
 
-`src/gui-menu-paths.json` is the **slim generated** menu catalog and path index, **bundled with the app** (not served as a static URL under `/gui-menu-paths.json`). The explorer imports it at build time; generators read it from disk. Apply `overrides.json` → `guiMenuPaths` on top for per-type path overrides (same pattern as `tfExportResourceNames`).
+`src/gui-menu-paths.json` is the **slim generated** menu catalog and path index, **bundled with the app** (not served as a static URL under `/gui-menu-paths.json`). The explorer imports it at build time; generators read it from disk. Apply `overrides.json` → `guiMenuPaths` on top for per-type path overrides (same pattern as `tfExportResourceNames`). The **dependency graph** legend uses this same lookup for node colors (see [Dependency graph](#dependency-graph)); improving mappings here reduces **Other / unmapped** in the legend only—not missing dependency edges.
 
 The full mapping catalog (~200 KB) is written to **`.cache-meta/gui-menu-paths-debug.json`** (Actions cache only, not deployed). Use `--stdout` for the full JSON locally.
 
