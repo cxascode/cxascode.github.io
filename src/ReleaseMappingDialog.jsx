@@ -2,12 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import { toReleaseNotesVersion } from "./releaseNotes.js";
 import {
+  PROVIDER_PACKAGE_SWEEP_LABEL,
   RELEASE_MAPPING_DESCRIPTION,
   fetchReleaseMappingManifestIndex,
   fetchReleaseMappingSearchIndex,
   filterReleaseMappingRows,
   normalizeReleaseMappingSearchIndex,
   normalizeReleaseMappingSummaries,
+  providerPackageSweepTooltip,
   releaseVersionsFromMappingManifestIndex,
 } from "./releaseMapping.js";
 
@@ -39,7 +41,16 @@ function JiraCell({ keys }) {
 
 function PackagesCell({ packages, sweep }) {
   if (sweep) {
-    return <span className="gcMuted gcReleaseMapping__sweepLabel">sweep</span>;
+    const tip = providerPackageSweepTooltip(packages?.length);
+    return (
+      <span
+        className="gcMuted gcReleaseMapping__sweepLabel"
+        title={tip}
+        aria-label={tip}
+      >
+        {PROVIDER_PACKAGE_SWEEP_LABEL}
+      </span>
+    );
   }
   if (!packages?.length) return "—";
   return (
@@ -188,7 +199,7 @@ export default function ReleaseMappingDialog({
             <input
               type="search"
               className="gcSearchInput gcOrderDialog__search"
-              placeholder="Version, PR #, Jira, package, or title"
+              placeholder="Version, PR #, Jira, package, 10+ packages, or title"
               value={query}
               onInput={(event) => onQueryChange?.(event.target.value)}
               disabled={loading}

@@ -1558,7 +1558,10 @@ a.gcHeaderNavMenu__item:visited:focus-visible {
 
 .gcReleaseMapping__sweepLabel {
   font-size: 0.8125rem;
-  font-style: italic;
+  font-style: normal;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
 }
 
 .gcReleaseMapping__summaryRow {
