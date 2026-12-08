@@ -4,3 +4,4 @@
 ### What's new
 
 - Adding dependency graph visualization
+- Update DependencyGraphDialog.jsx
