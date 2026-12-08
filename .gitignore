@@ -39,5 +39,8 @@ public/tf-export-block-label-history.json
 .cache/provider-source/
 .cache/lab-package-staging/
 
+# Generated on npm run build / dev from release manifests
+public/release-notes-data/release/provider-changes-over-time.html
+
 # Snyk Security Extension - AI Rules (auto-generated)
 .github/instructions/snyk_rules.instructions.md

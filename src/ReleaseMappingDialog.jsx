@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { toReleaseNotesVersion } from "./releaseNotes.js";
 import {
   PROVIDER_PACKAGE_SWEEP_LABEL,
+  PROVIDER_CHANGES_OVER_TIME_FILENAME,
+  PROVIDER_CHANGES_OVER_TIME_URL,
   RELEASE_MAPPING_DESCRIPTION,
   fetchReleaseMappingManifestIndex,
   fetchReleaseMappingSearchIndex,
@@ -184,6 +186,23 @@ export default function ReleaseMappingDialog({
                 Release map
               </h2>
               <p className="gcOrderDialog__subtitle">{RELEASE_MAPPING_DESCRIPTION}</p>
+              <p className="gcReleaseMapping__reportLink">
+                <a
+                  href={PROVIDER_CHANGES_OVER_TIME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Provider changes over time
+                </a>
+                <span className="gcMuted"> — </span>
+                <a
+                  href={PROVIDER_CHANGES_OVER_TIME_URL}
+                  download={PROVIDER_CHANGES_OVER_TIME_FILENAME}
+                >
+                  Download HTML
+                </a>
+                <span className="gcMuted"> to share offline</span>
+              </p>
             </div>
             <button
               type="button"

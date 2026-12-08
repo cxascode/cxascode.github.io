@@ -4,6 +4,12 @@ import { publicDataUrl } from "./publicDataPaths.js";
 const MAPPING_DATA_DIR = `${RELEASE_NOTES_DATA_PATH}/release`;
 const SEARCH_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "search-index.json");
 const MANIFEST_INDEX_URL = publicDataUrl(MAPPING_DATA_DIR, "index.json");
+export const PROVIDER_CHANGES_OVER_TIME_FILENAME = "cx-as-code-provider-changes-over-time.html";
+
+export const PROVIDER_CHANGES_OVER_TIME_URL = publicDataUrl(
+  MAPPING_DATA_DIR,
+  "provider-changes-over-time.html"
+);
 
 export const PROVIDER_PACKAGE_SWEEP_THRESHOLD = 10;
 

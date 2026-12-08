@@ -31,7 +31,7 @@ Operational reference: what runs in what order, and **what to rerun when a step 
 
 No local npm equivalent — fix and re-run the GitHub workflow.
 
-**Track B — release mapping (`release/`):** `mapping_only` (and full notes when mapping runs) publishes `public/release-notes-data/release/index.json`, per-tag `gra.releaseShipping.v1` manifests, and **`search-index.json`** (`gra.releaseMappingSearch.v1`). Manifest rows include `contributions[].provider_packages` (provider repo `genesyscloud/<slug>/` folders from PR paths) and optional `provider_package_sweep` when a PR touched many packages. Jira keys come from Teamwork Graph Development links only; `jira_key: null` is expected when no link exists. The site **`/release-mapping`** UI reads the search index (`provider_packages` per entry, not Terraform `genesyscloud_*` type names); it does not use `versions/` for this feature.
+**Track B — release mapping (`release/`):** `mapping_only` (and full notes when mapping runs) publishes `public/release-notes-data/release/index.json`, per-tag `gra.releaseShipping.v1` manifests, and **`search-index.json`** (`gra.releaseMappingSearch.v1`). Manifest rows include `contributions[].provider_packages` (provider repo `genesyscloud/<slug>/` folders from PR paths), `provider_packages_summary`, and optional `provider_package_sweep` when a PR touched many packages. Jira keys come from Teamwork Graph Development links only; `jira_key: null` is expected when no link exists. The site **`/release-mapping`** UI reads the search index (`provider_packages` per entry, not Terraform `genesyscloud_*` type names); it does not use `versions/` for this feature. **`provider-changes-over-time.html`** is **generated on the website build** (`npm run generate-provider-changes-over-time`) from the committed manifests; the Release map dialog links to it. The file is **self-contained** (embedded chart data, no CDN) and can be **downloaded** from the report or Release map for offline sharing.
 
 | If this failed… | Do this |
 |-----------------|---------|
@@ -75,7 +75,7 @@ Run downstream steps only after upstream steps succeed.
 13. generate-supported-resources-spreadsheet.mjs --incremental
 14. generate-lab-package.mjs --incremental
 15. generate-site-updates.mjs                               (push events only)
-16. npm run build                                         (re-runs 11, verify search-index, sitemap, verify, Vite)
+16. npm run build                                         (re-runs 11, verify search-index, generate provider-changes chart, sitemap, verify, Vite)
 17. verify-tf-export-env-vars + verify-release-mapping-search-index + verify-overrides-advisory   (post-build gate)
 ```
 
