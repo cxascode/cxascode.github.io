@@ -19,7 +19,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1840",
         "title": "Feature/fix contentchnunking",
         "merged_at": "2025-08-21T11:34:15Z"
-      }
+      },
+      "provider_packages": [
+        "integration_action"
+      ]
     },
     {
       "jira_key": null,
@@ -28,7 +31,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1841",
         "title": "Guide fix",
         "merged_at": "2025-08-27T10:17:13Z"
-      }
+      },
+      "provider_packages": [
+        "guide",
+        "guide_version"
+      ]
     },
     {
       "jira_key": null,
@@ -37,7 +44,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1842",
         "title": "Bump github.com/zclconf/go-cty from 1.16.3 to 1.16.4",
         "merged_at": "2025-08-26T10:27:18Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -46,7 +54,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1848",
         "title": "Bump github.com/aws/aws-sdk-go-v2 from 1.38.0 to 1.38.1",
         "merged_at": "2025-08-25T11:01:01Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -55,7 +64,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1849",
         "title": "Bump github.com/aws/aws-sdk-go-v2/config from 1.31.0 to 1.31.2",
         "merged_at": "2025-08-26T10:45:07Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -64,7 +74,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1850",
         "title": "Bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.83.0 to 1.87.1",
         "merged_at": "2025-08-27T12:44:43Z"
-      }
+      },
+      "provider_packages": []
     }
   ],
   "unlinked_dev_commits": [
@@ -77,7 +88,28 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "ef3d3c0457ee64cfe09ff2bc0563b3634d580f4d"
+  "dev_head_sha": "ef3d3c0457ee64cfe09ff2bc0563b3634d580f4d",
+  "provider_packages_summary": [
+    "guide",
+    "guide_version",
+    "integration_action"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.68.4",
+    "package_count": 128,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

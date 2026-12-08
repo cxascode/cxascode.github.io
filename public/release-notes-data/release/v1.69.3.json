@@ -20,7 +20,24 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "da8c3a35fece278d959d5a81c0bf5e686e71c10f"
+  "dev_head_sha": "da8c3a35fece278d959d5a81c0bf5e686e71c10f",
+  "provider_packages_summary": [],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.69.3",
+    "package_count": 128,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

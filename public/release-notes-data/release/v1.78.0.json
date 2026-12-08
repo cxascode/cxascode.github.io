@@ -19,7 +19,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2137",
         "title": "Created Resource Organization Greeting",
         "merged_at": "2026-03-17T09:14:23Z"
-      }
+      },
+      "provider_packages": [
+        "greeting"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1611",
@@ -28,7 +31,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2190",
         "title": "DEVTOOLING-1611 - replace_with_datasource now works without \"::\"",
         "merged_at": "2026-04-09T09:42:25Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -37,7 +41,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2205",
         "title": "bump github.com/aws/aws-sdk-go-v2/config from 1.32.10 to 1.32.12",
         "merged_at": "2026-03-17T09:13:25Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -46,7 +51,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2206",
         "title": "bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.97.0 to 1.97.1",
         "merged_at": "2026-03-17T09:12:42Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -55,7 +61,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2207",
         "title": "bump github.com/shirou/gopsutil/v4 from 4.26.1 to 4.26.2",
         "merged_at": "2026-03-17T09:12:53Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -64,7 +71,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2208",
         "title": "bump github.com/aws/aws-sdk-go-v2 from 1.41.3 to 1.41.4",
         "merged_at": "2026-03-17T09:12:05Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": "DEVTOOLING-1610",
@@ -73,7 +81,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2209",
         "title": "fixed, flow version not picked up corectly",
         "merged_at": "2026-04-09T09:16:58Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow"
+      ]
     },
     {
       "jira_key": "SQUONK-867",
@@ -82,7 +93,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2215",
         "title": "SQUONK-867: Code changes for deployments and configurations",
         "merged_at": "2026-03-23T11:47:20Z"
-      }
+      },
+      "provider_packages": [
+        "webdeployments_configuration",
+        "webdeployments_deployment"
+      ]
     },
     {
       "jira_key": null,
@@ -91,7 +106,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2219",
         "title": "[NO-JIRA] version fix for greeting resource (updated to v179)",
         "merged_at": "2026-03-26T14:10:19Z"
-      }
+      },
+      "provider_packages": [
+        "greeting"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1511",
@@ -100,7 +118,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2221",
         "title": "genesyscloud_outbound_contact_list apply error",
         "merged_at": "2026-03-30T10:58:38Z"
-      }
+      },
+      "provider_packages": [
+        "outbound_contact_list"
+      ]
     },
     {
       "jira_key": "MRMO-240",
@@ -109,7 +130,25 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2223",
         "title": "[MRMO-240] Added new fields to ResourceExporter to support replication of singleton resources in MRMO",
         "merged_at": "2026-04-09T10:37:00Z"
-      }
+      },
+      "provider_packages": [
+        "conversations_messaging_supportedcontent_default",
+        "conversations_settings",
+        "greeting",
+        "idp_adfs",
+        "idp_generic",
+        "idp_gsuite",
+        "idp_okta",
+        "idp_onelogin",
+        "idp_ping",
+        "idp_salesforce",
+        "organization_authentication_settings",
+        "outbound_settings",
+        "outbound_wrapupcode_mappings",
+        "routing_settings",
+        "routing_utilization"
+      ],
+      "provider_package_sweep": true
     },
     {
       "jira_key": "DEVTOOLING-1510",
@@ -118,7 +157,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2224",
         "title": "large data buffer issue fixed",
         "merged_at": "2026-04-07T10:55:15Z"
-      }
+      },
+      "provider_packages": [
+        "greeting",
+        "telephony_providers_edges_site"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1612",
@@ -127,7 +170,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2225",
         "title": "Devtooling 1612",
         "merged_at": "2026-03-30T06:43:03Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -136,7 +180,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2231",
         "title": "Fix/add extra exporter references for the genesyscloud_webdeployment_configuration resource type",
         "merged_at": "2026-04-10T14:21:18Z"
-      }
+      },
+      "provider_packages": [
+        "webdeployments_configuration"
+      ]
     },
     {
       "jira_key": null,
@@ -145,7 +192,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2233",
         "title": "Fixes exporter output bug when outputting both data and resources using the split by resource option",
         "merged_at": "2026-04-10T14:21:03Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -154,7 +202,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2236",
         "title": "fix: echo back trunk base fields from API on edge group update to avoid modification error",
         "merged_at": "2026-04-09T09:40:08Z"
-      }
+      },
+      "provider_packages": [
+        "telephony_providers_edges_edge_group"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1614",
@@ -163,7 +214,11 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2238",
         "title": "DEVTOOLING-1614: preserve mask_p_i_i false for summary settings",
         "merged_at": "2026-04-09T09:42:45Z"
-      }
+      },
+      "provider_packages": [
+        "ai_studio_summary_setting",
+        "integration_credential"
+      ]
     },
     {
       "jira_key": null,
@@ -172,7 +227,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2249",
         "title": "NO-JIRA Fix: User-defined exclude_attributes silently ignored during dependency resolution exports",
         "merged_at": "2026-04-10T14:20:36Z"
-      }
+      },
+      "provider_packages": []
     },
     {
       "jira_key": null,
@@ -181,7 +237,47 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2250",
         "title": "Feature/add annotations 1",
         "merged_at": "2026-03-31T09:53:23Z"
-      }
+      },
+      "provider_packages": [
+        "idp_adfs",
+        "idp_generic",
+        "idp_gsuite",
+        "idp_okta",
+        "idp_onelogin",
+        "idp_ping",
+        "idp_salesforce",
+        "integration",
+        "journey_view_schedule",
+        "journey_views",
+        "oauth_client",
+        "organization_presence_definition",
+        "outbound_callabletimeset",
+        "outbound_callanalysisresponseset",
+        "outbound_campaign",
+        "outbound_campaignrule",
+        "outbound_contact_list_contact",
+        "outbound_contactlistfilter",
+        "outbound_dnclist",
+        "outbound_filespecificationtemplate",
+        "outbound_ruleset",
+        "outbound_sequence",
+        "outbound_settings",
+        "outbound_wrapupcode_mappings",
+        "routing_language",
+        "routing_skill",
+        "routing_skill_group",
+        "team",
+        "telephony_providers_edges_did",
+        "telephony_providers_edges_did_pool",
+        "telephony_providers_edges_edge_group",
+        "telephony_providers_edges_linebasesettings",
+        "telephony_providers_edges_phone",
+        "telephony_providers_edges_site",
+        "telephony_providers_edges_site_outbound_route",
+        "telephony_providers_edges_trunk",
+        "telephony_providers_edges_trunkbasesettings"
+      ],
+      "provider_package_sweep": true
     },
     {
       "jira_key": null,
@@ -190,7 +286,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2256",
         "title": "fix: resolve intermittent timeout detection race in SDK client pool preFill and AddClientsToPool",
         "merged_at": "2026-04-06T11:55:14Z"
-      }
+      },
+      "provider_packages": [
+        "organization_presence_definition"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1645",
@@ -199,7 +298,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2257",
         "title": "Bug/devtooling 1645",
         "merged_at": "2026-04-07T10:55:25Z"
-      }
+      },
+      "provider_packages": [
+        "conversations_messaging_integrations_open"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1555",
@@ -208,7 +310,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2259",
         "title": "fix: sort sub_type_settings by media_type to prevent phantom diffs in routing queue",
         "merged_at": "2026-04-06T13:58:55Z"
-      }
+      },
+      "provider_packages": [
+        "routing_queue"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1446",
@@ -217,7 +322,18 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2262",
         "title": "DEVTOOLING-1446: Fix acceptance tests",
         "merged_at": "2026-04-13T07:20:03Z"
-      }
+      },
+      "provider_packages": [
+        "conversations_messaging_integrations_apple",
+        "integration",
+        "location",
+        "outbound_campaignrule",
+        "outbound_dnclist",
+        "routing_email_domain",
+        "routing_email_route",
+        "task_management_worktype",
+        "webdeployments_configuration"
+      ]
     },
     {
       "jira_key": "DEVTOOLING-1234",
@@ -226,7 +342,10 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2263",
         "title": "Fix/devtooling 1234",
         "merged_at": "2026-04-10T13:30:50Z"
-      }
+      },
+      "provider_packages": [
+        "integration_action"
+      ]
     },
     {
       "jira_key": null,
@@ -235,7 +354,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2270",
         "title": "fixed exclude attribute export error",
         "merged_at": "2026-04-13T09:22:32Z"
-      }
+      },
+      "provider_packages": []
     }
   ],
   "unlinked_dev_commits": [
@@ -262,7 +382,46 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "8dc819135eca8b2ddaf4bfb1db27658675d362d6"
+  "dev_head_sha": "8dc819135eca8b2ddaf4bfb1db27658675d362d6",
+  "provider_packages_summary": [
+    "ai_studio_summary_setting",
+    "architect_flow",
+    "conversations_messaging_integrations_apple",
+    "conversations_messaging_integrations_open",
+    "greeting",
+    "integration",
+    "integration_action",
+    "integration_credential",
+    "location",
+    "organization_presence_definition",
+    "outbound_campaignrule",
+    "outbound_contact_list",
+    "outbound_dnclist",
+    "routing_email_domain",
+    "routing_email_route",
+    "routing_queue",
+    "task_management_worktype",
+    "telephony_providers_edges_edge_group",
+    "telephony_providers_edges_site",
+    "webdeployments_configuration",
+    "webdeployments_deployment"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.78.0",
+    "package_count": 135,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

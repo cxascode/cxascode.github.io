@@ -63,7 +63,7 @@ const DIALOG_SEO = {
   [DIALOG_RELEASE_MAPPING]: {
     title: "Release map — CX as Code Explorer",
     description:
-      "Genesys Cloud Terraform provider releases, merged dev pull requests, and Jira issues linked in Atlassian.",
+      "Genesys Cloud Terraform provider releases, merged dev pull requests, linked Jira issues, and provider package folders touched per PR.",
   },
   [DIALOG_DEBUGGING]: {
     title: "Debugging — CX as Code Explorer",
@@ -235,7 +235,7 @@ function buildCreationOrderTitle(filter, version) {
 function buildReleaseMappingDescription(filter) {
   const trimmed = (filter || "").trim();
   if (trimmed) {
-    return `Release map results for "${trimmed}" — provider releases, pull requests, and linked Jira issues.`;
+    return `Release map results for "${trimmed}" — match by provider version, pull request, Jira key, provider package slug, or PR title.`;
   }
   return DIALOG_SEO[DIALOG_RELEASE_MAPPING].description;
 }

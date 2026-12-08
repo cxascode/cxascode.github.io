@@ -19,7 +19,8 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/2174",
         "title": "fix NPE",
         "merged_at": "2026-02-25T16:02:44Z"
-      }
+      },
+      "provider_packages": []
     }
   ],
   "unlinked_dev_commits": [
@@ -29,7 +30,24 @@
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "d3f8f04f74cc3e5ee6c9fc4139e406c6cef43bdb"
+  "dev_head_sha": "d3f8f04f74cc3e5ee6c9fc4139e406c6cef43bdb",
+  "provider_packages_summary": [],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.76.2",
+    "package_count": 134,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }

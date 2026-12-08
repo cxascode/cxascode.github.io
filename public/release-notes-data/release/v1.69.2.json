@@ -19,14 +19,36 @@
         "url": "https://github.com/MyPureCloud/terraform-provider-genesyscloud/pull/1926",
         "title": "Feature/devtooling 1399",
         "merged_at": "2025-09-26T18:53:50Z"
-      }
+      },
+      "provider_packages": [
+        "architect_flow"
+      ]
     }
   ],
   "unlinked_dev_commits": [],
   "evidence": {
     "release_boundary": "github_compare_main_tags_plus_commits_pulls",
     "constituent_prs": "github_compare_dev_heads_plus_commits_pulls",
-    "jira": "atlassian_teamwork_graph_development_panel"
+    "jira": "atlassian_teamwork_graph_development_panel",
+    "provider_packages": "github_pull_files_touch_registrar_packages_from_subfolder_paths"
   },
-  "dev_head_sha": "5d6546d5e25356f747072ce9b720ccf4e924eae0"
+  "dev_head_sha": "5d6546d5e25356f747072ce9b720ccf4e924eae0",
+  "provider_packages_summary": [
+    "architect_flow"
+  ],
+  "provider_packages_meta": {
+    "catalog_tag": "v1.69.2",
+    "package_count": 128,
+    "sweep_threshold": 10,
+    "excluded_packages": [
+      "bcp_tf_exporter",
+      "consistency_checker",
+      "mrmo",
+      "provider",
+      "provider_registrar",
+      "resource_exporter",
+      "tfexporter",
+      "util"
+    ]
+  }
 }
