@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/generate-provider-changes-over-time.mjs && vite",
     "bootstrap-local-dev": "node scripts/bootstrap-local-dev.mjs",
     "download-provider-versions": "scripts/download-provider-versions.sh",
     "generate-spreadsheet-template": "node scripts/generate-spreadsheet-template.mjs",
@@ -27,7 +27,8 @@
     "generate-site-updates": "node scripts/generate-site-updates.mjs",
     "generate-release-mapping-search-index": "node scripts/generate-release-mapping-search-index.mjs",
     "verify-release-mapping-search-index": "node scripts/verify-release-mapping-search-index.mjs",
-    "build": "node scripts/build-dependency-trees.mjs && node scripts/verify-release-mapping-search-index.mjs && node scripts/write-sitemap.mjs && node scripts/verify-overrides-advisory.mjs && vite build",
+    "generate-provider-changes-over-time": "node scripts/generate-provider-changes-over-time.mjs",
+    "build": "node scripts/build-dependency-trees.mjs && node scripts/verify-release-mapping-search-index.mjs && node scripts/generate-provider-changes-over-time.mjs && node scripts/write-sitemap.mjs && node scripts/verify-overrides-advisory.mjs && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
