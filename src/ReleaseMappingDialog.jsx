@@ -301,11 +301,10 @@ export default function ReleaseMappingDialog({
                 <thead>
                   <tr>
                     <th scope="col">Release</th>
-                    <th scope="col">Pull request</th>
-                    <th scope="col">Packages</th>
-                    <th scope="col">Jira</th>
+                    <th scope="col">PR</th>
                     <th scope="col">Title</th>
-                    <th scope="col">Merged</th>
+                    <th scope="col">Jira</th>
+                    <th scope="col">Package</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -329,17 +328,16 @@ export default function ReleaseMappingDialog({
                           `#${row.pr}`
                         )}
                       </td>
+                      <td>{row.title || "—"}</td>
+                      <td>
+                        <JiraCell keys={row.jira_keys} />
+                      </td>
                       <td>
                         <PackagesCell
                           packages={row.provider_packages}
                           sweep={row.provider_package_sweep}
                         />
                       </td>
-                      <td>
-                        <JiraCell keys={row.jira_keys} />
-                      </td>
-                      <td>{row.title || "—"}</td>
-                      <td className="gcReleaseMapping__merged">{formatMergedAt(row.merged_at)}</td>
                     </tr>
                   ))}
                 </tbody>
