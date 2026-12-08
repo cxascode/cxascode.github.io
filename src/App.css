@@ -1521,15 +1521,6 @@ a.gcHeaderNavMenu__item:visited:focus-visible {
   margin-left: auto;
 }
 
-.gcReleaseMapping__reportLink {
-  margin: 0.35rem 0 0;
-  font-size: 0.875rem;
-}
-
-.gcReleaseMapping__reportLink a {
-  font-weight: 500;
-}
-
 .gcReleaseMapping__table {
   width: 100%;
   border-collapse: collapse;
