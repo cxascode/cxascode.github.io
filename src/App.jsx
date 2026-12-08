@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import PageTitle from "./PageTitle.jsx";
 import DependencyNote from "./DependencyNote.jsx";
 import OrderOfOperationsDialog from "./OrderOfOperationsDialog.jsx";
+import DependencyGraphDialog from "./DependencyGraphDialog.jsx";
+import { GRAPH_SCOPE_FOCUS, GRAPH_SCOPE_FULL } from "./dependencyGraphData.js";
 import ProviderEnvVarsDialog from "./ProviderEnvVarsDialog.jsx";
 import ReleaseMappingDialog from "./ReleaseMappingDialog.jsx";
 import AttributeIndexDialog from "./AttributeIndexDialog.jsx";
@@ -66,6 +68,7 @@ import {
 import {
   DIALOG_ATTRIBUTE_INDEX,
   DIALOG_CREATION_ORDER,
+  DIALOG_DEPENDENCY_GRAPH,
   DIALOG_DEBUGGING,
   DIALOG_ENV_VARS,
   DIALOG_RELEASE_NOTES,
@@ -75,6 +78,7 @@ import {
   migrateLegacySiteUpdatesEntryUrl,
   readAttributeIndexFilterFromLocation,
   readCreationOrderFilterFromLocation,
+  readDependencyGraphFilterFromLocation,
   readDialogFilterFromLocation,
   readDialogFromLocation,
   readReleaseMappingReleaseFromLocation,
@@ -92,6 +96,7 @@ import {
   readVersionFromLocation,
   replaceAttributeIndexInUrl,
   replaceCreationOrderInUrl,
+  replaceDependencyGraphInUrl,
   replaceDialogInUrl,
   replaceReleaseMappingInUrl,
   replaceSiteUpdatesInUrl,
@@ -872,6 +877,11 @@ export default function App() {
           readCreationOrderFilterFromLocation(),
           readVersionFromLocation() || "latest"
         );
+      } else if (dialog === DIALOG_DEPENDENCY_GRAPH) {
+        replaceDependencyGraphInUrl(
+          readDependencyGraphFilterFromLocation(),
+          readVersionFromLocation() || "latest"
+        );
       } else {
         replaceDialogInUrl(dialog, activeType, selectedVersion);
       }
@@ -979,6 +989,7 @@ export default function App() {
   const [envVarsDialogOpen, setEnvVarsDialogOpen] = useState(false);
   const [releaseMappingDialogOpen, setReleaseMappingDialogOpen] = useState(false);
   const [debuggingDialogOpen, setDebuggingDialogOpen] = useState(false);
+  const [dependencyGraphDialogOpen, setDependencyGraphDialogOpen] = useState(false);
   const spreadsheetPermalinkRef = useRef("");
   const supportedResourcesPermalinkRef = useRef("");
   const labFilesPermalinkRef = useRef("");
@@ -989,6 +1000,12 @@ export default function App() {
   );
   const [creationOrderQuery, setCreationOrderQuery] = useState(() =>
     readCreationOrderFilterFromLocation()
+  );
+  const [dependencyGraphQuery, setDependencyGraphQuery] = useState(() =>
+    readDependencyGraphFilterFromLocation()
+  );
+  const [dependencyGraphScope, setDependencyGraphScope] = useState(() =>
+    readDependencyGraphFilterFromLocation().trim() ? GRAPH_SCOPE_FOCUS : GRAPH_SCOPE_FULL
   );
   const [releaseMappingQuery, setReleaseMappingQuery] = useState(() =>
     readDialogFilterFromLocation()
@@ -1013,6 +1030,12 @@ export default function App() {
 
   const syncCreationOrderFromUrl = useCallback(() => {
     setCreationOrderQuery(readCreationOrderFilterFromLocation());
+  }, []);
+
+  const syncDependencyGraphFromUrl = useCallback(() => {
+    const filter = readDependencyGraphFilterFromLocation();
+    setDependencyGraphQuery(filter);
+    setDependencyGraphScope(filter.trim() ? GRAPH_SCOPE_FOCUS : GRAPH_SCOPE_FULL);
   }, []);
 
   const syncReleaseMappingFromUrl = useCallback(() => {
@@ -1064,11 +1087,16 @@ export default function App() {
     setEnvVarsDialogOpen(dialogId === DIALOG_ENV_VARS);
     setReleaseMappingDialogOpen(dialogId === DIALOG_RELEASE_MAPPING);
     setDebuggingDialogOpen(dialogId === DIALOG_DEBUGGING);
+    setDependencyGraphDialogOpen(dialogId === DIALOG_DEPENDENCY_GRAPH);
     if (dialogId === DIALOG_ATTRIBUTE_INDEX) {
       setAttributeIndexQuery("");
     }
     if (dialogId === DIALOG_CREATION_ORDER) {
       setCreationOrderQuery("");
+    }
+    if (dialogId === DIALOG_DEPENDENCY_GRAPH) {
+      setDependencyGraphQuery("");
+      setDependencyGraphScope(GRAPH_SCOPE_FULL);
     }
     if (dialogId === DIALOG_RELEASE_MAPPING) {
       setReleaseMappingQuery("");
@@ -1093,6 +1121,34 @@ export default function App() {
   const handleCreationOrderQueryChange = useCallback((nextQuery) => {
     setCreationOrderQuery(nextQuery);
     replaceCreationOrderInUrl(nextQuery, selectedVersionRef.current);
+  }, []);
+
+  const handleDependencyGraphQueryChange = useCallback((nextQuery) => {
+    const normalized = (nextQuery || "").trim();
+    setDependencyGraphQuery(normalized);
+    setDependencyGraphScope(normalized ? GRAPH_SCOPE_FOCUS : GRAPH_SCOPE_FULL);
+    replaceDependencyGraphInUrl(normalized, selectedVersionRef.current);
+  }, []);
+
+  const handleDependencyGraphScopeChange = useCallback((nextScope) => {
+    setDependencyGraphScope(nextScope);
+  }, []);
+
+  const openDependencyGraphForActiveType = useCallback((resourceType) => {
+    const normalized = (resourceType || "").trim();
+    if (!normalized) return;
+
+    setOrderDialogOpen(false);
+    setReleaseNotesDialogOpen(false);
+    setSiteUpdatesDialogOpen(false);
+    setAttributeIndexDialogOpen(false);
+    setEnvVarsDialogOpen(false);
+    setReleaseMappingDialogOpen(false);
+    setDebuggingDialogOpen(false);
+    setDependencyGraphDialogOpen(true);
+    setDependencyGraphQuery(normalized);
+    setDependencyGraphScope(GRAPH_SCOPE_FOCUS);
+    replaceDependencyGraphInUrl(normalized, selectedVersionRef.current);
   }, []);
 
   const handleReleaseMappingQueryChange = useCallback((nextQuery) => {
@@ -1147,8 +1203,11 @@ export default function App() {
       setEnvVarsDialogOpen(false);
       setReleaseMappingDialogOpen(false);
       setDebuggingDialogOpen(false);
+      setDependencyGraphDialogOpen(false);
       setAttributeIndexQuery("");
       setCreationOrderQuery("");
+      setDependencyGraphQuery("");
+      setDependencyGraphScope(GRAPH_SCOPE_FULL);
       setReleaseMappingQuery("");
       setReleaseMappingReleaseFilter("all");
       setSiteUpdatesEntry("latest");
@@ -1177,7 +1236,10 @@ export default function App() {
     const dialog = readDialogFromLocation();
     if (!dialog) return;
 
-    if (dialog === DIALOG_CREATION_ORDER && (showDependencyLoading || !raw || error)) {
+    if (
+      (dialog === DIALOG_CREATION_ORDER || dialog === DIALOG_DEPENDENCY_GRAPH) &&
+      (showDependencyLoading || !raw || error)
+    ) {
       return;
     }
 
@@ -1188,11 +1250,15 @@ export default function App() {
     setEnvVarsDialogOpen(dialog === DIALOG_ENV_VARS);
     setReleaseMappingDialogOpen(dialog === DIALOG_RELEASE_MAPPING);
     setDebuggingDialogOpen(dialog === DIALOG_DEBUGGING);
+    setDependencyGraphDialogOpen(dialog === DIALOG_DEPENDENCY_GRAPH);
     if (dialog === DIALOG_ATTRIBUTE_INDEX) {
       syncAttributeIndexFromUrl();
     }
     if (dialog === DIALOG_CREATION_ORDER) {
       syncCreationOrderFromUrl();
+    }
+    if (dialog === DIALOG_DEPENDENCY_GRAPH) {
+      syncDependencyGraphFromUrl();
     }
     if (dialog === DIALOG_RELEASE_MAPPING) {
       syncReleaseMappingFromUrl();
@@ -1206,6 +1272,7 @@ export default function App() {
     error,
     syncAttributeIndexFromUrl,
     syncCreationOrderFromUrl,
+    syncDependencyGraphFromUrl,
     syncReleaseMappingFromUrl,
     syncSiteUpdatesFromUrl,
   ]);
@@ -1378,8 +1445,10 @@ export default function App() {
       setEnvVarsDialogOpen(dialog === DIALOG_ENV_VARS);
       setReleaseMappingDialogOpen(dialog === DIALOG_RELEASE_MAPPING);
       setDebuggingDialogOpen(dialog === DIALOG_DEBUGGING);
+      setDependencyGraphDialogOpen(dialog === DIALOG_DEPENDENCY_GRAPH);
       syncAttributeIndexFromUrl();
       syncCreationOrderFromUrl();
+      syncDependencyGraphFromUrl();
       syncReleaseMappingFromUrl();
       syncSiteUpdatesFromUrl();
 
@@ -1419,6 +1488,7 @@ export default function App() {
     handleRoleDownloadPermalink,
     syncAttributeIndexFromUrl,
     syncCreationOrderFromUrl,
+    syncDependencyGraphFromUrl,
     syncReleaseMappingFromUrl,
     syncSiteUpdatesFromUrl,
   ]);
@@ -1431,12 +1501,14 @@ export default function App() {
         releaseNotesOpen: releaseNotesDialogOpen,
         siteUpdatesOpen: siteUpdatesDialogOpen,
         creationOrderOpen: orderDialogOpen,
+        dependencyGraphOpen: dependencyGraphDialogOpen,
         attributeIndexOpen: attributeIndexDialogOpen,
         envVarsOpen: envVarsDialogOpen,
         releaseMappingOpen: releaseMappingDialogOpen,
         debuggingOpen: debuggingDialogOpen,
         attributeIndexFilter: attributeIndexQuery,
         creationOrderFilter: creationOrderQuery,
+        dependencyGraphFilter: dependencyGraphQuery,
         releaseMappingFilter: releaseMappingQuery,
         siteUpdatesEntry,
       })
@@ -1447,12 +1519,14 @@ export default function App() {
     releaseNotesDialogOpen,
     siteUpdatesDialogOpen,
     orderDialogOpen,
+    dependencyGraphDialogOpen,
     attributeIndexDialogOpen,
     envVarsDialogOpen,
     releaseMappingDialogOpen,
     debuggingDialogOpen,
     attributeIndexQuery,
     creationOrderQuery,
+    dependencyGraphQuery,
     releaseMappingQuery,
     siteUpdatesEntry,
   ]);
@@ -1706,6 +1780,13 @@ export default function App() {
                   title: "Suggested creation order of CX as Code resources",
                   disabled: referenceNavDisabled,
                   onClick: () => openDialog(DIALOG_CREATION_ORDER),
+                },
+                {
+                  id: DIALOG_DEPENDENCY_GRAPH,
+                  label: "Dependency graph",
+                  title: "Interactive depends-on and dependency-for graph",
+                  disabled: referenceNavDisabled,
+                  onClick: () => openDialog(DIALOG_DEPENDENCY_GRAPH),
                 },
                 {
                   id: DIALOG_DEBUGGING,
@@ -2133,8 +2214,20 @@ export default function App() {
             <div className="gcDetailsGrid">
               <div className="gcPanel">
                 <div className="gcPanel__header">
-                  <div className="gcPanel__title">Depends on</div>
-                  <gux-badge>{dependsOn.length}</gux-badge>
+                  <div className="gcPanel__headerStart">
+                    <div className="gcPanel__title">Depends on</div>
+                    <gux-badge>{dependsOn.length}</gux-badge>
+                  </div>
+                  {activeType ? (
+                    <button
+                      type="button"
+                      className="gcHeaderLink"
+                      title={`Open dependency graph for ${activeType}`}
+                      onClick={() => openDependencyGraphForActiveType(activeType)}
+                    >
+                      Graph
+                    </button>
+                  ) : null}
                 </div>
                 <div className="gcPanel__body">
                   {activeType ? (
@@ -2151,8 +2244,20 @@ export default function App() {
 
               <div className="gcPanel">
                 <div className="gcPanel__header">
-                  <div className="gcPanel__title">Dependency for</div>
-                  <gux-badge>{dependencyFor.length}</gux-badge>
+                  <div className="gcPanel__headerStart">
+                    <div className="gcPanel__title">Dependency for</div>
+                    <gux-badge>{dependencyFor.length}</gux-badge>
+                  </div>
+                  {activeType ? (
+                    <button
+                      type="button"
+                      className="gcHeaderLink"
+                      title={`Open dependency graph for ${activeType}`}
+                      onClick={() => openDependencyGraphForActiveType(activeType)}
+                    >
+                      Graph
+                    </button>
+                  ) : null}
                 </div>
                 <div className="gcPanel__body">
                   {activeType ? (
@@ -2327,6 +2432,32 @@ export default function App() {
         onSelectType={(type) => {
           setSelectedType(type);
           setCreationOrderQuery("");
+          setQuery("");
+          setDivisionFilter(DIVISION_FILTER_ALL);
+        }}
+      />
+
+      <DependencyGraphDialog
+        open={dependencyGraphDialogOpen}
+        onClose={closeDialogs}
+        depsMap={depsMap}
+        reverseMap={reverseMap}
+        hiddenTypes={hiddenTypes}
+        overrides={overrides}
+        centerType={dependencyGraphQuery}
+        onCenterTypeChange={handleDependencyGraphQueryChange}
+        graphScope={dependencyGraphScope}
+        onGraphScopeChange={handleDependencyGraphScopeChange}
+        selectedVersion={selectedVersion}
+        onVersionChange={setSelectedVersion}
+        availableVersions={availableVersions}
+        newestListedRelease={newestListedRelease}
+        loadingIndex={loadingIndex}
+        loadingData={loadingData}
+        onSelectType={(type) => {
+          setSelectedType(type);
+          setDependencyGraphQuery("");
+          setDependencyGraphScope(GRAPH_SCOPE_FULL);
           setQuery("");
           setDivisionFilter(DIVISION_FILTER_ALL);
         }}

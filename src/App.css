@@ -1433,6 +1433,91 @@ a.gcHeaderNavMenu__item:visited:focus-visible {
   margin-left: 0;
 }
 
+.gcOrderDialog--dependencyGraph:modal {
+  width: min(1080px, calc(100% - 32px));
+}
+
+.gcOrderDialog__toolbar--dependencyGraph {
+  align-items: center;
+  gap: 12px;
+}
+
+.gcOrderDialog__toolbar--dependencyGraph .gcOrderDialog__toolbarActions {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.gcOrderDialog__body--dependencyGraph {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 0;
+}
+
+.gcDependencyGraph__host {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: min(52vh, 520px);
+  border: 1px solid var(--gc-border2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafb;
+  position: relative;
+}
+
+.gcDependencyGraph__host > canvas {
+  display: block;
+}
+
+.gcDependencyGraph__legend {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  max-width: min(420px, calc(100% - 20px));
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--gc-border2);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(31, 45, 61, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--gc-text);
+  pointer-events: none;
+}
+
+.gcDependencyGraph__legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.gcDependencyGraph__legendSwatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.gcDependencyGraph__legendCount {
+  color: var(--gc-subtle);
+}
+
+.gcOrderDialog__toolbar--dependencyGraph {
+  flex-wrap: wrap;
+}
+
+.gcDependencyGraph__loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: inherit;
+}
+
 .gcOrderDialog__toolbar--attributeIndex .gcSegmentedControl--text,
 .gcOrderDialog__toolbar--releaseNotes .gcSegmentedControl--text {
   flex: 0 0 auto;

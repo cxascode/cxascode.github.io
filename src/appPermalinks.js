@@ -5,6 +5,7 @@ const BASE = import.meta.env?.BASE_URL || "/";
 export const DIALOG_RELEASE_NOTES = "release-notes";
 export const DIALOG_SITE_UPDATES = "site-updates";
 export const DIALOG_CREATION_ORDER = "creation-order";
+export const DIALOG_DEPENDENCY_GRAPH = "dependency-graph";
 export const DIALOG_ATTRIBUTE_INDEX = "attribute-index";
 export const DIALOG_ENV_VARS = "env-vars";
 export const DIALOG_RELEASE_MAPPING = "release-mapping";
@@ -38,6 +39,7 @@ const DIALOG_PATH_SEGMENT = {
   [DIALOG_RELEASE_NOTES]: "release-notes",
   [DIALOG_SITE_UPDATES]: "site-updates",
   [DIALOG_CREATION_ORDER]: "creation-order",
+  [DIALOG_DEPENDENCY_GRAPH]: "dependency-graph",
   [DIALOG_ATTRIBUTE_INDEX]: "attribute-index",
   [DIALOG_ENV_VARS]: "env-vars",
   [DIALOG_RELEASE_MAPPING]: "release-mapping",
@@ -202,6 +204,12 @@ export function attributeIndexLocation(filter = "", version = "latest") {
 
 export function creationOrderLocation(filter = "", version = "latest") {
   const url = new URL(dialogPathname(DIALOG_CREATION_ORDER, version), "http://local");
+  setDialogFilterOnUrl(url, filter);
+  return `${url.pathname}${url.search}`;
+}
+
+export function dependencyGraphLocation(filter = "", version = "latest") {
+  const url = new URL(dialogPathname(DIALOG_DEPENDENCY_GRAPH, version), "http://local");
   setDialogFilterOnUrl(url, filter);
   return `${url.pathname}${url.search}`;
 }
@@ -430,6 +438,10 @@ export function readCreationOrderFilterFromLocation() {
   return readDialogFilterFromLocation();
 }
 
+export function readDependencyGraphFilterFromLocation() {
+  return readDialogFilterFromLocation();
+}
+
 export function readAttributeIndexFilterFromLocation() {
   try {
     const fromQuery = readDialogFilterFromLocation();
@@ -550,6 +562,18 @@ export function replaceCreationOrderInUrl(filter = "", version = "latest") {
   }
 }
 
+export function replaceDependencyGraphInUrl(filter = "", version = "latest") {
+  try {
+    const url = new URL(window.location.href);
+    stripLegacyQueryParams(url);
+    url.pathname = dialogPathname(DIALOG_DEPENDENCY_GRAPH, version);
+    setDialogFilterOnUrl(url, filter);
+    replaceIfChanged(url);
+  } catch {
+    /* ignore invalid URLs */
+  }
+}
+
 export const RELEASE_MAPPING_RELEASE_QUERY_KEY = "release";
 
 export function readReleaseMappingReleaseFromLocation() {
@@ -617,6 +641,7 @@ export function buildDialogPermalink(dialogId, version = "latest") {
     if (
       dialogId !== DIALOG_ATTRIBUTE_INDEX &&
       dialogId !== DIALOG_CREATION_ORDER &&
+      dialogId !== DIALOG_DEPENDENCY_GRAPH &&
       dialogId !== DIALOG_RELEASE_MAPPING
     ) {
       url.searchParams.delete(DIALOG_FILTER_QUERY_KEY);
@@ -642,6 +667,14 @@ export function buildAttributeIndexPermalink(filter = "", version = "latest") {
 export function buildCreationOrderPermalink(filter = "", version = "latest") {
   try {
     return new URL(creationOrderLocation(filter, version), window.location.origin).toString();
+  } catch {
+    return "";
+  }
+}
+
+export function buildDependencyGraphPermalink(filter = "", version = "latest") {
+  try {
+    return new URL(dependencyGraphLocation(filter, version), window.location.origin).toString();
   } catch {
     return "";
   }

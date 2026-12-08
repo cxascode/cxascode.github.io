@@ -337,6 +337,7 @@ export function getFeaturesByVisibility(visibility) {
 export const PUBLIC_SITEMAP_DIALOG_PATHS = [
   "/release-notes",
   "/creation-order",
+  "/dependency-graph",
   "/attribute-index",
   "/debugging",
 ];

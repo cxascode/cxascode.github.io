@@ -2,8 +2,10 @@ import {
   appRootPathname,
   attributeIndexLocation,
   creationOrderLocation,
+  dependencyGraphLocation,
   DIALOG_ATTRIBUTE_INDEX,
   DIALOG_CREATION_ORDER,
+  DIALOG_DEPENDENCY_GRAPH,
   DIALOG_DEBUGGING,
   DIALOG_ENV_VARS,
   DIALOG_RELEASE_NOTES,
@@ -14,6 +16,7 @@ import {
   readDialogFilterFromLocation,
   readAttributeIndexFilterFromLocation,
   readCreationOrderFilterFromLocation,
+  readDependencyGraphFilterFromLocation,
   readDialogFromLocation,
   readDialogFromPathname,
   readResourceTypeFromLocation,
@@ -49,6 +52,11 @@ const DIALOG_SEO = {
     title: "Creation order — CX as Code Explorer",
     description:
       "Suggested Genesys Cloud Terraform resource creation order by dependency tier for CX as Code deployments.",
+  },
+  [DIALOG_DEPENDENCY_GRAPH]: {
+    title: "Dependency graph — CX as Code Explorer",
+    description:
+      "Interactive graph of Genesys Cloud Terraform resource dependencies from the CX as Code Explorer provider dependency tree.",
   },
   [DIALOG_ATTRIBUTE_INDEX]: {
     title: "Attribute index — CX as Code Explorer",
@@ -124,6 +132,8 @@ export function resolvePageSeo({
   debuggingOpen,
   attributeIndexFilter = "",
   creationOrderFilter = "",
+  dependencyGraphOpen = false,
+  dependencyGraphFilter = "",
   releaseMappingFilter = "",
   siteUpdatesEntry = "",
 }) {
@@ -147,6 +157,15 @@ export function resolvePageSeo({
     return {
       dialogId: DIALOG_CREATION_ORDER,
       resourceType: orderFilter,
+      version,
+    };
+  }
+  if (dependencyGraphOpen) {
+    const graphFilter =
+      (dependencyGraphFilter || "").trim() || readDependencyGraphFilterFromLocation();
+    return {
+      dialogId: DIALOG_DEPENDENCY_GRAPH,
+      resourceType: graphFilter,
       version,
     };
   }
@@ -180,7 +199,9 @@ export function resolvePageSeo({
           ? readAttributeIndexFilterFromLocation()
           : dialogFromUrl === DIALOG_CREATION_ORDER
             ? readCreationOrderFilterFromLocation()
-            : "",
+            : dialogFromUrl === DIALOG_DEPENDENCY_GRAPH
+              ? readDependencyGraphFilterFromLocation()
+              : "",
       version,
     };
   }
@@ -230,6 +251,26 @@ function buildCreationOrderTitle(filter, version) {
     return `Creation order: ${trimmed}${suffix} — CX as Code Explorer`;
   }
   return buildDialogTitle(DIALOG_CREATION_ORDER, version);
+}
+
+function buildDependencyGraphDescription(filter, version) {
+  const label = versionLabel(version);
+  const suffix = label ? ` (${label})` : "";
+  const trimmed = (filter || "").trim();
+  if (trimmed) {
+    return `Dependency graph centered on ${trimmed}${suffix}: depends-on and dependency-for relationships in the Genesys Cloud Terraform provider.`;
+  }
+  return DIALOG_SEO[DIALOG_DEPENDENCY_GRAPH].description;
+}
+
+function buildDependencyGraphTitle(filter, version) {
+  const label = versionLabel(version);
+  const suffix = label ? ` (${label})` : "";
+  const trimmed = (filter || "").trim();
+  if (trimmed) {
+    return `Dependency graph: ${trimmed}${suffix} — CX as Code Explorer`;
+  }
+  return buildDialogTitle(DIALOG_DEPENDENCY_GRAPH, version);
 }
 
 function buildReleaseMappingDescription(filter) {
@@ -300,6 +341,14 @@ export function pageSeoForState({ dialogId, resourceType, version = "" }) {
       title: buildCreationOrderTitle(resourceType, version),
       description: buildCreationOrderDescription(resourceType, version),
       pathname: creationOrderLocation(resourceType, version),
+    };
+  }
+
+  if (dialogId === DIALOG_DEPENDENCY_GRAPH) {
+    return {
+      title: buildDependencyGraphTitle(resourceType, version),
+      description: buildDependencyGraphDescription(resourceType, version),
+      pathname: dependencyGraphLocation(resourceType, version),
     };
   }
 
