@@ -52,6 +52,18 @@ function matrixForPackages(packageList, perReleaseLists) {
   return matrix;
 }
 
+/** Packages ranked by how many releases touched that folder (desc), then name (asc). */
+export function packageReleaseActivityRank(packageList, matrix) {
+  return packageList
+    .map((pkg) => ({
+      pkg,
+      release_count: (matrix[pkg] || []).filter(Boolean).length,
+    }))
+    .sort(
+      (a, b) => b.release_count - a.release_count || a.pkg.localeCompare(b.pkg)
+    );
+}
+
 export function buildProviderChangesPayload(manifests) {
   const ordered = [...manifests].sort((a, b) =>
     compareReleaseVersionAsc(a.version, b.version)
@@ -83,6 +95,8 @@ export function buildProviderChangesPayload(manifests) {
 
   const packagesSummary = [...pkgSummarySet].sort((a, b) => a.localeCompare(b));
   const packagesAll = [...pkgAllSet].sort((a, b) => a.localeCompare(b));
+  const matrixSummary = matrixForPackages(packagesSummary, summaryLists);
+  const matrixAll = matrixForPackages(packagesAll, allLists);
 
   return {
     releases,
@@ -93,8 +107,10 @@ export function buildProviderChangesPayload(manifests) {
     unique_all: packagesAll.length,
     packages_summary: packagesSummary,
     packages_all: packagesAll,
-    matrix_summary: matrixForPackages(packagesSummary, summaryLists),
-    matrix_all: matrixForPackages(packagesAll, allLists),
+    matrix_summary: matrixSummary,
+    matrix_all: matrixAll,
+    popular_summary: packageReleaseActivityRank(packagesSummary, matrixSummary),
+    popular_all: packageReleaseActivityRank(packagesAll, matrixAll),
     /** Filled by generate-provider-changes-over-time.mjs */
     generated_at: null,
     site_origin: null,
