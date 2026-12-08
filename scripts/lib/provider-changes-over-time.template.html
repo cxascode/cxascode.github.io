@@ -25,7 +25,6 @@
       --gc-action-radius-pill: 999px;
       --gc-action-radius-rect: 8px;
       --line-summary: var(--gc-blue);
-      --line-all: var(--gc-teal);
       --grid: var(--gc-border2);
       --heat-off: var(--gc-border2);
       --heat-on: var(--gc-blue);
@@ -136,10 +135,8 @@
       font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
-    .line-summary { fill: none; stroke: var(--line-summary); stroke-width: 2; }
-    .line-all { fill: none; stroke: var(--line-all); stroke-width: 2; stroke-dasharray: 5 4; }
-    .dot-summary { fill: var(--line-summary); }
-    .dot-all { fill: var(--line-all); }
+    .line-series { fill: none; stroke: var(--line-summary); stroke-width: 2; }
+    .dot-series { fill: var(--line-summary); }
     .grid-line { stroke: var(--grid); stroke-width: 1; }
     .pkg-label {
       fill: var(--gc-text);
@@ -166,7 +163,6 @@
       border-radius: 1px;
     }
     .legend-summary::before { background: var(--line-summary); }
-    .legend-all::before { background: var(--line-all); }
     .mode-toggle {
       display: inline-flex;
       align-items: stretch;
@@ -353,8 +349,6 @@ function renderLine() {
   const svg = document.getElementById("line-chart");
   const n = DATA.releases.length;
   const counts = heatMode === "all" ? DATA.counts_all : DATA.counts_summary;
-  const lineClass = heatMode === "all" ? "line-all" : "line-summary";
-  const dotClass = heatMode === "all" ? "dot-all" : "dot-summary";
   const margin = { top: 16, right: 24, bottom: 120, left: 44 };
   const w = Math.max(960, n * 28);
   const h = 320;
@@ -378,11 +372,11 @@ function renderLine() {
     return d;
   }
   counts.forEach((c, i) => {
-    g += `<circle class="${dotClass}" cx="${x(i)}" cy="${y(c)}" r="3" data-i="${i}"/>`;
+    g += `<circle class="dot-series" cx="${x(i)}" cy="${y(c)}" r="3" data-i="${i}"/>`;
   });
   const labelY = margin.top + ih + 28;
   g = appendReleaseAxisLabels(g, n, x, labelY);
-  svg.innerHTML = g + `<path class="${lineClass}" d="${pathFor(counts)}"/>`;
+  svg.innerHTML = g + `<path class="line-series" d="${pathFor(counts)}"/>`;
   svg.querySelectorAll("circle[data-i]").forEach((el) => {
     el.addEventListener("mouseenter", (e) => {
       const i = +el.dataset.i;
