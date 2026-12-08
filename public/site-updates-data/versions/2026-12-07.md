@@ -9,3 +9,4 @@
 - Reordered columns
 - Better explaining sweep
 - Adding provider changes over time page
+- Update releaseMapping.js
