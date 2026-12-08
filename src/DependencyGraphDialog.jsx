@@ -20,6 +20,7 @@ const ForceGraph2D = React.lazy(() => import("react-force-graph-2d"));
 
 const NODE_RADIUS = 5;
 const CENTER_RADIUS = 8;
+const NODE_DBL_CLICK_MS = 400;
 const GUI_MENU_PATHS = normalizeGuiMenuPathsDocument(generatedGuiMenuPathsDocument);
 
 export default function DependencyGraphDialog({
@@ -46,6 +47,7 @@ export default function DependencyGraphDialog({
   const graphRef = useRef(null);
   const versionDropdownRef = useRef(null);
   const selectedVersionRef = useRef(selectedVersion);
+  const nodeClickRef = useRef({ id: "", time: 0, timerId: 0 });
   const [graphSize, setGraphSize] = useState(null);
   const [focusedLayout, setFocusedLayout] = useState(GRAPH_LAYOUT_RADIAL);
 
@@ -222,17 +224,38 @@ export default function DependencyGraphDialog({
 
   const versionPickerDisabled = loadingIndex || loadingData;
 
+  const clearPendingNodeClick = useCallback(() => {
+    const pending = nodeClickRef.current;
+    if (pending.timerId) {
+      window.clearTimeout(pending.timerId);
+    }
+    nodeClickRef.current = { id: "", time: 0, timerId: 0 };
+  }, []);
+
+  useEffect(() => {
+    if (!open) clearPendingNodeClick();
+  }, [open, clearPendingNodeClick]);
+
   const handleClose = useCallback(
     (nextResourceType) => {
+      clearPendingNodeClick();
       onClose?.(nextResourceType);
     },
-    [onClose]
+    [onClose, clearPendingNodeClick]
   );
 
-  const handleNodeClick = useCallback(
+  const openNodeInExplorer = useCallback(
     (node) => {
       const type = node?.id;
       if (!type) return;
+      onSelectType?.(type);
+      handleClose(type);
+    },
+    [onSelectType, handleClose]
+  );
+
+  const focusNodeInGraph = useCallback(
+    (type) => {
       onCenterTypeChange?.(type);
       if (graphScope !== GRAPH_SCOPE_FOCUS) {
         onGraphScopeChange?.(GRAPH_SCOPE_FOCUS);
@@ -241,14 +264,33 @@ export default function DependencyGraphDialog({
     [onCenterTypeChange, onGraphScopeChange, graphScope]
   );
 
-  const handleNodeDoubleClick = useCallback(
+  const handleNodeClick = useCallback(
     (node) => {
       const type = node?.id;
       if (!type) return;
-      onSelectType?.(type);
-      handleClose(type);
+
+      const now = Date.now();
+      const pending = nodeClickRef.current;
+
+      if (pending.id === type && now - pending.time < NODE_DBL_CLICK_MS) {
+        if (pending.timerId) window.clearTimeout(pending.timerId);
+        nodeClickRef.current = { id: "", time: 0, timerId: 0 };
+        openNodeInExplorer(node);
+        return;
+      }
+
+      if (pending.timerId) window.clearTimeout(pending.timerId);
+
+      const time = now;
+      const timerId = window.setTimeout(() => {
+        if (nodeClickRef.current.time !== time || nodeClickRef.current.id !== type) return;
+        nodeClickRef.current = { id: "", time: 0, timerId: 0 };
+        focusNodeInGraph(type);
+      }, NODE_DBL_CLICK_MS);
+
+      nodeClickRef.current = { id: type, time, timerId };
     },
-    [onSelectType, handleClose]
+    [openNodeInExplorer, focusNodeInGraph]
   );
 
   const paintNode = useCallback(
@@ -493,7 +535,6 @@ export default function DependencyGraphDialog({
                     }
                     onEngineStop={handleEngineStop}
                     onNodeClick={handleNodeClick}
-                    onNodeDblClick={handleNodeDoubleClick}
                     nodeLabel="id"
                     nodeColor={nodeColor}
                     nodeCanvasObject={paintNode}
