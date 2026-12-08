@@ -7,3 +7,4 @@
 - Enhancing the initial view
 - Feat(release-mapping): search and display provider package slugs
 - Reordered columns
+- Better explaining sweep
