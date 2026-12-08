@@ -8,3 +8,4 @@
 - Feat(release-mapping): search and display provider package slugs
 - Reordered columns
 - Better explaining sweep
+- Adding provider changes over time page
