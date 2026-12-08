@@ -128,6 +128,21 @@
       overflow-y: visible;
       padding-bottom: 0.25rem;
     }
+    .heat-layout {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .heat-labels-wrap {
+      flex: 0 0 auto;
+      background: var(--gc-surface);
+      z-index: 1;
+      box-shadow: 4px 0 8px -4px rgba(31, 45, 61, 0.12);
+    }
+    .heat-layout .chart-wrap.heat-scroll {
+      flex: 1;
+      min-width: 0;
+    }
     svg { display: block; overflow: visible; }
     .axis text { fill: var(--gc-subtle); font-size: 10px; }
     .axis-release {
@@ -267,7 +282,14 @@
       <button type="button" class="js-mode-summary" aria-pressed="true" title="Release rollup; PRs that touch 10+ packages are omitted from the union">Focused PRs</button>
       <button type="button" class="js-mode-all" aria-pressed="false" title="Union across every PR, including PRs that touch 10+ packages">10+ Packages per PR</button>
     </div>
-    <div class="chart-wrap"><svg id="heat-chart" role="img" aria-label="Heatmap of packages by release"></svg></div>
+    <div class="heat-layout">
+      <div class="heat-labels-wrap">
+        <svg id="heat-labels" role="img" aria-label="Package names for heatmap rows"></svg>
+      </div>
+      <div class="chart-wrap heat-scroll">
+        <svg id="heat-chart" role="img" aria-label="Heatmap cells by release"></svg>
+      </div>
+    </div>
   </section>
 
   <div class="tip" id="tip" role="tooltip"></div>
@@ -396,6 +418,7 @@ function renderLine() {
 }
 
 function renderHeat() {
+  const labelsSvg = document.getElementById("heat-labels");
   const svg = document.getElementById("heat-chart");
   const pkgs = heatMode === "all" ? DATA.packages_all : DATA.packages_summary;
   const matrix = heatMode === "all" ? DATA.matrix_all : DATA.matrix_summary;
@@ -407,24 +430,33 @@ function renderHeat() {
   const releaseLabelBand = 44;
   const plotTop = releaseLabelBand + 10;
   const plotH = rows * (cell + gap);
-  const margin = { top: plotTop, left: labelW, right: 16, bottom: 20 };
-  const w = margin.left + cols * (cell + gap) + margin.right;
-  const h = plotTop + plotH + margin.bottom;
-  svg.setAttribute("width", w);
+  const gridMargin = { top: plotTop, left: 8, right: 16, bottom: 20 };
+  const h = plotTop + plotH + gridMargin.bottom;
+  const gridW = gridMargin.left + cols * (cell + gap) + gridMargin.right;
+
+  labelsSvg.setAttribute("width", labelW);
+  labelsSvg.setAttribute("height", h);
+  let labelG = "";
+  pkgs.forEach((pkg, r) => {
+    const y = plotTop + r * (cell + gap);
+    labelG += `<text class="pkg-label" x="${labelW - 8}" y="${y + cell - 2}" text-anchor="end">${pkg}</text>`;
+  });
+  labelsSvg.innerHTML = labelG;
+
+  svg.setAttribute("width", gridW);
   svg.setAttribute("height", h);
   let g = "";
   const labelY = releaseLabelBand - 6;
   g = appendReleaseAxisLabels(
     g,
     cols,
-    (c) => margin.left + c * (cell + gap) + cell / 2,
+    (c) => gridMargin.left + c * (cell + gap) + cell / 2,
     labelY
   );
   pkgs.forEach((pkg, r) => {
     const y = plotTop + r * (cell + gap);
-    g += `<text class="pkg-label" x="${margin.left - 8}" y="${y + cell - 2}" text-anchor="end">${pkg}</text>`;
     (matrix[pkg] || []).forEach((on, c) => {
-      const x = margin.left + c * (cell + gap);
+      const x = gridMargin.left + c * (cell + gap);
       g += `<rect class="${on ? "heat-on" : "heat-off"}" x="${x}" y="${y}" width="${cell}" height="${cell}" data-pkg="${pkg}" data-rel="${DATA.releases[c]}" data-on="${on ? 1 : 0}"/>`;
     });
   });
