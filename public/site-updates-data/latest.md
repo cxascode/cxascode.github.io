@@ -5,3 +5,4 @@
 
 - Fix GitHub Pages indexing for SPA routes with static HTML shells.
 - Enhancing the initial view
+- Feat(release-mapping): search and display provider package slugs
