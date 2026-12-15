@@ -3,8 +3,12 @@ import { createPortal } from "react-dom";
 import { computeCreationOrder } from "./dependencyOrder.js";
 import {
   buildDependencyGraphData,
+  GRAPH_EMPHASIS_BOTH,
+  GRAPH_EMPHASIS_DEPENDS_ON,
+  GRAPH_EMPHASIS_DEPENDENCY_FOR,
   GRAPH_SCOPE_FOCUS,
   GRAPH_SCOPE_FULL,
+  shouldDimDependencyGraphNode,
 } from "./dependencyGraphData.js";
 import {
   buildDependencyGraphLegend,
@@ -34,6 +38,8 @@ export default function DependencyGraphDialog({
   onCenterTypeChange,
   graphScope,
   onGraphScopeChange,
+  graphEmphasis = GRAPH_EMPHASIS_BOTH,
+  onGraphEmphasisChange,
   onSelectType,
   selectedVersion,
   onVersionChange,
@@ -75,6 +81,24 @@ export default function DependencyGraphDialog({
       focusedLayout === GRAPH_LAYOUT_RADIAL &&
       Boolean(graphData.centerType),
     [graphData.scope, graphData.centerType, focusedLayout]
+  );
+
+  const effectiveEmphasis = useMemo(
+    () =>
+      graphData.scope === GRAPH_SCOPE_FOCUS ? graphEmphasis || GRAPH_EMPHASIS_BOTH : GRAPH_EMPHASIS_BOTH,
+    [graphData.scope, graphEmphasis]
+  );
+
+  const isNodeDimmed = useCallback(
+    (nodeId) =>
+      shouldDimDependencyGraphNode(
+        nodeId,
+        graphData.centerType,
+        effectiveEmphasis,
+        depsMap,
+        reverseMap
+      ),
+    [graphData.centerType, effectiveEmphasis, depsMap, reverseMap]
   );
 
   const forceGraphData = useMemo(() => {
@@ -256,12 +280,13 @@ export default function DependencyGraphDialog({
 
   const focusNodeInGraph = useCallback(
     (type) => {
+      onGraphEmphasisChange?.(GRAPH_EMPHASIS_BOTH);
       onCenterTypeChange?.(type);
       if (graphScope !== GRAPH_SCOPE_FOCUS) {
         onGraphScopeChange?.(GRAPH_SCOPE_FOCUS);
       }
     },
-    [onCenterTypeChange, onGraphScopeChange, graphScope]
+    [onCenterTypeChange, onGraphEmphasisChange, onGraphScopeChange, graphScope]
   );
 
   const handleNodeClick = useCallback(
@@ -299,6 +324,7 @@ export default function DependencyGraphDialog({
       const isCenter = graphData.centerType && type === graphData.centerType;
       const isHidden = hiddenTypes?.has?.(type);
       const isCyclic = cyclicTypes.has(type);
+      const isDimmed = isNodeDimmed(type);
       if (!Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
 
       const safeScale = Math.max(globalScale, 0.08);
@@ -307,6 +333,10 @@ export default function DependencyGraphDialog({
       const fill = isCenter
         ? "#9b4a96"
         : resolveDependencyGraphCategory(type, overrides, GUI_MENU_PATHS).color;
+
+      if (isDimmed) {
+        ctx.globalAlpha = 0.26;
+      }
 
       ctx.beginPath();
       ctx.arc(node.x, node.y, radius, 0, 2 * Math.PI, false);
@@ -332,8 +362,12 @@ export default function DependencyGraphDialog({
         ctx.stroke();
         ctx.setLineDash([]);
       }
+
+      if (isDimmed) {
+        ctx.globalAlpha = 1;
+      }
     },
-    [graphData.centerType, hiddenTypes, cyclicTypes, overrides]
+    [graphData.centerType, hiddenTypes, cyclicTypes, overrides, isNodeDimmed]
   );
 
   const nodePointerAreaPaint = useCallback((node, color, ctx) => {
@@ -348,7 +382,7 @@ export default function DependencyGraphDialog({
     const sourceId = typeof link?.source === "object" ? link.source?.id : link?.source;
     const targetId = typeof link?.target === "object" ? link.target?.id : link?.target;
     if (!sourceId || !targetId) return "";
-    return `${targetId} depends on ${sourceId}`;
+    return `${sourceId} depends on ${targetId}`;
   }, []);
 
   const nodeColor = useCallback(
@@ -356,9 +390,21 @@ export default function DependencyGraphDialog({
       const type = node?.id;
       if (!type) return "#6b7785";
       if (graphData.centerType && type === graphData.centerType) return "#9b4a96";
+      if (isNodeDimmed(type)) return "#c5cad1";
       return resolveDependencyGraphCategory(type, overrides, GUI_MENU_PATHS).color;
     },
-    [graphData.centerType, overrides]
+    [graphData.centerType, overrides, isNodeDimmed]
+  );
+
+  const linkColor = useCallback(
+    (link) => {
+      const sourceId = typeof link?.source === "object" ? link.source?.id : link?.source;
+      const targetId = typeof link?.target === "object" ? link.target?.id : link?.target;
+      const dimmed =
+        (sourceId && isNodeDimmed(sourceId)) || (targetId && isNodeDimmed(targetId));
+      return dimmed ? "rgba(107, 119, 133, 0.16)" : "rgba(107, 119, 133, 0.55)";
+    },
+    [isNodeDimmed]
   );
 
   return createPortal(
@@ -379,7 +425,8 @@ export default function DependencyGraphDialog({
               <p className="gcOrderDialog__subtitle">
                 Directed dependencies from the same provider data as{" "}
                 <strong>Depends on</strong> and <strong>Dependency for</strong>. Arrows run from a
-                dependency toward types that depend on it (create the dependency first). Click a
+                type toward what it depends on (same direction as references and{" "}
+                <code>depends_on</code>). Click a
                 node to focus; double-click to open that type in the explorer.
               </p>
               {graphData.scope === GRAPH_SCOPE_FOCUS && focusedLayout === GRAPH_LAYOUT_RADIAL ? (
@@ -435,30 +482,65 @@ export default function DependencyGraphDialog({
               </button>
             </div>
             {graphScope === GRAPH_SCOPE_FOCUS ? (
-              <div
-                className="gcSegmentedControl gcSegmentedControl--text"
-                role="radiogroup"
-                aria-label="Focused layout"
-              >
-                <button
-                  type="button"
-                  className="gcSegmentedControl__option"
-                  role="radio"
-                  aria-checked={focusedLayout === GRAPH_LAYOUT_RADIAL}
-                  onClick={() => setFocusedLayout(GRAPH_LAYOUT_RADIAL)}
+              <>
+                <div
+                  className="gcSegmentedControl gcSegmentedControl--text"
+                  role="radiogroup"
+                  aria-label="Dependency direction emphasis"
                 >
-                  Radial
-                </button>
-                <button
-                  type="button"
-                  className="gcSegmentedControl__option"
-                  role="radio"
-                  aria-checked={focusedLayout === GRAPH_LAYOUT_FORCE}
-                  onClick={() => setFocusedLayout(GRAPH_LAYOUT_FORCE)}
+                  <button
+                    type="button"
+                    className="gcSegmentedControl__option"
+                    role="radio"
+                    aria-checked={graphEmphasis === GRAPH_EMPHASIS_BOTH}
+                    onClick={() => onGraphEmphasisChange?.(GRAPH_EMPHASIS_BOTH)}
+                  >
+                    Both
+                  </button>
+                  <button
+                    type="button"
+                    className="gcSegmentedControl__option"
+                    role="radio"
+                    aria-checked={graphEmphasis === GRAPH_EMPHASIS_DEPENDS_ON}
+                    onClick={() => onGraphEmphasisChange?.(GRAPH_EMPHASIS_DEPENDS_ON)}
+                  >
+                    Depends on
+                  </button>
+                  <button
+                    type="button"
+                    className="gcSegmentedControl__option"
+                    role="radio"
+                    aria-checked={graphEmphasis === GRAPH_EMPHASIS_DEPENDENCY_FOR}
+                    onClick={() => onGraphEmphasisChange?.(GRAPH_EMPHASIS_DEPENDENCY_FOR)}
+                  >
+                    Dependency for
+                  </button>
+                </div>
+                <div
+                  className="gcSegmentedControl gcSegmentedControl--text"
+                  role="radiogroup"
+                  aria-label="Focused layout"
                 >
-                  Force
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    className="gcSegmentedControl__option"
+                    role="radio"
+                    aria-checked={focusedLayout === GRAPH_LAYOUT_RADIAL}
+                    onClick={() => setFocusedLayout(GRAPH_LAYOUT_RADIAL)}
+                  >
+                    Radial
+                  </button>
+                  <button
+                    type="button"
+                    className="gcSegmentedControl__option"
+                    role="radio"
+                    aria-checked={focusedLayout === GRAPH_LAYOUT_FORCE}
+                    onClick={() => setFocusedLayout(GRAPH_LAYOUT_FORCE)}
+                  >
+                    Force
+                  </button>
+                </div>
+              </>
             ) : null}
             <div className="gcOrderDialog__toolbarActions">
               <div className="gcVersionPicker">
@@ -541,7 +623,7 @@ export default function DependencyGraphDialog({
                     nodeCanvasObjectMode={() => "replace"}
                     nodePointerAreaPaint={nodePointerAreaPaint}
                     linkLabel={linkLabel}
-                    linkColor={() => "rgba(107, 119, 133, 0.55)"}
+                    linkColor={linkColor}
                   />
                 </Suspense>
               ) : (

@@ -1,13 +1,11 @@
 {
-  "version": "1.86.0",
+  "version": "1.89.0",
   "deprecatedResourceTypes": [
     "genesyscloud_journey_outcome_predictor",
     "genesyscloud_outbound_contact_list_contact"
   ],
   "nonExportableResourceTypes": [
     "genesyscloud_agentic_virtual_agent_version_publish",
-    "genesyscloud_case_management_caseplan_create_version",
-    "genesyscloud_case_management_caseplan_publish",
     "genesyscloud_conversations_messaging_settings_default",
     "genesyscloud_journey_outcome_predictor",
     "genesyscloud_orgauthorization_pairing",
@@ -16,10 +14,8 @@
   "cannotBeDestroyedResourceTypes": [
     "genesyscloud_agentic_virtual_agent_version",
     "genesyscloud_agentic_virtual_agent_version_publish",
-    "genesyscloud_case_management_caseplan_create_version",
-    "genesyscloud_case_management_caseplan_publish",
-    "genesyscloud_case_management_stageplan",
-    "genesyscloud_case_management_stepplan",
+    "genesyscloud_analytics_dataretention_settings",
+    "genesyscloud_authorization_roles_settings",
     "genesyscloud_conversations_messaging_supportedcontent_default",
     "genesyscloud_conversations_settings",
     "genesyscloud_flow_outcome",
@@ -30,6 +26,8 @@
     "genesyscloud_orgauthorization_pairing",
     "genesyscloud_outbound_settings",
     "genesyscloud_outbound_wrapupcodemappings",
+    "genesyscloud_recording_settings",
+    "genesyscloud_speechandtextanalytics_settings",
     "genesyscloud_telephony_providers_edges_trunk",
     "genesyscloud_user_roles"
   ]

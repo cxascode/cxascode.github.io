@@ -329,6 +329,12 @@
       "export-template": [
         "genesyscloud_outbound_dnclist"
       ]
+    },
+    {
+      "name": "GENESYSCLOUD_DECISION_TABLE_EXPORT_RETRY_BUDGET",
+      "valueHint": "1",
+      "description": "Provider environment variable (auto-cataloged; update description)",
+      "export-template": []
     }
   ],
   "providerEnvVarsIgnore": [

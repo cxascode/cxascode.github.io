@@ -1,11 +1,15 @@
 /**
  * Build node/link data for dependency graph visualization.
  *
- * Directed edge: source = dependency, target = dependent (create source before target).
+ * Directed edge: source = dependent, target = dependency (arrow reads as “source depends on target”).
  */
 
 export const GRAPH_SCOPE_FOCUS = "focus";
 export const GRAPH_SCOPE_FULL = "full";
+
+export const GRAPH_EMPHASIS_BOTH = "both";
+export const GRAPH_EMPHASIS_DEPENDS_ON = "depends-on";
+export const GRAPH_EMPHASIS_DEPENDENCY_FOR = "dependency-for";
 
 function sortTypes(types) {
   return [...types].sort((a, b) => a.localeCompare(b));
@@ -15,6 +19,39 @@ export function resolveGraphScope(scope, centerType) {
   const center = (centerType || "").trim();
   if (scope === GRAPH_SCOPE_FULL) return GRAPH_SCOPE_FULL;
   return center ? GRAPH_SCOPE_FOCUS : GRAPH_SCOPE_FULL;
+}
+
+/**
+ * Whether a node should be de-emphasized in a focused graph when highlighting one dependency direction.
+ *
+ * @param {string} nodeId
+ * @param {string} centerType
+ * @param {string} emphasis
+ * @param {Map<string, Set<string>>} depsMap
+ * @param {Map<string, Set<string>>} reverseMap
+ */
+export function shouldDimDependencyGraphNode(
+  nodeId,
+  centerType,
+  emphasis,
+  depsMap,
+  reverseMap
+) {
+  if (emphasis === GRAPH_EMPHASIS_BOTH) return false;
+
+  const center = (centerType || "").trim();
+  if (!center || nodeId === center) return false;
+
+  const isDependsOn = (depsMap.get(center) || new Set()).has(nodeId);
+  const isDependencyFor = (reverseMap.get(center) || new Set()).has(nodeId);
+
+  if (emphasis === GRAPH_EMPHASIS_DEPENDS_ON) {
+    return !isDependsOn;
+  }
+  if (emphasis === GRAPH_EMPHASIS_DEPENDENCY_FOR) {
+    return !isDependencyFor;
+  }
+  return false;
 }
 
 /**
@@ -42,7 +79,7 @@ export function buildDependencyGraphData(depsMap, reverseMap, { centerType = "",
     if (!nodeSet.has(dependent)) continue;
     for (const dep of deps) {
       if (typeof dep !== "string" || dep === dependent || !nodeSet.has(dep)) continue;
-      links.push({ source: dep, target: dependent });
+      links.push({ source: dependent, target: dep });
     }
   }
 
