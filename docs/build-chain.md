@@ -104,6 +104,11 @@ Replace `{latest}` with the provider version (e.g. `1.86.0`).
 ### Local “replay CI” shortcuts
 
 ```bash
+# Closest to deploy-pages.yml build job (download + generators + npm run build + post-verify)
+npm run build-like-ci
+# Optional: FORCE_REFRESH=true (re-download JSON + clear provider source), FORCE_DEPLOY=true (--force on spreadsheets/lab)
+# SKIP_DOWNLOAD=true when public/dependency-tree-json/ is already complete
+
 # Day-to-day: latest provider JSON + all generators for latest
 npm run bootstrap-local-dev
 

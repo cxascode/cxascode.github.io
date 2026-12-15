@@ -15,6 +15,8 @@ if [[ -z "${GH_TOKEN}" ]] && command -v gh >/dev/null 2>&1; then
 fi
 DOWNLOAD_PERMISSIONS="${DOWNLOAD_PERMISSIONS:-true}"
 RUN_GENERATORS="${RUN_GENERATORS:-true}"
+# When true, re-download JSON even if a valid file exists (CI force_refresh_upstream).
+FORCE_REDOWNLOAD="${FORCE_REDOWNLOAD:-false}"
 
 DEP_DIR="public/dependency-tree-json"
 PERM_DIR="public/resource-permissions-json"
@@ -78,7 +80,7 @@ while true; do
 
     if [[ -n "${dep_url}" && "${dep_first}" == "${MIN_DEP_VERSION}" ]]; then
       dep_out="${DEP_DIR}/${ver}.json"
-      if [[ -f "${dep_out}" ]] && is_valid_dependency_tree_json "${dep_out}"; then
+      if [[ "${FORCE_REDOWNLOAD}" != "true" && -f "${dep_out}" ]] && is_valid_dependency_tree_json "${dep_out}"; then
         echo "  skip dependency tree ${ver} (exists)"
       else
         if [[ -f "${dep_out}" ]]; then
@@ -92,7 +94,7 @@ while true; do
 
     if [[ "${DOWNLOAD_PERMISSIONS}" == "true" && -n "${perm_url}" && "${perm_first}" == "${MIN_PERM_VERSION}" ]]; then
       perm_out="${PERM_DIR}/${ver}.json"
-      if [[ -f "${perm_out}" ]] && is_valid_permissions_json "${perm_out}"; then
+      if [[ "${FORCE_REDOWNLOAD}" != "true" && -f "${perm_out}" ]] && is_valid_permissions_json "${perm_out}"; then
         echo "  skip resource permissions ${ver} (exists)"
       else
         if [[ -f "${perm_out}" ]]; then

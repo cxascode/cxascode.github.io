@@ -3,7 +3,13 @@ import PageTitle from "./PageTitle.jsx";
 import DependencyNote from "./DependencyNote.jsx";
 import OrderOfOperationsDialog from "./OrderOfOperationsDialog.jsx";
 import DependencyGraphDialog from "./DependencyGraphDialog.jsx";
-import { GRAPH_SCOPE_FOCUS, GRAPH_SCOPE_FULL } from "./dependencyGraphData.js";
+import {
+  GRAPH_EMPHASIS_BOTH,
+  GRAPH_EMPHASIS_DEPENDS_ON,
+  GRAPH_EMPHASIS_DEPENDENCY_FOR,
+  GRAPH_SCOPE_FOCUS,
+  GRAPH_SCOPE_FULL,
+} from "./dependencyGraphData.js";
 import ProviderEnvVarsDialog from "./ProviderEnvVarsDialog.jsx";
 import ReleaseMappingDialog from "./ReleaseMappingDialog.jsx";
 import AttributeIndexDialog from "./AttributeIndexDialog.jsx";
@@ -1007,6 +1013,7 @@ export default function App() {
   const [dependencyGraphScope, setDependencyGraphScope] = useState(() =>
     readDependencyGraphFilterFromLocation().trim() ? GRAPH_SCOPE_FOCUS : GRAPH_SCOPE_FULL
   );
+  const [dependencyGraphEmphasis, setDependencyGraphEmphasis] = useState(GRAPH_EMPHASIS_BOTH);
   const [releaseMappingQuery, setReleaseMappingQuery] = useState(() =>
     readDialogFilterFromLocation()
   );
@@ -1036,6 +1043,7 @@ export default function App() {
     const filter = readDependencyGraphFilterFromLocation();
     setDependencyGraphQuery(filter);
     setDependencyGraphScope(filter.trim() ? GRAPH_SCOPE_FOCUS : GRAPH_SCOPE_FULL);
+    setDependencyGraphEmphasis(GRAPH_EMPHASIS_BOTH);
   }, []);
 
   const syncReleaseMappingFromUrl = useCallback(() => {
@@ -1097,6 +1105,7 @@ export default function App() {
     if (dialogId === DIALOG_DEPENDENCY_GRAPH) {
       setDependencyGraphQuery("");
       setDependencyGraphScope(GRAPH_SCOPE_FULL);
+      setDependencyGraphEmphasis(GRAPH_EMPHASIS_BOTH);
     }
     if (dialogId === DIALOG_RELEASE_MAPPING) {
       setReleaseMappingQuery("");
@@ -1134,7 +1143,7 @@ export default function App() {
     setDependencyGraphScope(nextScope);
   }, []);
 
-  const openDependencyGraphForActiveType = useCallback((resourceType) => {
+  const openDependencyGraphForActiveType = useCallback((resourceType, emphasis = GRAPH_EMPHASIS_BOTH) => {
     const normalized = (resourceType || "").trim();
     if (!normalized) return;
 
@@ -1148,6 +1157,7 @@ export default function App() {
     setDependencyGraphDialogOpen(true);
     setDependencyGraphQuery(normalized);
     setDependencyGraphScope(GRAPH_SCOPE_FOCUS);
+    setDependencyGraphEmphasis(emphasis);
     replaceDependencyGraphInUrl(normalized, selectedVersionRef.current);
   }, []);
 
@@ -1208,6 +1218,7 @@ export default function App() {
       setCreationOrderQuery("");
       setDependencyGraphQuery("");
       setDependencyGraphScope(GRAPH_SCOPE_FULL);
+      setDependencyGraphEmphasis(GRAPH_EMPHASIS_BOTH);
       setReleaseMappingQuery("");
       setReleaseMappingReleaseFilter("all");
       setSiteUpdatesEntry("latest");
@@ -2223,7 +2234,9 @@ export default function App() {
                       type="button"
                       className="gcHeaderLink"
                       title={`Open dependency graph for ${activeType}`}
-                      onClick={() => openDependencyGraphForActiveType(activeType)}
+                      onClick={() =>
+                        openDependencyGraphForActiveType(activeType, GRAPH_EMPHASIS_DEPENDS_ON)
+                      }
                     >
                       Graph
                     </button>
@@ -2253,7 +2266,12 @@ export default function App() {
                       type="button"
                       className="gcHeaderLink"
                       title={`Open dependency graph for ${activeType}`}
-                      onClick={() => openDependencyGraphForActiveType(activeType)}
+                      onClick={() =>
+                        openDependencyGraphForActiveType(
+                          activeType,
+                          GRAPH_EMPHASIS_DEPENDENCY_FOR
+                        )
+                      }
                     >
                       Graph
                     </button>
@@ -2448,6 +2466,8 @@ export default function App() {
         onCenterTypeChange={handleDependencyGraphQueryChange}
         graphScope={dependencyGraphScope}
         onGraphScopeChange={handleDependencyGraphScopeChange}
+        graphEmphasis={dependencyGraphEmphasis}
+        onGraphEmphasisChange={setDependencyGraphEmphasis}
         selectedVersion={selectedVersion}
         onVersionChange={setSelectedVersion}
         availableVersions={availableVersions}
@@ -2458,6 +2478,7 @@ export default function App() {
           setSelectedType(type);
           setDependencyGraphQuery("");
           setDependencyGraphScope(GRAPH_SCOPE_FULL);
+          setDependencyGraphEmphasis(GRAPH_EMPHASIS_BOTH);
           setQuery("");
           setDivisionFilter(DIVISION_FILTER_ALL);
         }}

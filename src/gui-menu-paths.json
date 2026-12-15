@@ -1,10 +1,10 @@
 {
-  "permissionsSource": "public/resource-permissions-json/1.86.0.json",
+  "permissionsSource": "public/resource-permissions-json/1.89.0.json",
   "permissionsUnion": {
     "fromVersion": "1.76.0",
-    "toVersion": "1.86.0",
-    "fileCount": 19,
-    "resourceTypeCount": 150,
+    "toVersion": "1.89.0",
+    "fileCount": 26,
+    "resourceTypeCount": 165,
     "minVersion": "1.76.0"
   },
   "menuCatalog": [
@@ -21,12 +21,12 @@
       "resourceTypes": []
     },
     {
-      "path": "Account > Multi-Org Overview",
+      "path": "Account > Multi-Org Management",
       "link": "#/admin/multi-org-management",
       "links": [
         "#/admin/multi-org-management"
       ],
-      "titleKey": "navBar.commandView.account.subMenu.multiOrgOverview",
+      "titleKey": "navBar.commandView.account.subMenu.multiOrgManagement",
       "menuSource": "directory-command-nav",
       "authorize": "policy=adminNotice:failoverNotice:add | policy=multiOrg:pairing:view | policy=multiOrg:replication:view",
       "featureToggles": [
@@ -38,27 +38,10 @@
       "resourceTypes": []
     },
     {
-      "path": "Account > Organization Pairing",
-      "link": "#/admin/multi-org-management/org-pairing",
-      "links": [
-        "#/admin/multi-org-management/org-pairing"
-      ],
-      "titleKey": "navBar.commandView.account.subMenu.orgPairing",
-      "menuSource": "directory-command-nav",
-      "authorize": "policy=multiOrg:pairing:view",
-      "featureToggles": [
-        "PURE-6225_mrmo_replication",
-        "PURE-6270_failover_conductor"
-      ],
-      "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
-      "resourceTypes": []
-    },
-    {
       "path": "Account > Organization Settings",
-      "link": "#/admin/organization",
+      "link": "#/admin/organization-settings",
       "links": [
-        "#/admin/organization"
+        "#/admin/organization-settings"
       ],
       "titleKey": "navBar.commandView.account.subMenu.organizationSettings",
       "menuSource": "directory-command-nav",
@@ -69,22 +52,6 @@
         "genesyscloud_organization_authentication_settings",
         "genesyscloud_organization_presence_definition"
       ]
-    },
-    {
-      "path": "Account > Replication",
-      "link": "#/admin/multi-org-management/replication",
-      "links": [
-        "#/admin/multi-org-management/replication"
-      ],
-      "titleKey": "navBar.commandView.account.subMenu.replication",
-      "menuSource": "directory-command-nav",
-      "authorize": "policy=multiOrg:replication:view",
-      "featureToggles": [
-        "PURE-6225_mrmo_replication"
-      ],
-      "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
-      "resourceTypes": []
     },
     {
       "path": "Account > Subscription",
@@ -116,34 +83,16 @@
       "resourceTypes": []
     },
     {
-      "path": "Account > User Switching",
-      "link": "#/admin/multi-org-management/user-switching",
-      "links": [
-        "#/admin/multi-org-management/user-switching"
-      ],
-      "titleKey": "navBar.commandView.account.subMenu.userSwitchingConfiguration",
-      "menuSource": "directory-command-nav",
-      "authorize": "policy=adminNotice:failoverNotice:add",
-      "featureToggles": [
-        "PURE-6270_failover_conductor"
-      ],
-      "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
-      "resourceTypes": []
-    },
-    {
       "path": "Activity",
       "link": "#/timeline",
       "links": [
-        "#/timeline",
-        "#/activity"
+        "#/timeline"
       ],
       "titleKey": "navBar.commandView.activity",
       "menuSource": "directory-command-nav",
       "authorize": "policy=ui:agentActivity:view | policy=ui:supervisorActivity:view | policy=ui:supervisorQueueDetails:view",
       "featureToggles": [
-        "WEM-1368_Queue-Performance-Widget",
-        "WEM-1476_Agent-Activity-Migration"
+        "WEM-1368_Queue-Performance-Widget"
       ],
       "includeInSupportedResources": false,
       "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
@@ -362,7 +311,9 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=recording:orphanRecording:view | policy=recording:screenRecording:stop | policy=recording:screenRecording:view | policy=recording:settings:editRegionalStorage | policy=recording:settings:editScreenRecordings | policy=recording:settings:editUrlExpiration",
       "includeInSupportedResources": true,
-      "resourceTypes": []
+      "resourceTypes": [
+        "genesyscloud_recording_settings"
+      ]
     },
     {
       "path": "Conversation Intelligence > Speech and Text Analytics > Dictionary Management",
@@ -388,7 +339,9 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=speechAndTextAnalytics:category:view",
       "includeInSupportedResources": true,
-      "resourceTypes": []
+      "resourceTypes": [
+        "genesyscloud_speechandtextanalytics_category"
+      ]
     },
     {
       "path": "Conversation Intelligence > Speech and Text Analytics > Interaction Reprocessing",
@@ -409,20 +362,17 @@
     },
     {
       "path": "Conversation Intelligence > Speech and Text Analytics > Programs",
-      "link": "#/topics-definitions/programs",
+      "link": "#/programs-definitions/programs",
       "links": [
-        "#/topics-definitions/programs",
         "#/programs-definitions/programs"
       ],
       "titleKey": "navBar.commandView.conversationIntelligence.subMenu.speechAndTextAnalytics.subMenu.programs",
       "menuSource": "directory-command-nav",
       "authorize": "policy=speechAndTextAnalytics:program:view",
-      "featureToggles": [
-        "GIA-26602_TDUI_Vue_3_Migration",
-        "GIA-29936_PDUI"
-      ],
       "includeInSupportedResources": true,
-      "resourceTypes": []
+      "resourceTypes": [
+        "genesyscloud_speechandtextanalytics_program"
+      ]
     },
     {
       "path": "Conversation Intelligence > Speech and Text Analytics > Sentiment Feedback",
@@ -434,7 +384,9 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=speechAndTextAnalytics:feedback:view",
       "includeInSupportedResources": true,
-      "resourceTypes": []
+      "resourceTypes": [
+        "genesyscloud_speechandtextanalytics_sentimentfeedback"
+      ]
     },
     {
       "path": "Conversation Intelligence > Speech and Text Analytics > Speech and Text Configuration",
@@ -460,7 +412,9 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=languageUnderstanding:miner:view",
       "includeInSupportedResources": true,
-      "resourceTypes": []
+      "resourceTypes": [
+        "genesyscloud_quality_miner"
+      ]
     },
     {
       "path": "Conversation Intelligence > Speech and Text Analytics > Topics",
@@ -488,7 +442,8 @@
       "includeInSupportedResources": true,
       "resourceTypes": [
         "genesyscloud_routing_email_domain",
-        "genesyscloud_routing_email_route"
+        "genesyscloud_routing_email_route",
+        "genesyscloud_routing_email_route_identity_resolution"
       ]
     },
     {
@@ -511,29 +466,12 @@
       ],
       "titleKey": "navBar.commandView.digitalAndTelephony.subMenu.interactionAssets.subMenu.cannedResponses",
       "menuSource": "directory-command-nav",
-      "authorize": "policy=responses:library:edit",
+      "authorize": "policy=responses:library:edit | policy=responses:library:view | policy=responses:response:edit | policy=responses:response:view",
       "includeInSupportedResources": true,
       "resourceTypes": [
         "genesyscloud_responsemanagement_library",
         "genesyscloud_responsemanagement_response"
       ]
-    },
-    {
-      "path": "Digital and Telephony > Interaction Assets > Custom KPIs",
-      "link": "#/admin/predictive-routing/custom-kpis",
-      "links": [
-        "#/admin/predictive-routing/custom-kpis"
-      ],
-      "titleKey": "navBar.commandView.digitalAndTelephony.subMenu.interactionAssets.subMenu.customKpis",
-      "menuSource": "directory-command-nav",
-      "authorize": "policy=routing:keyPerformanceIndicator:add | policy=routing:keyPerformanceIndicator:edit",
-      "featureToggles": [
-        "AI-1435_CustomRevenueKpis",
-        "gpr.AP-8265.showCustomKpiLink"
-      ],
-      "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
-      "resourceTypes": []
     },
     {
       "path": "Digital and Telephony > Interaction Assets > Panel Manager",
@@ -653,7 +591,8 @@
       "authorize": "policy=webDeployments:deployment:view",
       "includeInSupportedResources": true,
       "resourceTypes": [
-        "genesyscloud_webdeployments_deployment"
+        "genesyscloud_webdeployments_deployment",
+        "genesyscloud_webdeployments_deployment_identity_resolution"
       ]
     },
     {
@@ -667,6 +606,10 @@
       "authorize": "policy=messaging:facebookIntegration:view | policy=messaging:integration:add | policy=messaging:integration:delete | policy=messaging:integration:edit | policy=messaging:integration:view | policy=messaging:lineIntegration:view | policy=messaging:twitterIntegration:view | policy=messaging:whatsAppIntegration:view",
       "includeInSupportedResources": true,
       "resourceTypes": [
+        "genesyscloud_conversations_messaging_integrations_apple_identity_resolution",
+        "genesyscloud_conversations_messaging_integrations_instagram_identity_resolution",
+        "genesyscloud_conversations_messaging_integrations_open_identity_resolution",
+        "genesyscloud_conversations_messaging_integrations_whatsapp_identity_resolution",
         "genesyscloud_conversations_messaging_settings",
         "genesyscloud_conversations_messaging_settings_default"
       ]
@@ -1140,8 +1083,7 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=ui:agentActivity:view | policy=ui:supervisorActivity:view | policy=ui:supervisorQueueDetails:view",
       "featureToggles": [
-        "WEM-1368_Queue-Performance-Widget",
-        "WEM-1476_Agent-Activity-Migration"
+        "WEM-1368_Queue-Performance-Widget"
       ],
       "includeInSupportedResources": false,
       "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
@@ -1331,21 +1273,6 @@
       ]
     },
     {
-      "path": "Journey Management",
-      "link": "/journey-management",
-      "links": [
-        "/journey-management"
-      ],
-      "titleKey": "navBar.commandView.journeyManagement.title",
-      "menuSource": "directory-command-nav",
-      "authorize": "policy=journey:views:view",
-      "includeInSupportedResources": true,
-      "resourceTypes": [
-        "genesyscloud_journey_view_schedule",
-        "genesyscloud_journey_views"
-      ]
-    },
-    {
       "path": "Knowledge > Articles",
       "link": "#/admin/knowledge/knowledgeBases/articles",
       "links": [
@@ -1393,7 +1320,6 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=knowledge:sourceFileList:view",
       "featureToggles": [
-        "AI-1469_source-file-listing",
         "DX.GKC-5121.CX2DX-migration-force-cx"
       ],
       "includeInSupportedResources": true,
@@ -1469,11 +1395,8 @@
       "titleKey": "navBar.commandView.myActivity.subMenu.leaderboard",
       "menuSource": "directory-command-nav",
       "authorize": "policy=gamification:leaderboard:view",
-      "featureToggles": [
-        "WEM-1476_Agent-Activity-Migration"
-      ],
       "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "skipReason": "Non-admin link; activity or status view.",
       "resourceTypes": []
     },
     {
@@ -1485,11 +1408,8 @@
       "titleKey": "navBar.commandView.myActivity.subMenu.schedule",
       "menuSource": "directory-command-nav",
       "authorize": "policy=wfm:agentSchedule:view",
-      "featureToggles": [
-        "WEM-1476_Agent-Activity-Migration"
-      ],
       "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "skipReason": "Non-admin link; activity or status view.",
       "resourceTypes": []
     },
     {
@@ -1501,11 +1421,8 @@
       "titleKey": "navBar.commandView.myActivity.subMenu.scheduleBid",
       "menuSource": "directory-command-nav",
       "authorize": "policy=wfm:agentScheduleBid:submit | policy=wfm:agentWorkPlanBid:submit",
-      "featureToggles": [
-        "WEM-1476_Agent-Activity-Migration"
-      ],
       "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "skipReason": "Non-admin link; activity or status view.",
       "resourceTypes": []
     },
     {
@@ -1517,11 +1434,8 @@
       "titleKey": "navBar.commandView.myActivity.subMenu.scorecard",
       "menuSource": "directory-command-nav",
       "authorize": "policy=gamification:scorecard:view",
-      "featureToggles": [
-        "WEM-1476_Agent-Activity-Migration"
-      ],
       "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "skipReason": "Non-admin link; activity or status view.",
       "resourceTypes": []
     },
     {
@@ -1617,24 +1531,6 @@
       ]
     },
     {
-      "path": "Orchestration > Architect",
-      "link": "/architect",
-      "links": [
-        "/architect"
-      ],
-      "titleKey": "navBar.commandView.orchestration.subMenu.architect",
-      "menuSource": "directory-command-nav",
-      "authorize": "policy=architect:ui:view",
-      "includeInSupportedResources": true,
-      "resourceTypes": [
-        "genesyscloud_architect_grammar",
-        "genesyscloud_architect_grammar_language",
-        "genesyscloud_architect_user_prompt",
-        "genesyscloud_flow",
-        "genesyscloud_flow_loglevel"
-      ]
-    },
-    {
       "path": "Orchestration > Enrichments > Customer Intents",
       "link": "#/admin/intent-taxonomy-ui",
       "links": [
@@ -1673,7 +1569,7 @@
       ],
       "titleKey": "navBar.commandView.orchestration.subMenu.enrichments.subMenu.outcomesMilestones",
       "menuSource": "directory-command-nav",
-      "authorize": "policy=externalContacts:outcomesMilestones:view",
+      "authorize": "policy=externalContacts:outcomeMilestone:edit",
       "featureToggles": [
         "PURE-6813_OutcomesMilestones"
       ],
@@ -1691,7 +1587,25 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=journey:externalEventsConfiguration:view",
       "featureToggles": [
+        "GCP-951_external_events_crud",
         "PURE-7071_external-events-ui"
+      ],
+      "includeInSupportedResources": false,
+      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "resourceTypes": []
+    },
+    {
+      "path": "Orchestration > External Event Ingestion > Event Configuration",
+      "link": "#/admin/external-events/configurations",
+      "links": [
+        "#/admin/external-events/configurations"
+      ],
+      "titleKey": "navBar.commandView.orchestration.subMenu.externalEventIngestion.subMenu.eventConfiguration",
+      "menuSource": "directory-command-nav",
+      "authorize": "policy=journey:externalEventsConfiguration:view | policy=ui:agentActivity:view | policy=ui:supervisorActivity:view | policy=ui:supervisorQueueDetails:view",
+      "featureToggles": [
+        "GCP-951_external_events_crud",
+        "WEM-1368_Queue-Performance-Widget"
       ],
       "includeInSupportedResources": false,
       "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
@@ -1707,6 +1621,7 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=journey:externalEventsSchema:view",
       "featureToggles": [
+        "GCP-951_external_events_crud",
         "PURE-7071_external-events-ui"
       ],
       "includeInSupportedResources": false,
@@ -1849,7 +1764,8 @@
       "authorize": "policy=routing:callRoute:view",
       "includeInSupportedResources": true,
       "resourceTypes": [
-        "genesyscloud_architect_ivr"
+        "genesyscloud_architect_ivr",
+        "genesyscloud_architect_ivr_identity_resolution"
       ]
     },
     {
@@ -1916,7 +1832,6 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=routing:keyPerformanceIndicator:add | policy=routing:keyPerformanceIndicator:edit",
       "featureToggles": [
-        "AI-1435_CustomRevenueKpis",
         "gpr.AP-8265.showCustomKpiLink"
       ],
       "includeInSupportedResources": false,
@@ -1975,7 +1890,6 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=caseManagement:caseplan:view",
       "featureToggles": [
-        "PURE-6320_case_management",
         "PURE-7138_caseplan_builder"
       ],
       "includeInSupportedResources": true,
@@ -2041,11 +1955,8 @@
       "titleKey": "navBar.commandView.performanceManagement.subMenu.adherenceAdjustments",
       "menuSource": "directory-command-nav",
       "authorize": "policy=wfm:adherenceAdjustments:view",
-      "featureToggles": [
-        "WEM-893_Adherence_Adjustments"
-      ],
       "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "skipReason": "Admin link matched adminExclusionKeywords in src/private-overrides.json.",
       "resourceTypes": []
     },
     {
@@ -2205,11 +2116,8 @@
       "titleKey": "navBar.commandView.performanceManagement.subMenu.scorecardInsights",
       "menuSource": "directory-command-nav",
       "authorize": "policy=gamification:insights:viewAll",
-      "featureToggles": [
-        "WEM-1476_Agent-Activity-Migration"
-      ],
       "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "skipReason": "Non-admin link; activity or status view.",
       "resourceTypes": []
     },
     {
@@ -2297,7 +2205,7 @@
       ],
       "titleKey": "navBar.commandView.userManagement.subMenu.groups",
       "menuSource": "directory-command-nav",
-      "authorize": "policy=admin | policy=group_administration",
+      "authorize": "policy=admin | policy=directory:group:add | policy=directory:group:delete | policy=directory:group:edit | policy=directory:group:view | policy=group_administration",
       "includeInSupportedResources": true,
       "resourceTypes": [
         "genesyscloud_group",
@@ -2309,11 +2217,15 @@
       "path": "User Management > Locations",
       "link": "#/admin/directory/locations",
       "links": [
-        "#/admin/directory/locations"
+        "#/admin/directory/locations",
+        "#/admin/locations"
       ],
       "titleKey": "navBar.commandView.userManagement.subMenu.locations",
       "menuSource": "directory-command-nav",
-      "authorize": "policy=admin | policy=location_administration",
+      "authorize": "policy=admin | policy=directory:location:add | policy=directory:location:delete | policy=directory:location:edit | policy=location_administration",
+      "featureToggles": [
+        "PURE-7648_locations"
+      ],
       "includeInSupportedResources": true,
       "resourceTypes": [
         "genesyscloud_location"
@@ -2410,9 +2322,9 @@
     },
     {
       "path": "User Management > Work Teams",
-      "link": "#/admin/teams",
+      "link": "#/admin/work-teams",
       "links": [
-        "#/admin/teams"
+        "#/admin/work-teams"
       ],
       "titleKey": "navBar.commandView.userManagement.subMenu.workTeams",
       "menuSource": "directory-command-nav",
@@ -2444,6 +2356,7 @@
       "menuSource": "directory-command-nav",
       "authorize": "policy=wfp:decisionsDataDownload:download",
       "featureToggles": [
+        "DOR-12566_WFPDecisionsDataDownloadDecomp",
         "wfpDecisionsDataDownloadDecomp"
       ],
       "includeInSupportedResources": false,
@@ -2707,6 +2620,22 @@
       "resourceTypes": []
     },
     {
+      "path": "Workforce Management > Workforce Management Configuration > Schedule Change Rules",
+      "link": "#/admin/wfm/schedule-change-rules",
+      "links": [
+        "#/admin/wfm/schedule-change-rules"
+      ],
+      "titleKey": "navBar.commandView.wfm.subMenu.wfmConfig.subMenu.scheduleChangeRules",
+      "menuSource": "directory-command-nav",
+      "authorize": "policy=wfm:scheduleChangeConstraintListing:view | policy=wfm:shiftActivityRuleListing:view",
+      "featureToggles": [
+        "WEM-1746_sars_scc"
+      ],
+      "includeInSupportedResources": false,
+      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "resourceTypes": []
+    },
+    {
       "path": "Workforce Management > Workforce Management Configuration > Service Goal Templates",
       "link": "#/admin/wfm/serviceGoalTemplates",
       "links": [
@@ -2752,12 +2681,8 @@
       "titleKey": "navBar.commandView.workspace.subMenu.caseList",
       "menuSource": "directory-command-nav",
       "authorize": "policy=caseManagement:case:view | policy=caseManagement:queryJob:add | policy=caseManagement:queryJob:view | policy=caseManagement:queryJobResults:view",
-      "featureToggles": [
-        "PURE-7203_case_list",
-        "PURE-7203_case_list_ui"
-      ],
       "includeInSupportedResources": false,
-      "skipReason": "Unmapped feature toggle; excluded until a resource-type mapping exists or the toggle drops from the nav bundle.",
+      "skipReason": "Non-admin link; agent workspace view.",
       "resourceTypes": []
     },
     {
@@ -2774,18 +2699,14 @@
       "resourceTypes": []
     },
     {
-      "path": "Workspace > Task List",
+      "path": "Workspace > Workitems",
       "link": "#/agent/task-management/workitems",
       "links": [
         "#/agent/task-management/workitems"
       ],
-      "titleKey": "navBar.commandView.workspace.subMenu.taskListWorkitems",
+      "titleKey": "navBar.commandView.workspace.subMenu.workitems",
       "menuSource": "directory-command-nav",
       "authorize": "policy=workitems:queryJob:add | policy=workitems:queryJob:view | policy=workitems:queryJobResults:view | policy=workitems:workitem:view",
-      "featureToggles": [
-        "PURE-7203_case_list",
-        "PURE-7203_case_list_ui"
-      ],
       "includeInSupportedResources": true,
       "resourceTypes": [
         "genesyscloud_task_management_workitem"
